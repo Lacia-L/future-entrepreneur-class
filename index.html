@@ -6,7 +6,7 @@
   <meta name="description" content="杭州电子科技大学卓越学院 · 未来企业家班 · 经管类在修 36 门课程：学习通真实章节大纲、三段式知识点讲解、分章练习、公式卡片">
   <title>未来企业家班 · 学习站</title>
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='26' height='22' rx='6' fill='%23F5B942'/%3E%3Ccircle cx='11' cy='15' r='2.6' fill='%23E08A2E'/%3E%3Ccircle cx='19' cy='20' r='2.6' fill='%23E08A2E'/%3E%3Ccircle cx='22' cy='12' r='1.8' fill='%23E08A2E'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -21,6 +21,7 @@
         </div>
       </div>
       <div class="topbar-actions">
+        <a class="topbar-link" href="review.html">🧀 复习中心</a>
         <button id="themeBtn" class="icon-btn" type="button" title="切换深浅色主题" aria-label="切换主题">🌙</button>
       </div>
     </div>
@@ -37,6 +38,7 @@
           <input id="searchInput" class="search-input" type="search" placeholder="搜索课程、知识点、关键词…" autocomplete="off">
         </div>
         <div class="cat-pills" id="catPills" role="tablist" aria-label="课程分类筛选"></div>
+        <div class="hero-cta"><a href="review.html">🧀 进入复习中心 · 36 门复习包</a></div>
       </section>
 
       <div class="course-grid" id="courseGrid"></div>
@@ -108,8 +110,9 @@
   </div>
 
   <script src="data/courses.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="data/study/index.js"></script>
+  <script src="assets/vendor/katex/katex.min.js"></script>
+  <script src="assets/vendor/katex/contrib/auto-render.min.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

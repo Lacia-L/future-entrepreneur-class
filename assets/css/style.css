@@ -1160,3 +1160,36 @@ body.dark .ans-label { color: #4A3311; }
   .q-table th, .q-table td { padding: 6px 4px; }
   .ans-img { border-radius: 12px; }
 }
+
+
+/* ---------- 复习中心入口（2026-11 新增） ---------- */
+.topbar-link {
+  font-size: 13px; color: var(--text-soft); text-decoration: none;
+  padding: 8px 12px; border-radius: 999px; border: 1px solid var(--card-border);
+  background: var(--card); transition: .18s; white-space: nowrap;
+}
+.topbar-link:hover { color: var(--primary-strong); border-color: var(--primary); }
+.card-review-tag {
+  display: inline-block; margin-top: 8px; font-size: 11.5px; font-weight: 700;
+  color: var(--primary-strong); background: var(--primary-soft);
+  border: 1px solid rgba(223,155,46,.3); border-radius: 999px; padding: 3px 9px;
+}
+.review-cta { margin-top: 14px; }
+.review-cta a {
+  display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  background: var(--primary); color: #4A3210; text-decoration: none;
+  font-size: 14px; font-weight: 700; padding: 11px 18px; border-radius: 12px;
+  box-shadow: 0 6px 14px rgba(223,155,46,.22); transition: .18s;
+}
+.review-cta a:hover { transform: translateY(-1px); filter: brightness(.97); }
+.review-cta a span { font-size: 12px; font-weight: 500; color: rgba(74,50,16,.72); }
+
+/* ---- 首页 · 复习中心入口 ---- */
+.hero-cta { margin: 18px auto 0; text-align: center; }
+.hero-cta a {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px;
+  border-radius: 999px; background: var(--primary-soft); color: var(--primary-strong);
+  font-weight: 700; font-size: 14px; text-decoration: none; border: 1px solid var(--card-border);
+  transition: transform .15s ease, border-color .15s ease;
+}
+.hero-cta a:hover { transform: translateY(-1px); border-color: var(--primary); }

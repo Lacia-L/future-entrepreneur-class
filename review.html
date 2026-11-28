@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="全站课程复习中心：复习指导、知识点整合、分章刷题、学习通加密资料库">
+  <title>复习中心 · 未来企业家班学习站</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/review.css">
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='26' height='22' rx='6' fill='%23F5B942'/%3E%3Ccircle cx='11' cy='15' r='2.6' fill='%23E08A2E'/%3E%3Ccircle cx='19' cy='20' r='2.6' fill='%23E08A2E'/%3E%3Ccircle cx='22' cy='12' r='1.8' fill='%23E08A2E'/%3E%3C/svg%3E">
+</head>
+<body class="review-body">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand brand-link" href="index.html">
+        <span class="brand-emoji" aria-hidden="true">🧀</span>
+        <div class="brand-text">
+          <span class="brand-name">未来企业家班学习站</span>
+          <span class="brand-sub">复习中心 · Review Hub</span>
+        </div>
+      </a>
+      <div class="topbar-actions">
+        <a class="topbar-link" href="index.html">课程列表</a>
+        <button id="themeBtn" class="icon-btn" type="button" title="切换深浅色主题" aria-label="切换主题">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="review-main" id="reviewMain">
+    <div class="review-loading" id="reviewLoading">
+      <div class="loading-cheese" aria-hidden="true">🧀</div>
+      <p>正在加载复习包…</p>
+    </div>
+    <div class="review-error" id="reviewError" hidden></div>
+  </main>
+
+  <footer class="footer">
+    <p>复习中心为个人学习整理：知识点、题目解析与复习指导由站主自编；学习通原始作业与资料仅加密保存在「资料库」，不公开传播。教材与考核以任课教师要求为准。</p>
+  </footer>
+
+  <button id="backTop" class="backtop" type="button" title="回到顶部" aria-label="回到顶部">↑</button>
+
+  <script src="assets/vendor/katex/katex.min.js"></script>
+  <script src="assets/vendor/katex/contrib/auto-render.min.js"></script>
+  <script src="data/study/index.js"></script>
+  <script src="assets/js/review.js"></script>
+</body>
+</html>

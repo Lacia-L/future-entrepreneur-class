@@ -56,6 +56,7 @@
         '<h3 class="card-title">' + c.name + '</h3>' +
         '<p class="card-desc">' + c.desc + '</p>' +
         '<div class="card-meta">' + metas + '</div>' +
+        (window.STUDY_INDEX && window.STUDY_INDEX[c.id] ? '<span class="card-review-tag">🧀 复习中心已上线</span>' : '') +
         '<span class="card-go">进入课程 →</span></a>';
     }).join('');
     bindFilters();
@@ -559,6 +560,7 @@
         '<div class="ch-meta">' + (c.generic ? '<span class="ch-badge">通用参考 · 非本人课表</span>' : '<span class="ch-badge inuse">学习通在修</span>') +
         (c.meta || []).map(function (m) { return '<span>' + m + '</span>'; }).join('') + '</div>' +
         '<p class="ch-desc">' + (c.desc || '') + '</p>' +
+        (window.STUDY_INDEX && window.STUDY_INDEX[c.id] ? '<div class="review-cta"><a href="review.html?course=' + c.id + '">🧀 进入复习中心 → <span>复习指导 · 知识点 · 刷题 · 加密资料库</span></a></div>' : '') +
       '</div>' +
       '<nav class="tab-nav" aria-label="课程内容页签">' +
         tabs.map(function (t, i) {
