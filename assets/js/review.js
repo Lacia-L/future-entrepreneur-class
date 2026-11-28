@@ -704,7 +704,7 @@
     if (window.STUDY_VAULT) { fn(); return; }
     if (ui.vaultLoading) return;
     ui.vaultLoading = true;
-    if (panel) panel.innerHTML = '<div class="review-loading"><div class="loading-cheese">🔐</div><p>正在加载加密资料库…</p></div>';
+    if (panel) panel.innerHTML = '<div class="review-loading"><div class="loading-cheese">🔐</div><p>正在加载加密资料库…</p><p class="vault-load-hint">资料库含原题与图片，文件较大的课程（如概率论）首次加载约需 1 分钟，完成后会缓存。</p></div>';
     loadScript('data/study/' + SLUG + '.vault.js').then(function () {
       ui.vaultLoading = false;
       if (!window.STUDY_VAULT) { ui.vaultError = '资料库文件为空或未生成。'; }
