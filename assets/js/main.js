@@ -325,10 +325,9 @@
     if (exp && exp.indexOf('ans-label') === -1) {
       exp = '<span class="ans-label">详细解析</span>' + exp;
     }
-    var actions = (isChoice || isFill)
+    var actions = isFill
       ? '<div class="ex-actions">' +
-          '<button class="btn-check" type="button">提交答案</button>' +
-          '<button class="btn-peek" type="button">直接看答案</button>' +
+          '<button class="btn-check" type="button">对答案</button>' +
         '</div>'
       : '';
     return '<article class="ex-card' + (isChoice ? ' is-choice' : '') + (isFill ? ' is-fill' : '') + '"' +
@@ -340,7 +339,7 @@
         '<span class="ex-tags">' + tags + '</span>' +
       '</div>' +
       '<p class="ex-question">' + stem + '</p>' + opts + actions +
-      '<details class="ans-details"><summary>查看答案与解析</summary><div class="ans-box">' +
+      '<details class="ans-details"><summary>答案与解析</summary><div class="ans-box">' +
         '<span class="ans-label">答案</span><p>' + (q.answer || '') + '</p>' +
         '<div class="exp-box">' + exp + '<p class="kp-line">' + (q.kp || '') + '</p></div>' +
       '</div></details></article>';
@@ -593,9 +592,51 @@
         b.classList.add('revealed');
       });
     }
+    function gradeChoice(card) {
+      var picked = Array.prototype.map.call(card.querySelectorAll('.ex-opt.is-selected'),
+        function (o) { return o.getAttribute('data-idx'); });
+      if (!picked.length) {
+        card.classList.add('shake');
+        setTimeout(function () { card.classList.remove('shake'); }, 400);
+        return null;
+      }
+      var correct = card.getAttribute('data-correct') || '';
+      var pickedStr = picked.map(function (i) { return 'ABCDEFGH'[+i] || ''; }).join('');
+      pickedStr = pickedStr.split('').sort().join('');
+      var optsEls = card.querySelectorAll('.ex-opt');
+      var ok = pickedStr === correct;
+      if (ok) {
+        for (var i = 0; i < optsEls.length; i++) {
+          if (picked.indexOf(String(i)) > -1) optsEls[i].classList.add('correct');
+        }
+        card.classList.add('is-right');
+      } else {
+        for (var j = 0; j < optsEls.length; j++) {
+          var l = 'ABCDEFGH'[j];
+          if (correct.indexOf(l) > -1) optsEls[j].classList.add('correct');
+          else if (picked.indexOf(String(j)) > -1) optsEls[j].classList.add('wrong');
+        }
+        card.classList.add('is-wrong');
+      }
+      return ok;
+    }
     function onCourseClick(e) {
       var opt = e.target.closest('.ex-opt');
-      if (opt) { opt.classList.toggle('is-selected'); return; }
+      if (opt) {
+        var chCard = opt.closest('.ex-card');
+        if (!chCard || !chCard.classList.contains('is-choice')) return;
+        if (chCard.classList.contains('is-right') || chCard.classList.contains('is-wrong')) return;
+        var siblings = chCard.querySelectorAll('.ex-opt');
+        for (var si = 0; si < siblings.length; si++) {
+          siblings[si].classList.remove('is-selected', 'correct', 'wrong');
+        }
+        opt.classList.add('is-selected');
+        var chOk = gradeChoice(chCard);
+        var chDet = chCard.querySelector('details.ans-details');
+        if (chDet) chDet.open = true;
+        if (chOk !== null) showFx(chOk);
+        return;
+      }
       var dEl = e.target.closest('details.ans-details');
       if (dEl) {
         /* summary 的默认动作（切换 open）在 click 事件派发之后执行，
@@ -660,31 +701,8 @@
       /* 提交判分 */
       var ok = false;
       if (card.classList.contains('is-choice')) {
-        var picked = Array.prototype.map.call(card.querySelectorAll('.ex-opt.is-selected'),
-          function (o) { return o.getAttribute('data-idx'); });
-        if (!picked.length) {
-          card.classList.add('shake');
-          setTimeout(function () { card.classList.remove('shake'); }, 400);
-          return;
-        }
-        var correct = card.getAttribute('data-correct') || '';
-        var pickedStr = picked.map(function (i) { return 'ABCDEFGH'[+i] || ''; }).join('');
-        pickedStr = pickedStr.split('').sort().join('');
-        var optsEls = card.querySelectorAll('.ex-opt');
-        if (pickedStr === correct) {
-          for (var i = 0; i < optsEls.length; i++) {
-            if (picked.indexOf(String(i)) > -1) optsEls[i].classList.add('correct');
-          }
-          card.classList.add('is-right');
-          ok = true;
-        } else {
-          for (var j = 0; j < optsEls.length; j++) {
-            var l = 'ABCDEFGH'[j];
-            if (correct.indexOf(l) > -1) optsEls[j].classList.add('correct');
-            else if (picked.indexOf(String(j)) > -1) optsEls[j].classList.add('wrong');
-          }
-          card.classList.add('is-wrong');
-        }
+        ok = gradeChoice(card);
+        if (ok === null) return;
       } else if (card.classList.contains('is-fill')) {
         var inputs = card.querySelectorAll('.fill-input');
         var allOk = true;

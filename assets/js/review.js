@@ -269,11 +269,7 @@
     var opt = e.target.closest('.q-opt');
     if (opt && !ui.prSubmitted) {
       ui.prSel = opt.getAttribute('data-opt');
-      $all('.q-opt', mainEl).forEach(function (b) {
-        b.classList.toggle('picked', b.getAttribute('data-opt') === ui.prSel);
-      });
-      var sub = $('.btn-submit', mainEl);
-      if (sub) sub.disabled = false;
+      submitAnswer();
       return;
     }
     var act = e.target.closest('[data-act]');
@@ -284,7 +280,6 @@
       else if (a === 'prev') prevQuestion();
       else if (a === 'restart') { ui.prIdx = 0; ui.prSel = null; ui.prSubmitted = false; ui.prSession = { right: 0, wrong: 0 }; renderPracticeBody(); }
       else if (a === 'reset') resetProgress();
-      else if (a === 'reveal') { ui.prSubmitted = true; renderPracticeBody(); }
       else if (a === 'grade') {
         var g = act.getAttribute('data-grade');
         var q = currentQuestion();
@@ -563,7 +558,6 @@
     var total = ui.prList.length;
     var idx = ui.prIdx;
     var ans = normAnswer(q.answer);
-    var cls = '';
     var opts = (q.options || []).map(function (o, i) {
       var letter = String.fromCharCode(65 + i);
       var extra = '';
@@ -578,7 +572,7 @@
     var res = '';
     if (ui.prSubmitted) {
       res = '<div class="q-result show ' + (correct ? 'ok' : 'bad') + '">' +
-        '<h4>' + (correct ? '✅ 答对了' : '❌ 答错了，正确答案是 ' + ans) + '</h4>' +
+        '<h4>' + (correct ? '✅ 答对了' : '❌ 选错了，正确答案是 ' + ans + '（你选了 ' + ui.prSel + '）') + '</h4>' +
         '<p>' + escKeepMath(q.explain || '') + '</p>' +
         (q.tip ? '<div class="q-tip">💡 ' + escKeepMath(q.tip) + '</div>' : '') +
         '</div>';
@@ -591,12 +585,12 @@
         '<span class="q-index">第 ' + (idx + 1) + ' / ' + total + ' 题</span>' +
       '</div>' +
       '<p class="q-stem">' + escKeepMath(q.stem) + '</p>' +
+      (ui.prSubmitted ? '' : '<p class="q-hint-inline">点选项立即判分，答案和解析就在下面。</p>') +
       '<div class="q-options">' + opts + '</div>' +
       res +
       '<div class="q-actions">' +
-        '<button type="button" class="btn btn-submit" data-act="submit"' + (ui.prSel ? '' : ' disabled') + '>提交答案</button>' +
         '<button type="button" class="btn ghost small" data-act="prev"' + (idx === 0 ? ' disabled' : '') + '>← 上一题</button>' +
-        '<button type="button" class="btn ghost small" data-act="next">' + (idx + 1 >= total ? '查看结果' : '下一题 →') + '</button>' +
+        '<button type="button" class="btn q-next" data-act="next">' + (idx + 1 >= total ? '查看结果' : '下一题 →') + '</button>' +
       '</div>' +
     '</div>';
   }
@@ -604,10 +598,7 @@
     var total = ui.prList.length;
     var idx = ui.prIdx;
     var grade = store.short[q.id];
-    var revealed = ui.prSubmitted;
-    var ansHtml = '';
-    if (revealed) {
-      ansHtml = '<div class="short-answer show">' +
+    var ansHtml = '<div class="short-answer show">' +
         '<h4>参考答案</h4>' +
         '<ol class="short-steps">' + (q.steps || []).map(function (s) { return '<li>' + escKeepMath(s) + '</li>'; }).join('') + '</ol>' +
         (q.answer ? '<div class="short-final">结论：' + escKeepMath(q.answer) + '</div>' : '') +
@@ -616,7 +607,6 @@
           '<button type="button" class="btn small' + (grade === 'ok' ? '' : ' ghost') + '" data-act="grade" data-grade="ok">✅ 掌握了</button>' +
           '<button type="button" class="btn small' + (grade === 'review' ? '' : ' ghost') + '" data-act="grade" data-grade="review">🔁 还要再看</button>' +
         '</div></div>';
-    }
     return '<div class="q-card">' +
       '<div class="q-top">' +
         '<span class="q-chip">第' + q.chapter + '章 · ' + esc(chapterTitle(q.chapter)) + '</span>' +
@@ -626,11 +616,12 @@
       '</div>' +
       '<h3 style="margin:0 0 10px;font-size:16px">' + esc(q.title || '计算题') + '</h3>' +
       '<div class="short-prompt">' + escKeepMath(q.prompt) + '</div>' +
-      '<textarea class="short-input" placeholder="先自己写要点 / 算式，再看参考答案（只存在本机）">' + esc(store.ownShort[q.id] || '') + '</textarea>' +
+      '<textarea class="short-input" placeholder="可以先在草稿区写要点 / 算式，参考答案就在下面（只存在本机）">' + esc(store.ownShort[q.id] || '') + '</textarea>' +
+      ansHtml +
       '<div class="q-actions">' +
-        '<button type="button" class="btn" data-act="' + (revealed ? 'next' : 'reveal') + '">' + (revealed ? (idx + 1 >= total ? '查看结果' : '下一题 →') : '查看参考答案') + '</button>' +
         '<button type="button" class="btn ghost small" data-act="prev"' + (idx === 0 ? ' disabled' : '') + '>← 上一题</button>' +
-      '</div>' + ansHtml +
+        '<button type="button" class="btn q-next" data-act="next">' + (idx + 1 >= total ? '查看结果' : '下一题 →') + '</button>' +
+      '</div>' +
     '</div>';
   }
   function summaryHTML() {
@@ -671,6 +662,10 @@
     }
     saveStore();
     renderPracticeBody();
+    try {
+      var resEl = document.querySelector('.q-result.show');
+      if (resEl) resEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } catch (e) {}
     var stats = mcqStats();
     var prog = $('.pr-progress');
     if (prog) prog.innerHTML = '已做 <b>' + stats.done + '</b>/' + stats.total + ' · 正确率 <b>' + pct(stats.right, stats.done) + '%</b> · 错题 <b>' + stats.wrong + '</b>';

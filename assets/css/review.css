@@ -519,3 +519,10 @@
   .hub-go { display: none; }
 }
 .vault-load-hint { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+
+/* ---- 刷题：点选项即判分 ---- */
+.q-hint-inline { margin: -2px 0 10px; font-size: 12px; color: var(--muted); }
+.q-actions .q-next { margin-left: auto; }
+@media (max-width: 640px) {
+  .q-actions .q-next { margin-left: 0; flex: 1 1 100%; }
+}
