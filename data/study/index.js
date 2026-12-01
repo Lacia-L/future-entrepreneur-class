@@ -12,6 +12,30 @@ window.STUDY_INDEX = {
   "vault_mcq": 78,
   "vault_mats": 10
  },
+ "gongguan": {
+  "name": "公共关系学",
+  "emoji": "🤝",
+  "teacher": "吕丽辉",
+  "updated": "2026-12-01",
+  "status": "已上线",
+  "desc": "8 章 · 40 题 · 学习通大纲整理",
+  "hasVault": false,
+  "vault_q": 0,
+  "vault_mcq": 0,
+  "vault_mats": 0
+ },
+ "renli": {
+  "name": "人力资源管理",
+  "emoji": "👥",
+  "teacher": "许晓冰",
+  "updated": "2026-12-01",
+  "status": "已上线",
+  "desc": "8 章 · 40 题 · 学习通作业整理",
+  "hasVault": false,
+  "vault_q": 0,
+  "vault_mcq": 0,
+  "vault_mats": 0
+ },
  "junshi": {
   "name": "大学军事",
   "emoji": "🪖",
