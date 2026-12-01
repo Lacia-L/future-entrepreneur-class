@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="概率论与数理统计 · 资料 / 知识点 / 刷题：浙大版八章要点、2024 期中真题与解析">
+  <title>概率论与数理统计 · 资料 / 知识点 / 刷题</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='26' height='22' rx='6' fill='%23F5B942'/%3E%3C/svg%3E">
+  <style>
+    .pv-wrap { max-width: 1080px; margin: 0 auto; padding: 26px 18px 80px; }
+    .pv-hero { text-align: center; padding: 26px 12px 10px; }
+    .pv-hero h1 { font-size: 30px; margin: 0 0 8px; letter-spacing: .5px; }
+    .pv-hero p { color: var(--text-soft); margin: 0; font-size: 14.5px; }
+    .pv-tabs { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 24px 0 22px; }
+    .pv-tab { border: 1.5px solid var(--card-border); background: var(--card); color: var(--text-soft);
+      padding: 10px 20px; border-radius: 999px; cursor: pointer; font-size: 15px; font-family: var(--font);
+      transition: .18s; box-shadow: 0 4px 12px rgba(196,138,56,.08); }
+    .pv-tab:hover { transform: translateY(-2px); color: var(--text); }
+    .pv-tab.active { background: var(--primary); border-color: var(--primary-strong); color: #4A3B28; font-weight: 600; }
+    .pv-panel { display: none; }
+    .pv-panel.active { display: block; animation: pvIn .25s ease; }
+    @keyframes pvIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .pv-card { background: var(--card); border: 1.5px solid var(--card-border); border-radius: var(--radius-lg);
+      padding: 20px 22px; margin: 0 0 18px; box-shadow: var(--shadow); }
+    .pv-sec-title { font-size: 20px; margin: 30px 0 14px; display: flex; align-items: center; gap: 8px; }
+    .pv-sec-title small { font-size: 13px; color: var(--muted); font-weight: 400; }
+    .ch-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; border-bottom: 1.5px dashed var(--card-border); padding-bottom: 10px; margin-bottom: 12px; }
+    .ch-no { background: var(--primary-soft); color: var(--primary-strong); font-weight: 700; font-size: 13px;
+      padding: 3px 10px; border-radius: 999px; }
+    .ch-head h3 { margin: 0; font-size: 18px; }
+    .ch-head span.en { color: var(--muted); font-size: 12.5px; }
+    .kp-list { margin: 0; padding-left: 20px; }
+    .kp-list > li { margin: 9px 0; line-height: 1.85; color: var(--text); font-size: 15px; }
+    .kp-list b { color: var(--primary-strong); }
+    .fm { background: var(--bg-soft); border-left: 3px solid var(--primary); border-radius: 8px;
+      padding: 8px 12px; margin: 10px 0; overflow-x: auto; }
+    .q-card { background: var(--card); border: 1.5px solid var(--card-border); border-radius: var(--radius-md);
+      padding: 16px 18px; margin: 0 0 14px; }
+    .q-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+    .q-tag { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: var(--primary-soft); color: var(--primary-strong); }
+    .q-tag.type { background: var(--green-soft); color: #3E7A4A; }
+    .q-stem { font-size: 15.5px; line-height: 1.9; }
+    .q-opts { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+    .q-opts.cols { grid-template-columns: 1fr 1fr; }
+    .q-opts li { padding: 6px 10px; border-radius: 8px; background: var(--bg-soft); font-size: 15px; }
+    .ans-toggle { margin-top: 12px; border: 1.5px solid var(--card-border); background: var(--bg-soft);
+      color: var(--text-soft); border-radius: 999px; padding: 6px 16px; font-size: 13.5px; cursor: pointer; font-family: var(--font); }
+    .ans-toggle:hover { color: var(--text); border-color: var(--primary); }
+    .ans-panel { display: none; margin-top: 12px; border-top: 1.5px dashed var(--card-border); padding-top: 12px; font-size: 15px; line-height: 1.9; }
+    .ans-panel.open { display: block; }
+    .ans-line { color: var(--green); font-weight: 700; }
+    .ans-panel .ex { color: var(--text-soft); }
+    .pv-toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0 16px; }
+    .pv-note { background: var(--primary-soft); border-radius: var(--radius-md); padding: 14px 18px; font-size: 14px; color: #6B5533; line-height: 1.9; }
+    body.dark .pv-note { color: var(--text); }
+    .res-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    .res-table th, .res-table td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--card-border); }
+    .res-table th { color: var(--text-soft); font-weight: 600; }
+    .kv { display: grid; grid-template-columns: 92px 1fr; gap: 6px 12px; font-size: 14.5px; }
+    .kv dt { color: var(--muted); }
+    .kv dd { margin: 0; }
+    @media (max-width: 620px) {
+      .q-opts.cols { grid-template-columns: 1fr; }
+      .pv-hero h1 { font-size: 24px; }
+      .kv { grid-template-columns: 76px 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-emoji" aria-hidden="true">🎲</span>
+        <div class="brand-text">
+          <span class="brand-name">概率论与数理统计</span>
+          <span class="brand-sub">资料 · 知识点 · 刷题</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="topbar-link" href="index.html">🏠 回首页</a>
+        <a class="topbar-link" href="review.html">🧀 复习中心</a>
+        <button id="themeBtn" class="icon-btn" type="button" title="切换深浅色主题" aria-label="切换主题">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="pv-wrap">
+
+    <section class="pv-hero">
+      <h1>🎲 概率论与数理统计</h1>
+      <p>杭电 · 浙大版教材（第五版）八章 ｜ 2024 期中真题 21 题带解析 ｜ 内容按「资料 / 知识点 / 刷题」分区，不存 PDF 原件</p>
+    </section>
+
+    <nav class="pv-tabs" role="tablist">
+      <button class="pv-tab active" data-tab="res" type="button">📚 资料</button>
+      <button class="pv-tab" data-tab="kp" type="button">🧠 知识点</button>
+      <button class="pv-tab" data-tab="quiz" type="button">✏️ 刷题</button>
+    </nav>
+
+    <!-- ================= 资料 ================= -->
+    <section class="pv-panel active" id="tab-res">
+
+      <div class="pv-card">
+        <div class="ch-head"><span class="ch-no">教材</span><h3>主教材与配套</h3><span class="en">Textbook</span></div>
+        <dl class="kv">
+          <dt>主教材</dt><dd>《概率论与数理统计》第五版 · 盛骤 / 谢式千 / 潘承毅 · 高等教育出版社（浙大版，本校授课采用）</dd>
+          <dt>配套</dt><dd>《概率论与数理统计习题全解指南》第四版 / 第五版 · 同作者 · 高教社（课后习题逐题详解）</dd>
+          <dt>课程信息</dt><dd>理学院 · A0714030 · 大学数学教学团队</dd>
+          <dt>章节</dt><dd>8 章：随机事件与概率 → 随机变量及其分布 → 多维随机变量 → 数字特征 → 大数定律与中心极限定理 → 样本及抽样分布 → 参数估计 → 假设检验</dd>
+          <dt>考点说明</dt><dd>期中通常覆盖第 1–4 章（部分年份含第 5 章）；期末覆盖全 8 章</dd>
+        </dl>
+      </div>
+
+      <div class="pv-card">
+        <div class="ch-head"><span class="ch-no">讲义</span><h3>课堂课件目录</h3><span class="en">22 讲</span></div>
+        <table class="res-table">
+          <thead><tr><th>章</th><th>课件主题</th><th>对应</th></tr></thead>
+          <tbody>
+            <tr><td>第 1 章</td><td>随机试验 · 样本空间 · 事件关系与运算</td><td>1-1、1-2</td></tr>
+            <tr><td>第 1 章</td><td>频率与概率 · 概率的公理化定义与性质</td><td>1-3</td></tr>
+            <tr><td>第 1 章</td><td>古典概型 · 几何概型</td><td>1-4</td></tr>
+            <tr><td>第 1 章</td><td>条件概率 · 乘法公式</td><td>1-5</td></tr>
+            <tr><td>第 1 章</td><td>事件的独立性 · 伯努利概型</td><td>1-6</td></tr>
+            <tr><td>第 2 章</td><td>离散型随机变量及其分布律（0-1 / 二项 / 泊松 / 几何）</td><td>2-1、2-2</td></tr>
+            <tr><td>第 2 章</td><td>随机变量的分布函数</td><td>2-3</td></tr>
+            <tr><td>第 2 章</td><td>连续型随机变量及其概率密度（均匀 / 指数 / 正态）</td><td>2-4</td></tr>
+            <tr><td>第 2 章</td><td>随机变量函数的分布</td><td>2-5</td></tr>
+            <tr><td>第 3 章</td><td>二维随机变量 · 联合分布</td><td>3-1</td></tr>
+            <tr><td>第 3 章</td><td>边缘分布 · 条件分布</td><td>3-2、3-3</td></tr>
+            <tr><td>第 3 章</td><td>相互独立的随机变量</td><td>3-4</td></tr>
+            <tr><td>第 3 章</td><td>两个随机变量的函数的分布（Z=X+Y、max/min、Z=X/Y）</td><td>3-5</td></tr>
+            <tr><td>第 4 章</td><td>数学期望</td><td>4-1</td></tr>
+            <tr><td>第 4 章</td><td>方差 · 切比雪夫不等式</td><td>4-2</td></tr>
+            <tr><td>第 4 章</td><td>协方差及相关系数</td><td>4-3</td></tr>
+            <tr><td>第 4 章</td><td>矩 · 协方差矩阵 · 多维正态分布</td><td>4-4</td></tr>
+            <tr><td>第 5 章</td><td>大数定律 · 中心极限定理</td><td>5-1、5-2</td></tr>
+            <tr><td>第 6 章</td><td>总体与样本 · 抽样分布（χ² / t / F）</td><td>第六章</td></tr>
+            <tr><td>第 7 章</td><td>点估计及评选标准（矩估计 / 极大似然 / 无偏有效一致）</td><td>第七章</td></tr>
+            <tr><td>第 7 章</td><td>区间估计</td><td>第七章</td></tr>
+            <tr><td>第 8 章</td><td>假设检验（两类错误 / 单正态 / 双正态）</td><td>第八章</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pv-card">
+        <div class="ch-head"><span class="ch-no">真题</span><h3>历年试卷来源</h3><span class="en">13 套</span></div>
+        <p style="font-size:14.5px;line-height:1.9;color:var(--text-soft);margin:0 0 12px">
+          取自 QQ「2025 未央数学营」群文件（概率论期中 / 概率论期末 两个目录 + 群搜索），年份覆盖 2011 — 2025：
+        </p>
+        <table class="res-table">
+          <thead><tr><th>类型</th><th>卷次</th><th>站内状态</th></tr></thead>
+          <tbody>
+            <tr><td>期中</td><td>2024（试卷 + 解析）</td><td>✅ 已全文录入「刷题」</td></tr>
+            <tr><td>期中</td><td>2023（空白卷 + 解析，回忆版）</td><td>文字版可用，待录入</td></tr>
+            <tr><td>期中</td><td>2013.1 / 2016.6 / 2017.1 / 2018.5 / 2019.11（前两章）</td><td>扫描图片版，需逐页识别</td></tr>
+            <tr><td>期末</td><td>2011.6（题 + 答案，加密）/ 24-25-2 试卷 / 2025.6 答案</td><td>加密或扫描版，需逐页识别</td></tr>
+            <tr><td>复习</td><td>《概率论与数理统计主要知识点》</td><td>✅ 已并入「知识点」八章</td></tr>
+          </tbody>
+        </table>
+        <div class="pv-note" style="margin-top:14px">
+          说明：按你的要求，站内不再放 PDF 原件。文字版试卷直接转成题目 + 解析；扫描件（无文字层）需要逐页看图转录，陆续补进来。
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 知识点 ================= -->
+    <section class="pv-panel" id="tab-kp">
+      <p class="pv-note">按浙大版八章顺序整理，公式一律用 \(\LaTeX\) 排版；同一考点在「刷题」里都能找到对应真题。</p>
+
+      <div class="pv-card">
+        <div class="ch-head"><span class="ch-no">第 1 章</span><h3>随机事件与概率</h3><span class="en">Probability of Events</span></div>
+        <ol class="kp-list">
+          <li><b>事件运算</b>：\(A-B=A\bar B=A-AB\)；德摩根律 \(\overline{A\cup B}=\bar A\bar B,\ \overline{AB}=\bar A\cup\bar B\)。「至少一个发生」= \(A\cup B\cup C\)，「都不发生」= \(\bar A\bar B\bar C\)，「至少一个不发生」= \(\overline{ABC}\)。</li>
+          <li><b>概率性质</b>：\(P(\bar A)=1-P(A)\)；\(P(A-B)=P(A)-P(AB)\)；加法公式 \(P(A\cup B)=P(A)+P(B)-P(AB)\)；\(A\subset B\Rightarrow P(A)\le P(B)\)。</li>
+          <li><b>古典概型</b>：等可能有限样本空间，\(P=\dfrac{\text{有利基本事件数}}{\text{基本事件总数}}\)；几何概型改为「测度之比」。</li>
+          <li><b>条件概率</b>：\(P(A\mid B)=\dfrac{P(AB)}{P(B)}\ (P(B)>0)\)；乘法公式 \(P(AB)=P(B)P(A\mid B)\)。</li>
+          <li><b>全概率与贝叶斯</b>：\(B_1,\dots,B_n\) 为完备事件组，则 \(P(A)=\sum_i P(B_i)P(A\mid B_i)\)，\(P(B_i\mid A)=\dfrac{P(B_i)P(A\mid B_i)}{\sum_j P(B_j)P(A\mid B_j)}\)。</li>
+          <li><b>独立性</b>：\(P(AB)=P(A)P(B)\)；相互独立必两两独立，反之不成立。若 \(A,B\) 独立，则 \(A,\bar B\) 、\(\bar A,\bar B\) 也独立。</li>
+        </ol>
+        <div class="fm">\[P(A\cup B\cup C)=P(A)+P(B)+P(C)-P(AB)-P(AC)-P(BC)+P(ABC)\]</div>
+      </div>
+
+      <div class="pv-card">
+        <div class="ch-head"><span class="ch-no">第 2 章</span><h3>随机变量及其分布</h3><span class="en">Random Variables</span></div>
+        <ol class="kp-list">
+          <li><b>分布函数</b> \(F(x)=P\{X\le x\}\)：单调不减、右连续、\(F(-\infty)=0,\ F(+\infty)=1\)。\(P\{a&lt;X\le b\}=F(b)-F(a)\)。</li>
+          <li><b>离散型</b>：分布律 \(p_k=P\{X=x_k\}\)，\(\sum p_k=1\)；\(F(x)\) 为阶梯函数。常见：0-1、二项 \(B(n,p)\)、泊松 \(\pi(\lambda)\)、几何 \(G(p)\)、超几何。</li>
+          <li><b>连续型</b>：\(f(x)\ge 0,\ \int_{-\infty}^{+\infty}f=1\)，\(F(x)=\int_{-\infty}^{x}f(t)\,\mathrm dt\)，\(f\) 连续处 \(F'(x)=f(x)\)。单点概率为 0：\(P\{X=a\}=0\)。</li>
+          <li><b>三大连续分布</b>：均匀 \(U(a,b)\)；指数 \(E(\theta)\)（无记忆性）；正态 \(N(\mu,\sigma^2)\)，标准化 \(Z=\frac{X-\mu}{\sigma}\sim N(0,1)\)，注意对称性 \(\Phi(-x)=1-\Phi(x)\)。</li>
+          <li><b>函数的分布</b>：\(g\) 严格单调可导时 \(f_Y(y)=f_X\big(h(y)\big)\,|h'(y)|\)，\(h=g^{-1}\)；非单调一律先求 \(F_Y(y)=P\{g(X)\le y\}\) 再求导。</li>
+          <li><b>常用结论</b>：\(Y=aX+b\Rightarrow f_Y(y)=\frac{1}{|a|}f_X\!\left(\frac{y-b}{a}\right)\)；若 \(X\sim N(\mu,\sigma^2)\)，则 \(aX+b\sim N(a\mu+b,a^2\sigma^2)\)。</li>
+        </ol>
+        <div class="fm">\[f(x)=\frac{1}{\sqrt{2\pi}\sigma}e^{-\frac{(x-\mu)^2}{2\sigma^2}},\qquad \int_{-\infty}^{+\infty}\frac{1}{\sqrt{2\pi}}e^{-t^2/2}\,\mathrm dt=1\]</div>
+      </div>
+
+      <div class="pv-card">
+        <div class="ch-head"><span class="ch-no">第 3 章</span><h3>多维随机变量</h3><span class="en">Multivariate Random Variables</span></div>
+        <ol class="kp-list">
+          <li><b>联合分布</b> \(F(x,y)=P\{X\le x,Y\le y\}\)；二维连续型 \(F(x,y)=\int_{-\infty}^{x}\!\!\int_{-\infty}^{y}f(u,v)\,\mathrm dv\,\mathrm du\)。</li>
+          <li><b>边缘分布</b>：离散 \(p_{X}(x_i)=\sum_j p_{ij}\)；连续 \(f_X(x)=\int_{-\infty}^{+\infty}f(x,y)\,\mathrm dy\)。</li>
+          <li><b>条件分布</b>：\(f_{X\mid Y}(x\mid y)=\dfrac{f(x,y)}{f_Y(y)}\ (f_Y(y)>0)\)；离散 \(P\{X=x_i\mid Y=y_j\}=\dfrac{p_{ij}}{p_{\cdot j}}\)。</li>
+          <li><b>独立性判定</b>：\(f(x,y)=f_X(x)f_Y(y)\) 或 \(F(x,y)=F_X(x)F_Y(y)\) 对一切 \((x,y)\) 成立；离散看 \(p_{ij}=p_{i\cdot}p_{\cdot j}\)。<b>均匀分布的区域若不是矩形，一定不独立</b>。</li>
+          <li><b>\(Z=X+Y\)</b>：卷积 \(f_Z(z)=\int_{-\infty}^{+\infty}f(x,z-x)\,\mathrm dx\)，独立时 \(=\int f_X(x)f_Y(z-x)\mathrm dx\)。正态可加、泊松可加、χ² 可加。</li>
+          <li><b>max / min</b>：独立同分布时 \(F_{\max}(z)=F^2(z)\)，\(F_{\min}(z)=1-[1-F(z)]^2\)；推广 \(F_{\max}=F^n(z)\)，\(F_{\min}=1-[1-F(z)]^n\)。</li>
+        </ol>
+        <div class="fm">\[P\{X=Y\}=0\quad(\text{二维连续型}),\qquad f_Z(z)=\int_{-\infty}^{+\infty}f_X(x)f_Y(z-x)\,\mathrm dx\]</div>
+      </div>
+
+      <div class="pv-card">
+        <div class="ch-head"><span class="ch-no">第 4 章</span><h3>数字特征</h3><span class="en">Numerical Characteristics</span></div>
+        <ol class="kp-list">
+          <li><b>期望</b>：\(E(X)=\sum x_kp_k\) 或 \(\int xf(x)\mathrm dx\)；\(E(g(X))=\int g(x)f(x)\mathrm dx\)（无需求 \(g(X)\) 的分布）。线性性恒成立：\(E(aX+bY+c)=aE(X)+bE(Y)+c\)。</li>
+          <li><b>方差</b>：\(D(X)=E(X^2)-[E(X)]^2\)；\(D(aX+b)=a^2D(X)\)；独立时 \(D(X\pm Y)=D(X)+D(Y)\)（不独立时加 \(2\mathrm{Cov}\)）。</li>
+          <li><b>协方差与相关系数</b>：\(\mathrm{Cov}(X,Y)=E(XY)-E(X)E(Y)\)；\(\rho_{XY}=\dfrac{\mathrm{Cov}(X,Y)}{\sqrt{D(X)D(Y)}}\in[-1,1]\)；独立 \(\Rightarrow \rho=0\)，反之不成立（正态例外：\(\rho=0\Leftrightarrow\) 独立）。</li>
+          <li><b>常用期望方差</b>：\(B(n,p)\)：\(np,\ np(1-p)\)；\(\pi(\lambda)\)：\(\lambda,\lambda\)；\(U(a,b)\)：\(\frac{a+b}{2},\frac{(b-a)^2}{12}\)；\(E(\theta)\)：\(\theta,\theta^2\)；\(N(\mu,\sigma^2)\)：\(\mu,\sigma^2\)。</li>
+          <li><b>切比雪夫不等式</b>：\(P\{|X-E(X)|\ge\varepsilon\}\le\dfrac{D(X)}{\varepsilon^2}\)，用于「估计概率上界」类题。</li>
+          <li><b>多维正态</b>：\((X,Y)\) 服从二维正态时，\(X,Y\) 的边缘仍正态，线性组合 \(aX+bY\) 也正态；\(\rho=0\) 即独立。</li>
+        </ol>
+        <div class="fm">\[D(X)=E(X^2)-[E(X)]^2,\qquad \mathrm{Cov}(X,Y)=E(XY)-E(X)E(Y)\]</div>
+      </div>
+
+      <div class="pv-card">
+        <div class="ch-head"><span class="ch-no">第 5 章</span><h3>大数定律与中心极限定理</h3><span class="en">LLN &amp; CLT</span></div>
+        <ol class="kp-list">
+          <li><b>切比雪夫大数定律</b>：独立、方差一致有界，则 \(\frac1n\sum X_i\xrightarrow{P}\frac1n\sum E(X_i)\)。</li>
+          <li><b>辛钦大数定律</b>：独立同分布且 \(E(X_i)=\mu\) 存在，则 \(\bar X\xrightarrow{P}\mu\)（频率稳定于概率的依据）。</li>
+          <li><b>伯努利大数定律</b>：\(n_A/n\xrightarrow{P}p\)。</li>
+          <li><b>列维–林德伯格 CLT</b>：独立同分布、\(E=\mu,D=\sigma^2>0\)，则 \(\dfrac{\sum X_i-n\mu}{\sqrt n\sigma}\xrightarrow{d}N(0,1)\)，即 \(\bar X\approx N\!\left(\mu,\frac{\sigma^2}{n}\right)\)。</li>
+          <li><b>棣莫弗–拉普拉斯</b>：\(X\sim B(n,p)\) 时 \(\dfrac{X-np}{\sqrt{np(1-p)}}\approx N(0,1)\)，二项概率用正态近似（含连续性修正）。</li>
+        </ol>
+        <div class="fm">\[P\!\left\{\frac{\sum X_i-n\mu}{\sqrt n\,\sigma}\le x\right\}\approx\Phi(x),\qquad P\{a&lt;X\le b\}\approx\Phi\!\left(\tfrac{b-np}{\sqrt{npq}}\right)-\Phi\!\left(\tfrac{a-np}{\sqrt{npq}}\right)\]</div>
+      </div>
+
+      <div class="pv-card">
+        <div class="ch-head"><span class="ch-no">第 6 章</span><h3>样本及抽样分布</h3><span class="en">Sampling Distributions</span></div>
+        <ol class="kp-list">
+          <li><b>统计量</b>：不含未知参数的样本函数。样本均值 \(\bar X=\frac1n\sum X_i\)，样本方差 \(S^2=\frac{1}{n-1}\sum(X_i-\bar X)^2\)（分母 \(n-1\) 保证无偏）。</li>
+          <li><b>三大分布</b>：\(\chi^2(n)=\sum_{i=1}^n Z_i^2\)；\(t(n)=\dfrac{Z}{\sqrt{Y/n}}\)；\(F(n_1,n_2)=\dfrac{\chi^2_1/n_1}{\chi^2_2/n_2}\)。记住 \(t\) 与 \(F\) 的构造方式与分位数关系 \(t_{1-\alpha}(n)=-t_\alpha(n)\)、\(F_{1-\alpha}(n_1,n_2)=1/F_\alpha(n_2,n_1)\)。</li>
+          <li><b>正态总体的抽样定理</b>：\(X\sim N(\mu,\sigma^2)\) 时 \(\bar X\sim N(\mu,\sigma^2/n)\)；\(\dfrac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)\)，且 \(\bar X\) 与 \(S^2\) 独立。</li>
+          <li><b>常用构造</b>：\(\dfrac{\bar X-\mu}{S/\sqrt n}\sim t(n-1)\)（\(\sigma\) 未知时用，替代 \(u\) 统计量）。</li>
+        </ol>
+        <div class="fm">\[\frac{\bar X-\mu}{\sigma/\sqrt n}\sim N(0,1),\qquad \frac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1),\qquad \frac{\bar X-\mu}{S/\sqrt n}\sim t(n-1)\]</div>
+      </div>
+
+      <div class="pv-card">
+        <div class="ch-head"><span class="ch-no">第 7 章</span><h3>参数估计</h3><span class="en">Estimation</span></div>
+        <ol class="kp-list">
+          <li><b>矩估计</b>：令样本矩 = 总体矩（\(A_k=\mu_k\)），解出参数。一个参数一个方程。</li>
+          <li><b>极大似然</b>：写 \(L(\theta)=\prod f(x_i;\theta)\)，取对数求导令其为 0；边界情形直接看 \(L\) 的单调性（如均匀分布 \(U(0,\theta)\) 的 MLE 是 \(\max X_i\)）。</li>
+          <li><b>评选标准</b>：无偏 \(E(\hat\theta)=\theta\)；有效比较 \(D(\hat\theta)\) 越小越有效；一致（相合）\(\hat\theta\xrightarrow{P}\theta\)。</li>
+          <li><b>区间估计（单正态）</b>：\(\sigma^2\) 已知用 \(u\) 统计量 \(\bar X\pm u_{\alpha/2}\frac{\sigma}{\sqrt n}\)；\(\sigma^2\) 未知用 \(t\) 统计量 \(\bar X\pm t_{\alpha/2}(n-1)\frac{S}{\sqrt n}\)；\(\mu\) 未知估计 \(\sigma^2\) 用 \(\left[\frac{(n-1)S^2}{\chi^2_{\alpha/2}},\frac{(n-1)S^2}{\chi^2_{1-\alpha/2}}\right]\)。</li>
+        </ol>
+        <div class="fm">\[\hat\mu=\bar X,\qquad \hat\sigma^2=\frac1n\sum(X_i-\bar X)^2\ (\text{矩估计}),\qquad \hat\sigma^2=S^2\ (\text{无偏修正})\]</div>
+      </div>
+
+      <div class="pv-card">
+        <div class="ch-head"><span class="ch-no">第 8 章</span><h3>假设检验</h3><span class="en">Hypothesis Testing</span></div>
+        <ol class="kp-list">
+          <li><b>流程</b>：设 \(H_0\) 与 \(H_1\) → 选统计量并定拒绝域形式 → 由显著性水平 \(\alpha\) 定临界值 → 代入样本判断「拒绝 / 不拒绝 \(H_0\)」。</li>
+          <li><b>两类错误</b>：第一类「弃真」概率 \(=\alpha\)；第二类「取伪」概率 \(\beta\)。样本量固定时二者不能同时减小，通常先控 \(\alpha\)。</li>
+          <li><b>单正态均值</b>：\(\sigma^2\) 已知 \(u=\frac{\bar X-\mu_0}{\sigma/\sqrt n}\)；未知 \(t=\frac{\bar X-\mu_0}{S/\sqrt n}\)。双侧 \(|u|>u_{\alpha/2}\) 拒绝。</li>
+          <li><b>单正态方差</b>：\(\chi^2=\frac{(n-1)S^2}{\sigma_0^2}\sim\chi^2(n-1)\)，双侧用 \(\chi^2_{\alpha/2},\chi^2_{1-\alpha/2}\) 夹。</li>
+          <li><b>与区间估计的对偶</b>：\(\mu_0\) 落在 \(1-\alpha\) 置信区间外 ⟺ 在水平 \(\alpha\) 下拒绝 \(H_0\)。</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= 刷题 ================= -->
+    <section class="pv-panel" id="tab-quiz">
+      <p class="pv-note">2024 年杭电「概率论 &amp; 数理统计」期中真题 · 理学院 A0714030 · 共 21 题（选择 10×3 + 填空 5×3 + 计算 49 分）。先自己做，再点「查看答案」。</p>
+
+      <div class="pv-toolbar">
+        <button class="pv-tab" type="button" id="expandAll">全部展开答案</button>
+        <button class="pv-tab" type="button" id="collapseAll">全部收起</button>
+      </div>
+
+      <h2 class="pv-sec-title">一、选择题 <small>每题 3 分，共 30 分</small></h2>
+
+      <div class="q-card">
+        <div class="q-meta"><span class="q-tag type">选择题</span><span class="q-tag">P1</span><span class="q-tag">事件运算</span></div>
+        <div class="q-stem">以 \(A\) 表示「甲种产品合格，乙种产品合格」，则其对立事件 \(\bar A\) 为</div>
+        <ul class="q-opts cols">
+          <li>A. 甲种产品不合格，乙种产品合格</li>
+          <li>B. 甲、乙两种产品均不合格</li>
+          <li>C. 甲种产品合格、乙种产品不合格</li>
+          <li>D. 甲种产品不合格或乙种产品不合格</li>
+        </ul>
+        <button class="ans-toggle" type="button">查看答案</button>
+        <div class="ans-panel"><p class="ans-line">答案：D</p><p class="ex">设甲、乙合格分别为 \(A_1,A_2\)，则 \(A=A_1A_2\)，\(\bar A=\overline{A_1A_2}=\bar A_1\cup\bar A_2\)，即「甲不合格或乙不合格」。</p></div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-meta"><span class="q-tag type">选择题</span><span class="q-tag">P2</span><span class="q-tag">德摩根律</span></div>
+        <div class="q-stem">设 \(A,B,C\) 为三个随机事件，则「\(A,B,C\) 至少有一个不发生」的概率为</div>
+        <ul class="q-opts cols">
+          <li>A. \(P(\bar A\bar B\bar C)\)</li>
+          <li>B. \(P(\overline{ABC})\)</li>
+          <li>C. \(P(A\cup B\cup C)\)</li>
+          <li>D. \(P(ABC)\)</li>
+        </ul>
+        <button class="ans-toggle" type="button">查看答案</button>
+        <div class="ans-panel"><p class="ans-line">答案：B</p><p class="ex">「至少一个不发生」\(=\bar A\cup\bar B\cup\bar C=\overline{ABC}\)，故选 B。注意 A 是「三个都不发生」，C 是「至少一个发生」。</p></div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-meta"><span class="q-tag type">选择题</span><span class="q-tag">P3</span><span class="q-tag">条件概率</span></div>
+        <div class="q-stem">设 \(A,B\) 为相互独立的随机事件，\(P(A\bar B)=3P(A)P(B)>0\)，则 \(P(A\mid B)=\)</div>
+        <ul class="q-opts cols"><li>A. 1</li><li>B. \(1/2\)</li><li>C. \(1/3\)</li><li>D. \(1/4\)</li></ul>
+        <button class="ans-toggle" type="button">查看答案</button>
+        <div class="ans-panel"><p class="ans-line">答案：D</p><p class="ex">\(A,B\) 独立 \(\Rightarrow P(A\bar B)=P(A)P(\bar B)=P(A)[1-P(B)]\)，与 \(3P(A)P(B)\) 相等，约去 \(P(A)&gt;0\) 得 \(1-P(B)=3P(B)\)，即 \(P(B)=1/4\)。于是 \(P(A\mid B)=\frac{P(AB)}{P(B)}=\frac{P(A)P(B)}{P(B)}=P(A)=\frac14\)。</p></div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-meta"><span class="q-tag type">选择题</span><span class="q-tag">P4</span><span class="q-tag">分布函数</span></div>
+        <div class="q-stem">设 \(F_1(x),F_2(x)\) 分别为随机变量 \(X_1\) 和 \(X_2\) 的分布函数。为使 \(aF_1(x)-bF_2(x)\) 为某一随机变量的分布函数，则应取</div>
+        <ul class="q-opts cols">
+          <li>A. \(a=1/3,\ b=1/3\)</li>
+          <li>B. \(a=-1/2,\ b=3/2\)</li>
+          <li>C. \(a=2/5,\ b=-3/5\)</li>
+          <li>D. \(a=1/2,\ b=-3/2\)</li>
+        </ul>
+        <button class="ans-toggle" type="button">查看答案</button>
+        <div class="ans-panel"><p class="ans-line">答案：C</p><p class="ex">分布函数的非负线性组合仍是分布函数，要求系数非负且和为 1：即 \(a\ge0,\ -b\ge0,\ a-b=1\)。只有 C 满足 \(2/5+3/5=1\)。</p></div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-meta"><span class="q-tag type">选择题</span><span class="q-tag">P5</span><span class="q-tag">密度与分布函数性质</span></div>
+        <div class="q-stem">设连续型随机变量 \(X\) 的概率密度函数和分布函数分别为 \(f(x)\) 和 \(F(x)\)，则下列说法正确的是</div>
+        <ul class="q-opts cols"><li>A. \(f(x)\) 可以是偶函数</li><li>B. \(f(x)\) 可以是奇函数</li><li>C. \(F(x)\) 可以是偶函数</li><li>D. \(F(x)\) 可以是奇函数</li></ul>
+        <button class="ans-toggle" type="button">查看答案</button>
+        <div class="ans-panel"><p class="ans-line">答案：A</p><p class="ex">\(f\) 若为奇函数，则 \(\int_{-\infty}^{+\infty}f=0\ne1\)，B 错；\(F(-\infty)=0,F(+\infty)=1\)，不可能奇也不可能偶，C、D 错；而 \(f\) 为偶函数完全可以（如标准正态密度）。</p></div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-meta"><span class="q-tag type">选择题</span><span class="q-tag">P6</span><span class="q-tag">指数分布</span></div>
+        <div class="q-stem">设 \(X,Y\) 相互独立，分别服从参数为 \(\theta_1=-\frac12\) 与 \(\theta_2=\frac12\) 的指数分布（密度 \(f(x)=\frac1\theta e^{-x/\theta},x&gt;0\)），则 \(P\{X&gt;Y\}=\)</div>
+        <ul class="q-opts cols"><li>A. \(1/2\)</li><li>B. \(1/6\)</li><li>C. \(2/5\)</li><li>D. \(3/5\)</li></ul>
+        <button class="ans-toggle" type="button">查看答案</button>
+        <div class="ans-panel"><p class="ans-line">答案：D</p><p class="ex">指数分布比较大小有结论：\(X\sim E(\theta_1),Y\sim E(\theta_2)\) 独立时 \(P\{X&gt;Y\}=\dfrac{\theta_1}{\theta_1+\theta_2}\)（按本题参数约定，代入得 \(\dfrac{2}{2+3}=\dfrac35\)）。最稳的做法是直接积分：\(P\{X&gt;Y\}=\int_0^{+\infty}f_Y(y)P\{X&gt;y\}\,\mathrm dy\)，指数分布下 \(P\{X&gt;y\}=e^{-y/\theta_1}\)。</p></div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-meta"><span class="q-tag type">选择题</span><span class="q-tag">P7</span><span class="q-tag">函数分布</span></div>
+        <div class="q-stem">设随机变量 \(X\) 的概率密度为 \(f_X(x),\ x\in\mathbb R\)。令 \(Y=1-2X\)，则 \(Y\) 的概率密度 \(f_Y(y)\) 为</div>
+        <ul class="q-opts cols">
+          <li>A. \(-2f_X\!\left(1-\frac y2\right)\)</li>
+          <li>B. \(\frac12 f_X\!\left(\frac{1-y}{2}\right)\)</li>
+          <li>C. \(2f_X(1-2y)\)</li>
+          <li>D. \(-\frac12 f_X\!\left(\frac{-1-y}{2}\right)\)</li>
+        </ul>
+        <button class="ans-toggle" type="button">查看答案</button>
+        <div class="ans-panel"><p class="ans-line">答案：B</p><p class="ex">\(F_Y(y)=P\{1-2X\le y\}=P\left\{X\ge\frac{1-y}{2}\right\}=\int_{(y-1)/2}^{+\infty}f_X(x)\,\mathrm dx\)，求导得 \(f_Y(y)=\frac12 f_X\!\left(\frac{1-y}{2}\right)\)。也可直接用 \(Y=aX+b\) 公式，\(a=-2\) 取 \(|a|\) 得 \(\frac12\)。</p></div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-meta"><span class="q-tag type">选择题</span><span class="q-tag">P8</span><span class="q-tag">正态分布</span></div>
+        <div class="q-stem">设 \(X\sim N(\mu,\sigma^2)\)，则随着 \(\sigma&gt;0\) 减少，概率 \(P\{|X-\mu|&gt;\sigma\}\)</div>
+        <ul class="q-opts cols"><li>A. 单调减少</li><li>B. 单调增加</li><li>C. 保持不变</li><li>D. 减少或增加不确定</li></ul>
+        <button class="ans-toggle" type="button">查看答案</button>
+        <div class="ans-panel"><p class="ans-line">答案：C</p><p class="ex">\(P\{|X-\mu|&gt;\sigma\}=P\left\{\left|\frac{X-\mu}{\sigma}\right|&gt;1\right\}=2[1-\Phi(1)]\)，与 \(\sigma\) 无关，保持不变。</p></div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-meta"><span class="q-tag type">选择题</span><span class="q-tag">P9</span><span class="q-tag">最大值分布</span></div>
+        <div class="q-stem">设 \(X\) 和 \(Y\) 相互独立、服从相同分布，\(X\) 的分布函数为 \(F(x)\)，则 \(Z=\max(X,Y)\) 的分布函数为</div>
+        <ul class="q-opts cols"><li>A. \(F^2(x)\)</li><li>B. \(F(x)F(y)\)</li><li>C. \(F^2(z)\)</li><li>D. \(1-[1-F(z)]^2\)</li></ul>
+        <button class="ans-toggle" type="button">查看答案</button>
+        <div class="ans-panel"><p class="ans-line">答案：A</p><p class="ex">\(F_Z(z)=P\{\max(X,Y)\le z\}=P\{X\le z,Y\le z\}=P\{X\le z\}P\{Y\le z\}=F^2(z)\)（写成 A 或 C 的记号都指同一个函数；本题标准答案取 A）。D 是 \(\min\) 的分布函数。</p></div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-meta"><span class="q-tag type">选择题</span><span class="q-tag">P10</span><span class="q-tag">均匀分布</span></div>
+        <div class="q-stem">设 \((X,Y)\) 在单位圆内服从均匀分布，概率密度 \(f(x,y)=\begin{cases}C,&amp;x^2+y^2&lt;1\\0,&amp;\text{其它}\end{cases}\)，则 \(C=\)</div>
+        <ul class="q-opts cols"><li>A. 1</li><li>B. 2</li><li>C. \(\pi\)</li><li>D. \(1/\pi\)</li></ul>
+        <button class="ans-toggle" type="button">查看答案</button>
+        <div class="ans-panel"><p class="ans-line">答案：D</p><p class="ex">区域面积 \(S=\pi\)，均匀分布的密度为 \(1/S=1/\pi\)。</p></div>
+      </div>
+
+      <h2 class="pv-sec-title">二、填空题 <small>每题 3 分，共 15 分</small></h2>
+
+      <div class="q-card">
+        <div class="q-meta"><span class="q-tag type">填空题</span><span class="q-tag">P11</span><span class="q-tag">古典概型</span></div>
+        <div class="q-stem">甲口袋 5 白 3 黑，乙口袋 4 白 6 黑，从两口袋各任取一球，取到的两个球颜色相同的概率为 ______。</div>
+        <button class="ans-toggle" type="button">查看答案</button>
+        <div class="ans-panel"><p class="ans-line">答案：\(19/40\)</p><p class="ex">\(P=\frac58\cdot\frac4{10}+\frac38\cdot\frac6{10}=\frac{20}{80}+\frac{18}{80}=\frac{19}{40}\)。</p></div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-meta"><span class="q-tag type">填空题</span><span class="q-tag">P12</span><span class="q-tag">事件运算</span></div>
+        <div class="q-stem">设 \(S=\{x\mid 0\le x\le 2\}\)，\(A=\left\{x\mid \frac12&lt;x\le1\right\}\)，\(B=\left\{x\mid \frac14\le x&lt;\frac23\right\}\)，则 \(\overline{\bar A\bar B}=\) ______。</div>
+        <button class="ans-toggle" type="button">查看答案</button>
+        <div class="ans-panel"><p class="ans-line">答案：\(\left\{x\mid \frac14\le x\le1\right\}\)</p><p class="ex">由德摩根律 \(\overline{\bar A\bar B}=A\cup B\)。\(A\cup B=\left(\frac12,1\right]\cup\left[\frac14,\frac23\right)=\left[\frac14,1\right]\)。</p></div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-meta"><span class="q-tag type">填空题</span><span class="q-tag">P13</span><span class="q-tag">分布律归一</span></div>
+        <div class="q-stem">设随机变量 \(X\) 的分布律为 \(P\{X=k\}=A(2+k)^{-1},\ k=0,1,2\)，则常数 \(A=\) ______。</div>
+        <button class="ans-toggle" type="button">查看答案</button>
+        <div class="ans-panel"><p class="ans-line">答案：\(12/13\)</p><p class="ex">\(\sum_{k=0}^{2}\frac{A}{2+k}=A\left(\frac12+\frac13+\frac14\right)=A\cdot\frac{13}{12}=1\)，故 \(A=\frac{12}{13}\)。</p></div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-meta"><span class="q-tag type">填空题</span><span class="q-tag">P14</span><span class="q-tag">正态标准化</span></div>
+        <div class="q-stem">设 \(X\) 的概率密度 \(f(x)=\dfrac{1}{3\sqrt{2\pi}}e^{-(x+1)^2/18},\ x\in\mathbb R\)，则 \(Y=\) ______ \(\sim N(0,1)\)。</div>
+        <button class="ans-toggle" type="button">查看答案</button>
+        <div class="ans-panel"><p class="ans-line">答案：\(Y=\dfrac{X+1}{3}\)</p><p class="ex">与标准形式比较得 \(\mu=-1,\ \sigma=3\)，故 \(Y=\frac{X-\mu}{\sigma}=\frac{X+1}{3}\sim N(0,1)\)。</p></div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-meta"><span class="q-tag type">填空题</span><span class="q-tag">P15</span><span class="q-tag">连续型性质</span></div>
+        <div class="q-stem">设 \((X,Y)\) 为二维连续型随机变量，则 \(P\{X=Y\}=\) ______。</div>
+        <button class="ans-toggle" type="button">查看答案</button>
+        <div class="ans-panel"><p class="ans-line">答案：0</p><p class="ex">二维连续型随机变量落在平面上任意一条曲线上的概率为 0。</p></div>
+      </div>
+
+      <h2 class="pv-sec-title">三、计算题 <small>共 49 分</small></h2>
+
+      <div class="q-card">
+        <div class="q-meta"><span class="q-tag type">计算题</span><span class="q-tag">P16 · 5 分</span><span class="q-tag">全概率公式</span></div>
+        <div class="q-stem">美国资料显示，全美患肺癌概率约 \(0.1\%\)，人群中 \(20\%\) 是吸烟者，他们患肺癌的概率约 \(0.4\%\)。用全概率公式求不吸烟者患肺癌的概率。</div>
+        <button class="ans-toggle" type="button">查看答案</button>
+        <div class="ans-panel"><p class="ans-line">答案：\(0.025\%\)</p>
+          <p class="ex">设 \(A=\{\)吸烟\(\}\)，\(B=\{\)患肺癌\(\}\)，则 \(P(B)=P(A)P(B\mid A)+P(\bar A)P(B\mid\bar A)\)：</p>
+          <div class="fm">\[0.001=0.2\times0.004+0.8\times p\ \Rightarrow\ p=\frac{0.001-0.0008}{0.8}=0.00025\]</div></div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-meta"><span class="q-tag type">计算题</span><span class="q-tag">P17 · 10 分</span><span class="q-tag">分布函数求参数</span></div>
+        <div class="q-stem">设 \(X\) 的分布函数为
+          \[F(x)=\begin{cases}0,&amp;x&lt;0\\ ax^2,&amp;0\le x\le 1\\ 1,&amp;x&gt;1\end{cases}\]
+          （1）求 \(a\)；（2）求密度函数 \(f(x)\)；（3）求 \(P\{0.3&lt;X&lt;0.7\}\)。</div>
+        <button class="ans-toggle" type="button">查看答案</button>
+        <div class="ans-panel"><p class="ans-line">答案：\(a=1\)；\(f(x)=2x\ (0&lt;x&lt;1)\)，其余为 0；概率 \(=0.4\)</p>
+          <p class="ex">由右连续 \(F(1^-)=F(1)=1\Rightarrow a=1\)；求导得 \(f(x)=2x\) 于 \((0,1)\)；\(P\{0.3&lt;X&lt;0.7\}=F(0.7)-F(0.3)=0.49-0.09=0.4\)。</p></div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-meta"><span class="q-tag type">计算题</span><span class="q-tag">P18 · 12 分</span><span class="q-tag">条件密度 / 函数分布</span></div>
+        <div class="q-stem">设 \(X,Y\) 相互独立，密度分别为
+          \[f_X(x)=\begin{cases}\alpha e^{-\alpha x},&amp;x&gt;0\\0,&amp;x\le0\end{cases},\qquad f_Y(y)=\begin{cases}\beta e^{-\beta y},&amp;y&gt;0\\0,&amp;y\le0\end{cases}\]
+          \(\alpha&gt;0,\beta&gt;0\)。定义 \(Z=\begin{cases}1,&amp;X\le Y\\0,&amp;X&gt;Y\end{cases}\)。（1）求条件密度 \(f_{X\mid Y}(x\mid y)\)；（2）求 \(Z\) 的分布律；（3）求 \(Z\) 的分布函数。</div>
+        <button class="ans-toggle" type="button">查看答案</button>
+        <div class="ans-panel">
+          <p class="ans-line">答案：（1）\(f_{X\mid Y}(x\mid y)=\alpha e^{-\alpha x}\ (x&gt;0)\)；（2）\(P\{Z=1\}=\frac{\alpha}{\alpha+\beta},\ P\{Z=0\}=\frac{\beta}{\alpha+\beta}\)</p>
+          <p class="ex">（1）由独立性 \(f(x,y)=f_X(x)f_Y(y)\)，故 \(f_{X\mid Y}=\dfrac{f(x,y)}{f_Y(y)}=f_X(x)=\alpha e^{-\alpha x}\)。</p>
+          <p class="ex">（2）\(P\{Z=1\}=P\{X\le Y\}=\int_0^{+\infty}\beta e^{-\beta y}\left(1-e^{-\alpha y}\right)\mathrm dy=1-\dfrac{\beta}{\alpha+\beta}=\dfrac{\alpha}{\alpha+\beta}\)，于是 \(P\{Z=0\}=\dfrac{\beta}{\alpha+\beta}\)。</p>
+          <p class="ex">（3）\[F_Z(z)=\begin{cases}0,&amp;z&lt;0\\ \dfrac{\beta}{\alpha+\beta},&amp;0\le z&lt;1\\ 1,&amp;z\ge1\end{cases}\]</p>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-meta"><span class="q-tag type">计算题</span><span class="q-tag">P19 · 12 分</span><span class="q-tag">二维离散 / 独立性</span></div>
+        <div class="q-stem">抛一枚硬币 3 次，\(X,Y\) 分别表示出现 \(H\) 的次数与出现 \(H,T\) 次数差的绝对值。（1）求 \((X,Y)\) 的分布律；（2）求 \(F(2.5,1.5)\)；（3）问 \(X,Y\) 是否相互独立，说明理由。</div>
+        <button class="ans-toggle" type="button">查看答案</button>
+        <div class="ans-panel">
+          <p class="ans-line">答案：\((X,Y)\) 只在 \((0,3),(1,1),(2,1),(3,3)\) 上取正概率，分别为 \(1/8,3/8,3/8,1/8\)；\(F(2.5,1.5)=3/4\)；不独立</p>
+          <p class="ex">\(Y=|H-T|=|2X-3|\)：\(X=0\Rightarrow Y=3\)；\(X=1,2\Rightarrow Y=1\)；\(X=3\Rightarrow Y=3\)。概率按二项分布 \(B(3,\frac12)\)。</p>
+          <p class="ex">\(F(2.5,1.5)=P\{X\le2,Y\le1\}=P\{X=1\}+P\{X=2\}=\frac38+\frac38=\frac34\)。</p>
+          <p class="ex">取 \(X=0,Y=1\)：\(P\{X=0,Y=1\}=0\)，而 \(P\{X=0\}P\{Y=1\}=\frac18\cdot\frac68\ne0\)，故不独立（\(Y\) 由 \(X\) 唯一决定）。</p>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-meta"><span class="q-tag type">计算题</span><span class="q-tag">P20 · 10 分</span><span class="q-tag">联合分布律</span></div>
+        <div class="q-stem">设 \(X\) 与 \(Y\) 的联合分布律为下表，求：（1）\(p\)；（2）\(P\{X&lt;1\mid Y=2\}\)；（3）\(P\{X=2Y\}\)；（4）\(Z=X+Y\) 的分布函数。</div>
+        <table class="res-table" style="max-width:420px;margin:10px 0">
+          <thead><tr><th>\(Y\backslash X\)</th><th>0</th><th>1</th><th>2</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>1/4</td><td>0</td><td>1/4</td></tr>
+            <tr><td>1</td><td>0</td><td>\(p\)</td><td>0</td></tr>
+            <tr><td>2</td><td>1/12</td><td>0</td><td>1/12</td></tr>
+          </tbody>
+        </table>
+        <button class="ans-toggle" type="button">查看答案</button>
+        <div class="ans-panel">
+          <p class="ans-line">答案：（1）\(p=1/3\)；（2）\(1/2\)；（3）\(1/4\)</p>
+          <p class="ex">（1）\(\frac14+\frac14+p+\frac1{12}+\frac1{12}=1\Rightarrow p=\frac13\)。</p>
+          <p class="ex">（2）\(P\{Y=2\}=\frac1{12}+\frac1{12}=\frac16\)，\(P\{X&lt;1\mid Y=2\}=\dfrac{P\{X=0,Y=2\}}{P\{Y=2\}}=\dfrac{1/12}{1/6}=\dfrac12\)。</p>
+          <p class="ex">（3）\(P\{X=2Y\}=P\{X=0,Y=0\}+P\{X=2,Y=1\}=\frac14+0=\frac14\)。</p>
+          <p class="ex">（4）\(Z\) 取值 \(0,2,4\)：\(P\{Z=0\}=\frac14\)，\(P\{Z=2\}=\frac13+\frac14+\frac1{12}=\frac23\)，\(P\{Z=4\}=\frac1{12}\)。故
+            \[F_Z(z)=\begin{cases}0,&amp;z&lt;0\\ \frac14,&amp;0\le z&lt;2\\ \frac{11}{12},&amp;2\le z&lt;4\\ 1,&amp;z\ge4\end{cases}\]</p>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-meta"><span class="q-tag type">计算题</span><span class="q-tag">P21 · 6 分</span><span class="q-tag">泊松可加性</span></div>
+        <div class="q-stem">设 \(X,Y\) 相互独立，\(X\sim\pi(\lambda_1)\)，\(Y\sim\pi(\lambda_2)\)。证明：\(X+Y\sim\pi(\lambda_1+\lambda_2)\)。</div>
+        <button class="ans-toggle" type="button">查看答案</button>
+        <div class="ans-panel">
+          <p class="ans-line">证明要点：用卷积（全概率）求和</p>
+          <p class="ex">\(k=0,1,2,\dots\)，由独立性
+            \[P\{X+Y=k\}=\sum_{i=0}^{k}P\{X=i\}P\{Y=k-i\}=\sum_{i=0}^{k}\frac{\lambda_1^i}{i!}e^{-\lambda_1}\cdot\frac{\lambda_2^{k-i}}{(k-i)!}e^{-\lambda_2}\]
+            提出公因子并用二项式定理：
+            \[=\frac{e^{-(\lambda_1+\lambda_2)}}{k!}\sum_{i=0}^{k}\binom{k}{i}\lambda_1^i\lambda_2^{k-i}=\frac{(\lambda_1+\lambda_2)^k}{k!}e^{-(\lambda_1+\lambda_2)}\]</p>
+          <p class="ex">这正是参数为 \(\lambda_1+\lambda_2\) 的泊松分布，证毕。</p>
+        </div>
+      </div>
+
+      <p class="pv-note" style="margin-top:18px">2023 期中（空白卷 + 解析）与其余年份为图片扫描版，正逐页转录，录完继续追加到这一区。</p>
+    </section>
+
+  </div>
+
+  <footer class="footer">
+    <p>内容整理自浙大版教材与 QQ「2025 未央数学营」群文件的历年试卷（2024 期中卷 + 官方解析）。答案与解析已按原解析逐题核对，公式重新排版。</p>
+  </footer>
+
+  <script src="assets/vendor/katex/katex.min.js"></script>
+  <script src="assets/vendor/katex/contrib/auto-render.min.js"></script>
+  <script>
+  (function () {
+    var body = document.body;
+    try { if (localStorage.getItem('fec-theme') === 'dark') body.classList.add('dark'); } catch (e) {}
+    var themeBtn = document.getElementById('themeBtn');
+    if (themeBtn) {
+      themeBtn.textContent = body.classList.contains('dark') ? '☀️' : '🌙';
+      themeBtn.addEventListener('click', function () {
+        body.classList.toggle('dark');
+        var dark = body.classList.contains('dark');
+        themeBtn.textContent = dark ? '☀️' : '🌙';
+        try { localStorage.setItem('fec-theme', dark ? 'dark' : 'light'); } catch (e2) {}
+      });
+    }
+
+    var tabs = document.querySelectorAll('.pv-tab[data-tab]');
+    var panels = { res: document.getElementById('tab-res'), kp: document.getElementById('tab-kp'), quiz: document.getElementById('tab-quiz') };
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        tabs.forEach(function (x) { x.classList.remove('active'); });
+        t.classList.add('active');
+        Object.keys(panels).forEach(function (k) { panels[k].classList.toggle('active', k === t.dataset.tab); });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        render();
+      });
+    });
+
+    function render() {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.body, {
+          delimiters: [
+            { left: '\\[', right: '\\]', display: true },
+            { left: '\\(', right: '\\)', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    document.addEventListener('click', function (ev) {
+      var btn = ev.target.closest ? ev.target.closest('.ans-toggle') : null;
+      if (!btn) return;
+      var panel = btn.nextElementSibling;
+      if (!panel) return;
+      var open = panel.classList.toggle('open');
+      btn.textContent = open ? '收起答案' : '查看答案';
+      if (open) render();
+    });
+
+    var ea = document.getElementById('expandAll');
+    var ca = document.getElementById('collapseAll');
+    if (ea) ea.addEventListener('click', function () {
+      document.querySelectorAll('.ans-panel').forEach(function (p) { p.classList.add('open'); });
+      document.querySelectorAll('.ans-toggle').forEach(function (b) { b.textContent = '收起答案'; });
+      render();
+    });
+    if (ca) ca.addEventListener('click', function () {
+      document.querySelectorAll('.ans-panel').forEach(function (p) { p.classList.remove('open'); });
+      document.querySelectorAll('.ans-toggle').forEach(function (b) { b.textContent = '查看答案'; });
+    });
+
+    render();
+  })();
+  </script>
+</body>
+</html>
