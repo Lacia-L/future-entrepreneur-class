@@ -474,11 +474,11 @@ window.STUDY_INDEX = {
   "updated": "2026-12-01",
   "emoji": "📘",
   "status": "已上线",
-  "desc": "24 知识点 · 20 选择/判断 · 0 简答大题",
+  "desc": "10 章 · 45 知识点 · 56 选择/判断 · 5 计算大题 · CFA讲义22页+手写笔记",
   "hasVault": false,
   "vault_q": 0,
   "vault_mcq": 0,
-  "vault_mats": 6
+  "vault_mats": 0
  },
  "cfa-cfm": {
   "name": "CFA·企业财务管理(CFA)",
@@ -486,19 +486,19 @@ window.STUDY_INDEX = {
   "updated": "2026-12-01",
   "emoji": "📘",
   "status": "已上线",
-  "desc": "59 知识点 · 44 选择/判断 · 18 简答大题",
+  "desc": "15 章 · 68 知识点 · 70 选择/判断 · 23 计算大题 · CFA讲义11页+罗斯公司理财题库并入",
   "hasVault": false,
   "vault_q": 0,
   "vault_mcq": 0,
-  "vault_mats": 6
+  "vault_mats": 0
  },
  "cfa-port": {
   "name": "CFA·投资组合管理",
-  "teacher": "待补充",
+  "teacher": "CFA Lv.1",
   "updated": "2026-12-01",
   "emoji": "📘",
   "status": "已上线",
-  "desc": "12 知识点 · 0 选择/判断 · 0 简答大题",
+  "desc": "9 章 · 41 知识点 · 38 选择/判断 · 6 计算大题 · CFA讲义22页+手写笔记",
   "hasVault": false,
   "vault_q": 0,
   "vault_mcq": 0,
