@@ -1,0 +1,3342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>七门新课复习站 · 学习通课程整理</title>
+<style>
+:root{
+  --bg:#f2eee5; --paper:#fffdf8; --ink:#22262c; --ink2:#4c5158; --muted:#8a8579;
+  --line:#e4ddcf; --line2:#ece6da; --good:#2e7d55; --bad:#b3413a; --warn:#a5652c;
+  --radius:16px; --c:#2f6b5f;
+  --font-ui:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --font-display:"Songti SC","Noto Serif SC","Source Han Serif SC",SimSun,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-ui);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input{font:inherit}
+.hide{display:none!important}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 1px 0 #fff inset,0 14px 34px -30px rgba(40,35,20,.45)}
+
+/* ---------- top ---------- */
+.topwrap{position:sticky;top:0;z-index:40;background:rgba(242,238,229,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{max-width:1180px;margin:0 auto;padding:14px 24px 10px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit}
+.logo{width:38px;height:38px;border-radius:12px;background:var(--ink);color:#f6f1e6;display:grid;place-items:center;font-family:var(--font-display);font-size:20px;line-height:1}
+.brand-t b{display:block;font-size:16px;letter-spacing:.02em;line-height:1.3}
+.brand-t i{display:block;font-style:normal;font-size:10.5px;color:var(--muted);letter-spacing:.14em}
+.search{flex:1;max-width:460px;margin-left:auto;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;color:var(--muted);transition:.18s}
+.search:focus-within{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 14%,transparent)}
+.search svg{flex:0 0 auto;opacity:.55}
+.search input{flex:1;min-width:0;border:none;outline:none;background:none;color:var(--ink);font-size:14px}
+.search kbd{font-family:inherit;font-size:11px;border:1px solid var(--line);border-radius:6px;padding:0 6px;color:var(--muted)}
+.top-stat{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25;min-width:78px}
+.top-stat b{font-size:15px;font-variant-numeric:tabular-nums}
+.top-stat span{font-size:10.5px;color:var(--muted);letter-spacing:.08em}
+.coursebar{max-width:1180px;margin:0 auto;padding:0 24px 12px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.coursebar::-webkit-scrollbar{display:none}
+.ctab{flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:#fbf8f1;color:var(--ink2);font-size:13.5px;transition:.18s;white-space:nowrap}
+.ctab:hover{border-color:color-mix(in srgb,var(--c) 45%,var(--line));color:var(--ink)}
+.ctab .dot{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.ctab .cnt{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ctab.on{background:var(--ink);border-color:var(--ink);color:#f8f4ea}
+.ctab.on .cnt{color:#cfc8b9}
+.ctab.on .dot{box-shadow:0 0 0 2px rgba(255,255,255,.18)}
+
+/* ---------- layout ---------- */
+.main{max-width:1180px;margin:0 auto;padding:26px 24px 80px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
+.side{position:sticky;top:128px;display:flex;flex-direction:column;gap:14px}
+.prog{padding:16px;display:flex;align-items:center;gap:14px}
+.ring{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;background:conic-gradient(var(--c) 0%,#e9e3d7 0)}
+.ring-in{width:52px;height:52px;border-radius:50%;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ring-in b{font-size:15px;font-variant-numeric:tabular-nums}
+.ring-in span{font-size:10px;color:var(--muted);margin-top:3px}
+.prog-tx b{display:block;font-size:18px;font-variant-numeric:tabular-nums;line-height:1.2}
+.prog-tx span{font-size:12px;color:var(--muted)}
+.nav{padding:10px}
+.nav-h{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);padding:6px 10px 8px;letter-spacing:.06em}
+.nav-list{display:flex;flex-direction:column;gap:2px}
+.nav-empty{font-size:12px;color:var(--muted);padding:8px 10px;margin:0}
+.nav-item{display:flex;align-items:flex-start;gap:9px;text-align:left;padding:8px 10px;border-radius:10px;color:var(--ink2);font-size:13px;line-height:1.45;transition:.15s}
+.nav-item .n{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;width:18px;flex:0 0 auto;padding-top:1px}
+.nav-item .t{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nav-item:hover{background:#f6f1e7;color:var(--ink)}
+.nav-item.on{background:color-mix(in srgb,var(--c) 10%,#fbf8f1);color:var(--c);font-weight:600}
+.nav-item.on .n{color:var(--c)}
+
+/* ---------- hero ---------- */
+.hero{padding:26px 28px;margin-bottom:24px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 11%,transparent),transparent 70%);pointer-events:none}
+.kicker{font-size:11px;letter-spacing:.2em;color:var(--c);font-weight:700;margin:0 0 6px}
+.hero h1{font-family:var(--font-display);font-weight:700;font-size:34px;line-height:1.25;margin:0 0 12px;letter-spacing:.01em;position:relative}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:12px;color:var(--ink2);background:#f6f2e9;border:1px solid var(--line2);border-radius:999px;padding:3px 10px}
+.chip.pending{color:var(--warn);background:#fbf4e6;border-color:#eadfc6}
+.tipbox{margin-top:18px;background:color-mix(in srgb,var(--c) 6%,#fffdf8);border:1px solid color-mix(in srgb,var(--c) 18%,var(--line));border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.tipbox p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.8}
+.lab{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;font-size:10.5px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:#fbf8f1;white-space:nowrap;line-height:1.6}
+.resbox{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.resbox summary{cursor:pointer;font-size:13px;color:var(--muted);list-style:none}
+.resbox summary::-webkit-details-marker{display:none}
+.resbox summary::before{content:"+";margin-right:8px;color:var(--c);font-weight:700}
+.resbox[open] summary::before{content:"−"}
+.resbox ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:12px 0 0}
+.resbox li{font-size:12px;background:#f7f3ea;border:1px solid var(--line2);border-radius:8px;padding:3px 8px;color:var(--ink2)}
+.resbox .note{font-size:12px;color:var(--muted);margin:10px 0 0;line-height:1.7}
+.hero-stats{display:flex;gap:30px;margin-top:22px;padding-top:18px;border-top:1px dashed var(--line)}
+.stat b{font-family:var(--font-display);font-size:26px;display:block;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;color:var(--muted)}
+
+/* ---------- chapters ---------- */
+.chapter{margin-bottom:36px;scroll-margin-top:130px}
+.ch-head{display:flex;align-items:flex-start;gap:14px;margin:0 0 14px 2px}
+.ch-num{font-family:var(--font-display);font-size:30px;line-height:1;color:color-mix(in srgb,var(--c) 70%,#9a927f);font-variant-numeric:tabular-nums}
+.ch-title h2{font-family:var(--font-display);font-size:22px;margin:0;line-height:1.35}
+.ch-title p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+.pt{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-bottom:14px;box-shadow:0 1px 0 #fff inset,0 14px 34px -30px rgba(40,35,20,.5)}
+.pt h3{font-family:var(--font-display);font-size:17.5px;margin:0 0 14px;display:flex;gap:9px;align-items:baseline;line-height:1.5}
+.pn{font-size:11px;font-family:var(--font-ui);color:var(--c);background:color-mix(in srgb,var(--c) 9%,#fff);border-radius:6px;padding:1px 6px;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.blk{display:flex;gap:10px;margin-top:10px;align-items:flex-start}
+.blk .tx{font-size:14.5px;line-height:1.85;color:var(--ink2);min-width:0;word-break:break-word}
+.plain{background:color-mix(in srgb,var(--c) 5%,#fbf8f1);border-left:3px solid color-mix(in srgb,var(--c) 55%,transparent);border-radius:0 10px 10px 0;padding:10px 12px}
+.plain .tx{color:var(--ink)}
+.plain>.lab{color:var(--c);border-color:color-mix(in srgb,var(--c) 30%,var(--line));background:#fff}
+.blk.exam>.lab{color:var(--warn);border-color:#e6d3b3;background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.box{border-radius:12px;padding:10px 12px;border:1px solid var(--line2)}
+.box.key{background:#fbf6ea;border-color:#eadfc6}
+.box.trap{background:#fbf1ee;border-color:#efd9d2}
+.box .lab{background:#fff}
+.box.key .lab{color:var(--warn);border-color:#e6d3b3}
+.box.trap .lab{color:var(--bad);border-color:#ecc9c2}
+.box ul{margin:8px 0 0;padding:0;list-style:none}
+.box li{position:relative;padding-left:14px;font-size:13px;line-height:1.7;color:var(--ink2);margin-top:4px;word-break:break-word}
+.box li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.35}
+
+/* ---------- quiz ---------- */
+.quiz{margin-top:18px;background:#f8f4ea;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.quiz-h{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.quiz-h .zt{font-family:var(--font-display);font-size:16px;font-weight:700}
+.qh-sub{font-size:11px;color:var(--muted)}
+.q{background:var(--paper);border:1px solid var(--line2);border-radius:12px;padding:14px 16px;margin-top:10px;scroll-margin-top:140px}
+.q-meta{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);margin-bottom:6px;flex-wrap:wrap}
+.badge{font-size:10.5px;padding:1px 6px;border-radius:5px;background:#eee8db;color:#6b6558;letter-spacing:.06em}
+.qres{margin-left:auto;font-size:11.5px;font-variant-numeric:tabular-nums}
+.qres.ok{color:var(--good);font-weight:600}
+.qres.bad{color:var(--bad);font-weight:600}
+.q-text{font-size:14.5px;line-height:1.8;word-break:break-word}
+.opts{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.opt{display:flex;align-items:flex-start;gap:10px;text-align:left;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff;transition:.15s;font-size:14px;line-height:1.6;width:100%}
+.opt i{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:11.5px;color:var(--muted);margin-top:1px}
+.opt span{min-width:0;word-break:break-word}
+.opt:hover{border-color:color-mix(in srgb,var(--c) 45%,var(--line));background:#fdfbf6}
+.opt.multi i{border-radius:6px}
+.opt.sel{border-color:var(--c);background:color-mix(in srgb,var(--c) 7%,#fff)}
+.opt.sel i{background:var(--c);color:#fff;border-color:var(--c)}
+.opt.right{border-color:var(--good);background:#eef7f1}
+.opt.right i{background:var(--good);color:#fff;border-color:var(--good)}
+.opt.wrong{border-color:var(--bad);background:#fdf0ee}
+.opt.wrong i{background:var(--bad);color:#fff;border-color:var(--bad)}
+.q[data-done] .opt{cursor:default}
+.explain{margin-top:10px;background:#f6f2e8;border-left:3px solid #cfc3aa;border-radius:0 8px 8px 0;padding:9px 12px;font-size:13px;line-height:1.75;color:var(--ink2);animation:fade .25s ease}
+.explain .lab{margin-right:8px;vertical-align:1px}
+.explain[hidden]{display:none}
+.ans{margin-top:10px;background:#eef5f1;border-left:3px solid var(--good);border-radius:0 8px 8px 0;padding:10px 12px;font-size:13.5px;line-height:1.8;color:var(--ink2);animation:fade .25s ease}
+.ans .lab{color:var(--good);border-color:#cfe3d6;background:#fff;margin-right:8px;vertical-align:1px}
+@keyframes fade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+
+/* ---------- empty / misc ---------- */
+.empty{padding:30px 28px;margin-bottom:24px}
+.empty-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.empty h2{font-family:var(--font-display);font-size:22px;margin:6px 0 10px}
+.empty p{color:var(--ink2);font-size:14px;margin:8px 0}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;padding:0;list-style:none;margin:16px 0 0}
+.feat li{font-size:13px;color:var(--muted)}
+.feat b{color:var(--ink);margin-right:6px;font-weight:600}
+.schema{margin-top:16px;border-top:1px dashed var(--line);padding-top:12px}
+.schema summary{cursor:pointer;font-size:13px;color:var(--c);list-style:none}
+.schema summary::-webkit-details-marker{display:none}
+.schema pre{background:#24272c;color:#e8e2d4;border-radius:12px;padding:14px;overflow:auto;font-size:12px;line-height:1.7;font-family:Consolas,Menlo,monospace;margin:12px 0 0}
+.filterbar{font-size:12.5px;color:var(--muted);margin:-6px 0 16px 2px}
+.foot{max-width:1180px;margin:0 auto;padding:0 24px 40px;color:var(--muted);font-size:11.5px;letter-spacing:.04em}
+.ov{text-decoration:overline;padding-top:1px}
+
+/* ---------- responsive ---------- */
+@media(max-width:980px){
+  .main{grid-template-columns:minmax(0,1fr);padding:16px 16px 70px;gap:6px}
+  .side{position:static;display:block;min-width:0}
+  .content{min-width:0}
+  .prog{display:none}
+  .nav{margin:0 0 12px;padding:8px}
+  .nav-h{display:none}
+  .nav-list{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:2px}
+  .nav-empty{padding:6px 8px}
+  .nav-item{flex:0 0 auto;max-width:250px;background:#fbf8f1;border:1px solid var(--line2);border-radius:999px;padding:6px 12px;align-items:center}
+  .nav-item .t{-webkit-line-clamp:1;white-space:nowrap;display:block;text-overflow:ellipsis}
+  .nav-item .n{width:auto}
+  .top{padding:12px 16px 8px;flex-wrap:wrap;gap:10px}
+  .search{order:3;max-width:none;flex-basis:100%;margin:0}
+  .coursebar{padding:0 16px 10px}
+  .hero{padding:22px 18px}
+  .hero h1{font-size:27px}
+  .chapter{scroll-margin-top:160px}
+  .pt{padding:16px 14px}
+  .quiz{padding:12px}
+}
+@media(max-width:560px){
+  .hero-stats{gap:18px}
+  .stat b{font-size:22px}
+  .grid{grid-template-columns:1fr}
+  .feat{grid-template-columns:1fr}
+  .brand-t i{display:none}
+  .top-stat{display:none}
+}
+@media print{
+  .topwrap,.side,.foot,.search{display:none!important}
+  .main{display:block;padding:0}
+  .pt,.quiz,.hero{break-inside:avoid;box-shadow:none}
+  body{background:#fff}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="topwrap">
+    <header class="top">
+      <a class="brand" href="#" aria-label="期末复习站">
+        <span class="logo">复</span>
+        <span class="brand-t"><b>七门新课复习站</b><i>学习通 · 概率论 / 公共关系 / 人力资源已上线</i></span>
+      </a>
+      <label class="search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input id="search" type="search" placeholder="搜知识点、公式、题目……" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+      <div class="top-stat"><b id="topStat">–</b><span id="topSub">自测进度</span></div>
+    </header>
+    <nav class="coursebar" id="coursebar" aria-label="课程切换"></nav>
+  </div>
+  <main class="main">
+    <aside class="side" id="side"></aside>
+    <section class="content" id="content"></section>
+  </main>
+  <footer class="foot">7 门新增加课程 · 章节与题目来自学习通实际页面抓取，讲解与解析由 DeepSeek 整理并经多模型校验 · 未建课的 4 门如实标注，不编内容</footer>
+</div>
+
+<script>window.DATA = window.DATA || [];</script>
+<!-- DATA:BEGIN -->
+<script>/* ==== data/data_gailv_1.js ==== */
+// ===== 概率论与数理统计B（杭电 · 冯晓萌）=====
+// 框架、作业题、资料清单来自学习通抓取；通俗讲解与解析为自编，公式已经过多模型校验。
+DATA.push({
+  id:"gailv",
+  name:"概率论与数理统计B",
+  teacher:"冯晓萌",
+  code:"(2026-2027-1)-A0720020-01",
+  meta:"106 个任务点 · 4 次作业 + 单元检测 · 教材：浙大《概率论与数理统计》",
+  tip:"老师把作业按周命名（0914/0921/0928/1012/1019…），每次作业基本就是那一两周讲的知识点，期末题跟作业同源。第一章（事件与概率）+ 第二章（随机变量）占选择题最多，第六章（抽样分布）和第七章（估计检验）是计算大题主战场。",
+  resources:[
+    "课本.pdf（225MB）","习题全解指南.pdf（25MB）",
+    "Ch7.1 参数的点估计 / Ch7.2 估计量的评选标准 / Ch7.3 区间估计 / Ch7.4 正态总体均值与方差的区间估计",
+    "Ch8.1 假设检验 / Ch8.2 正态总体均值的假设检验 / Ch8.3 正态总体方差的假设检验",
+    "第一二三章期中复习2019.10.pdf","7第七讲：第一二三章习题课1.ppt","15学习任务与要求总复习.ppt",
+    "学习任务与要求（第四/七/八章）.ppt","课程设计（第一/四/五/六/七/八章）.doc","第8章假设检验合.pdf"
+  ],
+  resNote:"学习通资料区共 30 个文件；课件直链被 CDN 访问控制（403）挡住，无法批量下载，已按老师章节标题把知识框架完整还原到下面。",
+  chapters:[
+  {
+    title:"第1章 概率论的基本概念",
+    pts:[
+      {t:"随机试验、样本空间、事件",
+       f:"书面：随机试验 E 满足三个条件：①在相同条件下可重复进行；②每次试验的可能结果不止一个，且能明确写出所有可能结果；③进行一次试验之前不能确定哪一个结果会出现。E 的所有基本结果组成的集合称为样本空间，记作 S（或 Ω）。S 的任一子集称为随机事件，简称事件；只含一个样本点的事件称基本事件；S 本身称必然事件，∅ 称不可能事件。",
+       p:"通俗：随机试验就是「过程能重演、结果说不准」的实验——抛硬币、投篮、抽检产品都算。样本空间是你能想到的全部结局清单，写清单是概率论第一基本功。事件就是清单里挑出来的若干条：抛骰子看「点数大于4」，就是挑出 {5,6}。判断样本空间对不对，问自己一句话：试验做完，我能不能唯一确定落在哪一格？",
+       k:["S = 所有基本结果的集合","{5,6} ⊂ S 是一个事件","必然事件 S，不可能事件 ∅"],
+       d:["样本空间不是唯一的，取决于你观察的精细程度（记录「正面次数」和记录「每次正反」是两个不同的 S）","「生产直到有10件正品为止，记录总件数」→ S={10,11,12,…}，不是从 1 开始，最少也要生产10件"]},
+      {t:"事件间的关系与运算",
+       f:"书面：包含 A⊂B（A 发生必导致 B 发生）；相等 A=B；和事件 A∪B（A、B 至少一个发生）；积事件 A∩B 或 AB（A、B 同时发生）；差事件 A−B（A 发生而 B 不发生）；互不相容（互斥）AB=∅；对立事件（逆事件）Ā，满足 AB=∅ 且 A∪B=S。运算律：交换律、结合律、分配律 A(B∪C)=AB∪AC，以及对偶律（德摩根律）：<span class='ov'>A∪B</span>=Ā∩B̄，<span class='ov'>AB</span>=Ā∪B̄。",
+       p:"通俗：把事件想成「人群」：∪ 是「并群」，∩ 是「同时属于两个群」，A−B 是「A群里踢掉B群的人」，互斥是两群没交集，对立是两群不重叠且刚好合起来是全体。德摩根律的白话是：「不是(A或B)」=「既不A也不B」。写「只发生A」= AB̄C̄，「不多于两个发生」= 不是三个都发生 = <span class='ov'>ABC</span>，「至少一个」= A∪B∪C，「都不发生」= Ā B̄ C̄ = <span class='ov'>A∪B∪C</span>。",
+       k:["A−(B∪C) = AB̄C̄ =「A发生且B、C都不发生」","(A−B)∪(B−C) = (A∪B)−BC","只发生A：AB̄C̄；不多于两个发生：<span class='ov'>ABC</span>","互斥：AB=∅；对立：AB=∅ 且 A∪B=S"],
+       d:["互斥不一定对立，对立一定互斥（对立还要「加起来是全体」）","(A−B)∪(B−C) 老师常考，答案不是 (A∪B)−C，而是 (A∪B)−BC"]},
+      {t:"概率的定义与性质",
+       f:"书面：概率是定义在事件域上的集合函数 P，满足公理：①非负性 0≤P(A)≤1；②规范性 P(S)=1；③可列可加性：若 A₁,A₂,… 两两互斥，则 P(∪Aᵢ)=ΣP(Aᵢ)。性质：P(Ā)=1−P(A)；P(A−B)=P(A)−P(AB)；若 B⊂A 则 P(B)≤P(A)；加法公式 P(A∪B)=P(A)+P(B)−P(AB)；P(A∪B∪C)=ΣP(A)−ΣP(AB)+P(ABC)。",
+       p:"通俗：概率就是「满足三条规矩的分配方案」：不能是负数、全部加起来必须是1、互不重叠的事件可以按比例相加。做题最常用的两个是「补集法」（至少有一个 → 用 1 减去一个都没有）和「容斥」（两个圈面积相加，重叠部分被算了两次，要减一次）。",
+       k:["P(A∪B)=P(A)+P(B)−P(AB)","P(A∪B∪C)=ΣP(A)−ΣP(AB)+P(ABC)","P(A−B)=P(A)−P(AB)；B⊂A 时 P(A−B)=P(A)−P(B)","0概率事件不一定是不可能事件（几何概型里一条线的概率为0却可能发生）"]},
+      {t:"古典概型（等可能概型）",
+       f:"书面：试验的样本空间只有有限个样本点，且每个样本点等可能，则 P(A)=A 所含样本点数 / 样本点总数。抽签与取球问题遵循「与先后无关」原则；分球问题把每个球视为可分辨的，总的放法为 n^k 或组合分配。",
+       p:"通俗：古典概型 = 「数个数」。前提是每种结果一样公平（均匀硬币、随机抽）。数的时候最容易错的是「有没有顺序」：分子分母必须用同一套标准，要么都排队（用排列 A），要么都不排队（用组合 C）。抽球：一次性抓一把 → 用 C；一个一个不放回 → 也用 C，且概率与第几次抽无关。",
+       k:["P(A)=有利样本点数/总样本点数","放回抽样：n^k 种；不放回：C(n,k) 或 A(n,k)","「5双鞋子任取4只，至少配成一双」= 1 − 全部不配对 = 1 − C(5,4)·2⁴/C(10,4) = 13/21","次品抽样：恰有90件次品 = C(400,90)C(1100,110)/C(1500,200)；「至少2件」用 1 − (0件 + 1件)"]},
+      {t:"条件概率与乘法公式",
+       f:"书面：设 P(B)>0，在 B 发生的条件下 A 的条件概率为 P(A|B)=P(AB)/P(B)。乘法公式：P(AB)=P(B)P(A|B)；P(ABC)=P(A)P(B|A)P(C|AB)。若 P(AB)>0 且 P(ABC)>0 也有相应链式分解。",
+       p:"通俗：条件概率就是「换地球」——把视野缩小到 B 这个小圈子里，A 的比例就是 P(A|B)。所以分母不再是1，而是 P(B)。「已知第二次及格，求第一次及格的概率」这种句式，看到「已知…求…」就是条件概率。",
+       k:["P(A|B)=P(AB)/P(B)","P(AB)=P(A)P(B|A)","P(A|B)=1 且 P(B)>0 ⟹ AB=A ⟹ A∪B=B、A∩B=A","注意：P(A|B)=P(A) 不代表 A=Ω"],
+       d:["老师作业原题：P(A)=1/4，P(B|A)=1/3，P(A|B)=1/2 ⟹ P(AB)=1/12，P(B)=P(AB)/P(A|B)=1/6，P(A∪B)=1/4+1/6−1/12=1/3"]},
+      {t:"全概率公式与贝叶斯公式",
+       f:"书面：若 B₁,…,Bₙ 两两互斥、∪Bᵢ=S 且 P(Bᵢ)>0，则对任意事件 A 有 P(A)=ΣᵢP(Bᵢ)P(A|Bᵢ)（全概率公式）。进而 P(Bᵢ|A)=P(Bᵢ)P(A|Bᵢ)/ΣⱼP(Bⱼ)P(A|Bⱼ)（贝叶斯公式）。",
+       p:"通俗：全概率 = 「分情况算再加回来」：不知道从哪条路来的，就把每条路（原因）各自的概率乘上这条路上发生结果的可能性，最后加总。贝叶斯 = 「结果已知，倒推是哪条路」，本质是把自己刚算出来的 P(A) 当分母做归一化。做题口诀：先找「原因层」（男/女、发A/发B、第一次及格/不及格），再找「结果层」（色盲、收到A、第二次及格）。",
+       k:["P(A)=ΣP(Bᵢ)P(A|Bᵢ)","P(Bᵢ|A)=P(Bᵢ)P(A|Bᵢ)/P(A)","贝叶斯关键：先算分母 P(A)，再取你要的那一条分子","「撤回/误收」型：P(发A)=2/3，P(收A)=2/3×0.98+1/3×0.01=0.6533…"],
+       d:["经典陷阱：概率必须按「先因后果」的顺序乘，P(A被误收为B)≠P(B被误收为A)","作业1012/928 原题：色盲题答案 20/21；信息传送题答案 196/197"]},
+      {t:"事件的独立性",
+       f:"书面：若 P(AB)=P(A)P(B)，称 A 与 B 相互独立。两事件独立 ⟹ 相应组合也独立（A 与 B̄、Ā 与 B、Ā 与 B̄ 均独立）。n 个事件相互独立要求任意 k 个的积事件概率都等于各自概率之积（两两独立 ⟸  stronger 相互独立，反之不成立）。",
+       p:"通俗：独立 = 「你知道我的消息，对我毫无帮助」，即 P(A|B)=P(A)。判断三件事是否相互独立，除了两两乘积对得上，还必须三个一起乘也对（反例：两个硬币 + 「结果相同」这个事件，两两独立但三个不独立）。",
+       k:["独立：P(AB)=P(A)P(B)","独立 ⟹ P(A∪B)=P(A)+P(B)−P(A)P(B)","若 P(A)=0 或 P(A)=1，则 A 与任意事件独立","P(ABC)=P(A)P(B)P(C) 与两两独立一起才叫相互独立"],
+       d:["作业原题：P(A)=1/2，P(A∪B)=4/5，独立 ⟹ 4/5=1/2+P(B)−P(B)/2 ⟹ P(B)=3/5","P(A)=0 时 ABD 对（P(AB)=0、独立、P(A∪B)=P(B)），C 错在 P(B|A) 分母为0无意义"]},
+      {t:"贝努里（Bernoulli）概型与几何分布",
+       f:"书面：n 重贝努里试验中事件 A 恰好发生 k 次的概率为 C(n,k)p^k(1−p)^(n−k)；「首次成功发生在第 k 次」服从几何分布，P(X=k)=(1−p)^(k−1)p，k=1,2,…。",
+       p:"通俗：独立重复 = 同一招反复放。要求「第 k 次才第一次成功」，就是前面全失败（连续 k−1 次）再乘一次成功。偶数次才首次成功 = 先把所有偶数项加起来，是等比级数求和。",
+       k:["P(X=k)=(1−p)^(k−1)p，k=1,2,…","首次成功在偶数次的概率 = Σⱼ(1−p)^(2j−1)p = p(1−p)/(1−(1−p)²)","几何分布的「无记忆性」：P(X>m+n|X>m)=P(X>n)"],
+       d:["作业原题：p=0.45，未中0.55 ⟹ 答案 (0.55×0.45)/(1−0.55²)"]},
+      {t:"隐私保护随机应答（全概率应用）",
+       f:"书面：随机应答技术（Warner 模型变体）：被试先按已知概率分布随机决定回答哪个敏感问题，观测到「是」的总概率为 P(是)=P(问题1)P(是|问题1)+P(问题2)P(是|问题2)，据此反解敏感比例。",
+       p:"通俗：抛骰子决定答哪个问题，问的人不知道你答的是哪个，你就敢乱说；但统计上「是」的总量里，能按比例扣除「生日在7月前」那部分，剩下的就是敏感人群规模。本质是解一元一次方程。",
+       k:["P(回答问题1)=2/6=1/3，回答问题2=2/3","1390/7800=0.17824 = (1/3)(6/12 附近生日比例) + (2/3)q ⟹ 解 q 再乘 7800","老师给的答案是 135 人（q≈1.73%）"],
+       d:["这类题只需把「已知的、可以公开算的比例」扣掉，剩下的归给敏感问题；别忘最后乘总人数"]},
+      {t:"第一章易错点清单",
+       f:"书面：①「至少一个」优先用 1−P(一个都不)；②P(AB)=0 不代表 A、B 互斥（可能只是概率为0）；③条件概率要求分母事件概率大于0；④互斥与独立是两回事：互斥指不能同时发生，独立指概率不互相影响；⑤古典概型必须保证等可能。",
+       p:"通俗：最容易翻车的三个「看起来一样其实不一样」：互斥 vs 独立（互斥是「不能同框」，独立是「互不影响」，P(A)>0、P(B)>0 时互斥必不独立）；P(A)=0 vs A=∅；「已知」后面跟的是条件（分母），不是要求的目标。",
+       k:["互斥：AB=∅；独立：P(AB)=P(A)P(B)","P(A)>0,P(B)>0 且互斥 ⟹ 一定不独立","P(A)=0 ⟹ P(AB)=0 ⟹ A 与任意 B 独立"],
+       d:["老师原题：P(A)=0 则正确的是 P(AB)=0、A与B独立、P(A∪B)=P(B)（ABD），C 错在 P(B|A) 分母为0"]},
+    ],
+    quiz:[
+      {tp:"single",src:"作业928-1",q:"信息 A 与 B 传送的频繁程度为 2:1。A 被误收作 B 的概率为 0.02，B 被误收作 A 的概率为 0.01。若接收站收到的信息是 A，则原发信息是 A 的概率为",
+       o:["2/3","97/98","98/99","196/197"],a:"D",
+       ex:"设 A=发A（P=2/3），B=发B（P=1/3）。P(收A)=2/3×0.98+1/3×0.01=(1.96+0.01)/3=1.97/3。贝叶斯：P(A|收A)=(2/3×0.98)/(1.97/3)=1.96/1.97=196/197。"},
+      {tp:"single",src:"作业928-2",q:"设 A,B,C 为任意随机事件，且 P(ABC)>0。如果 P(AB|C)=P(A|C)P(B|C)，则",
+       o:["P(B|AC)=P(B|A)","P(C|AB)=P(C|A)","P(C|AB)=P(C|B)","P(B|AC)=P(B|C)"],a:"D",
+       ex:"把条件概率展开：P(AB|C)=P(A|C)P(B|C) ⟹ P(ABC)/P(C)=[P(AC)/P(C)]·[P(BC)/P(C)] ⟹ P(ABC)=P(AC)P(BC)/P(C)。于是 P(B|AC)=P(ABC)/P(AC)=P(BC)/P(C)=P(B|C)。直观说法：在 C 这个小世界里 A 与 B 独立，再知道 A 也不改变 B 的比例。"},
+      {tp:"single",src:"作业928-3",q:"已知男子有 5% 是色盲患者，女子有 0.25% 是色盲患者。从男女人数相等的人群中随机挑选一人，恰好是色盲患者，则此人是男性的概率为",
+       o:["19/20","5/21","1/2","20/21"],a:"D",
+       ex:"P(男|色)=0.5×0.05/(0.5×0.05+0.5×0.0025)=0.05/0.0525=20/21。"},
+      {tp:"single",src:"作业928-4",q:"设每次射击命中目标的概率为 p，各次射击相互独立，令 X 表示首次命中目标时的射击次数，则 P(X=k) 为",
+       o:["λᵏe^(−λ)/k!，k=0,1,2,…","C(n,k)pᵏ(1−p)^(n−k)，k=0,1,…,n","pᵏ(1−p)，k=0,1,2,…","(1−p)^(k−1)p，k=1,2,…"],a:"D",
+       ex:"「首次成功发生在第 k 次」= 前 k−1 次全失败 × 第 k 次成功，几何分布 (1−p)^(k−1)p。A 是泊松，B 是二项，C 是把失败/成功写反了。"},
+      {tp:"single",src:"作业928-5",q:"骰子敏感问题调查：出现 1 或 2 点回答问题(1)「你的生日在 7 月 1 日之前吗」，否则回答问题(2)「你需要心理疏导吗」。某校 7800 名大一生全部有效答卷，1390 人回答「是」，估计需要心理疏导的学生人数最可能是",
+       o:["180","230","210","135"],a:"D",
+       ex:"P(是)=1/3×P(生日在7月前)+2/3×q。取 P(生日在7月前)≈181/365≈0.496：1390/7800=0.17821=1/3×0.496+2/3×q ⟹ q≈(0.17821−0.16533)×3/2≈0.0193，人数≈0.0193×7800≈151，最接近选项 135。若按半年 0.5 算则 q=0.01732，人数=135。老师答案 135（按生日概率取 1/2）。"},
+      {tp:"single",src:"作业928-6",q:"设事件 A,B 相互独立，P(A)=1/2，P(A∪B)=4/5，则 P(B) 等于",
+       o:["2/5","1/5","3/5","4/5"],a:"C",
+       ex:"独立 ⟹ P(A∪B)=P(A)+P(B)−P(A)P(B)=1/2+P(B)/2=4/5 ⟹ P(B)=3/5。"},
+      {tp:"single",src:"作业928-7",q:"某学生接连参加同一课程两次考试，第一次及格概率 p，第一次及格后第二次及格的概率 p，第一次不及格后第二次及格的概率 p/2。已知第二次已经及格，则他第一次及格的概率为",
+       o:["p","2p/(1+p)","p/(1+p)","2p/(1+2p)"],a:"B",
+       ex:"P(二及)=p·p+(1−p)(p/2)=p²+p/2−p²/2=p²/2+p/2。P(一及|二及)=p²/(p²/2+p/2)=2p²/(p²+p)=2p/(1+p)。"},
+      {tp:"single",src:"作业928-9",q:"同上一题背景，若至少有一次及格就能取得资格，则取得该资格的概率为",
+       o:["p+(1−p)p/2","p²","1−(1−p)²","p+(1−p)p"],a:"A",
+       ex:"分两条路：第一次就及格 p；第一次不及格但第二次及格 (1−p)·p/2。相加得 p+(1−p)p/2。"},
+      {tp:"single",src:"作业928-8",q:"某射手击中目标的概率为 0.45，未击中的概率为 0.55，各次射击相互独立。若要求首次击中出现在偶数次射击，则其概率为",
+       o:["0.55×0.45","0.45²/(1−0.55²)","0.45/(1−0.55)","(0.55×0.45)/(1−0.55²)"],a:"D",
+       ex:"P=Σ_{j≥1}0.55^(2j−1)·0.45=0.55·0.45·Σ(0.55²)^(j−1)=0.55×0.45/(1−0.55²)=0.2475/0.6975≈0.3548。"},
+      {tp:"multi",src:"作业928-10",q:"若 P(A)=0，则对任意事件 B，下列说法正确的是",
+       o:["P(AB)=0","事件 A 与事件 B 相互独立","P(B|A) 一定存在，且等于 P(B)","P(A∪B)=P(B)"],a:"ABD",
+       ex:"P(AB)≤P(A)=0 ⟹ P(AB)=0（A 对）；P(AB)=0=P(A)P(B) ⟹ 独立（B 对）；P(B|A)=P(AB)/P(B) 分母为 0，条件概率无定义（C 错）；P(A∪B)=P(A)+P(B)−P(AB)=P(B)（D 对）。"},
+      {tp:"single",src:"作业921-1",q:"若 P(A)=1/4，P(B|A)=1/3，P(A|B)=1/2，则 P(A∪B) 等于",
+       o:["1/3","1/2","1/4","2/3"],a:"A",
+       ex:"P(AB)=P(A)P(B|A)=1/4×1/3=1/12；P(B)=P(AB)/P(A|B)=1/12÷1/2=1/6；P(A∪B)=1/4+1/6−1/12=3/12+2/12−1/12=4/12=1/3。"},
+      {tp:"single",src:"作业921-2",q:"在 1500 件产品中有 400 件次品、1100 件正品。任取 200 件，恰有 90 件次品的概率为",
+       o:["A(400,90)A(1100,110)/A(1500,200)","C(400,90)C(1100,110)/C(1500,200)","C(1100,90)C(400,110)/C(1500,200)","C(400,90)/C(1500,200)"],a:"B",
+       ex:"「任取」= 不放回且不计顺序 ⟹ 全部用组合。次品取 90 件（C(400,90)）× 正品取 110 件（C(1100,110)）÷ 总取法 C(1500,200)。C 项把两个组的容量写反了。"},
+      {tp:"single",src:"作业921-5",q:"同上背景，任取 200 件，至少有 2 件次品的概率为",
+       o:["[C(400,0)C(1100,200)+C(400,1)C(1100,199)]/C(1500,200)","1−[C(400,0)C(1100,200)+C(400,1)C(1100,199)]/C(1500,200)","C(400,2)C(1100,198)/C(1500,200)","1−C(400,0)C(1100,200)/C(1500,200)"],a:"B",
+       ex:"「至少 2 件」的对面是「0 件或 1 件」，用 1 减去它。C 项只是「恰好 2 件」。"},
+      {tp:"single",src:"作业921-3",q:"设 A,B,C 为 3 个随机事件，则随机事件 (A−B)∪(B−C) 等于",
+       o:["(A∪B)−C","A−(B∪C)","(A∪B)−BC","A∪(B−C)"],a:"C",
+       ex:"两个集合事件相等就互相包含来证。x∈(A−B)∪(B−C)：若 x∈A−B 则 x∈A∪B 且 x∉B，故 x∉BC；若 x∈B−C 则 x∈A∪B 且 x∉C，故 x∉BC；所以左⊂(A∪B)−BC。反之 x∈(A∪B)−BC：若 x∉B 则 x∈A−B；若 x∈B，由 x∉BC 知 x∉C，即 x∈B−C。两边互含，选 C。"},
+      {tp:"single",src:"作业921-6",q:"设 A,B,C 为 3 个随机事件，则随机事件 A−(B∪C) 表达正确的是",
+       o:["A 发生，B,C 不都发生","A 发生，B,C 都不发生","A 不发生，B,C 不都发生","A 不发生，B,C 都不发生"],a:"B",
+       ex:"A−(B∪C)=A<span class='ov'>B∪C</span>=AB̄C̄，即 A 发生且 B、C 都不发生。"},
+      {tp:"single",src:"作业921-7",q:"设 A,B 为随机事件，且 P(B)>0，P(A|B)=1，则必有",
+       o:["P(A∪B)>P(B)","P(A∪B)=P(B)","P(A∪B)>P(A)","P(A∪B)=P(A)"],a:"D",
+       ex:"P(A|B)=1 ⟹ P(AB)=P(B) ⟹ B 的概率全部包含在 A 中（差一个零概率集），于是 P(A∪B)=P(A)+P(B)−P(AB)=P(A)。"},
+      {tp:"single",src:"作业921-9",q:"已知 P(Ā)=0.3，P(B)=0.4，P(AB̄)=0.5，则 P(B|A∪B̄) 等于",
+       o:["1/4","1/2","1/5","3/4"],a:"A",
+       ex:"P(A)=0.7；P(AB̄)=P(A)−P(AB)=0.5 ⟹ P(AB)=0.2；P(BĀ)=0.4−0.2=0.2。P(A∪B̄)=P(A)+P(B̄)−P(AB̄)=0.7+0.6−0.5=0.8；P(B∩(A∪B̄))=P(AB)=0.2（因 B∩B̄=∅）⟹ 0.2/0.8=1/4。"},
+      {tp:"fill",src:"作业921-10",q:"设 P(A)=0.5，P(B)=0.7，且 P(A∪B)=3P(AB)，则 P(B|A)= ______（用分式表示）",a:"3/5",
+       ex:"P(A∪B)=P(A)+P(B)−P(AB)=1.2−P(AB)=3P(AB) ⟹ P(AB)=0.3；P(B|A)=0.3/0.5=3/5。"},
+      {tp:"fill",src:"作业921-11",q:"设事件 A,B,C 相互独立，且 P(A)=P(B)=P(C)=0.5，则 P(Ā∪B̄∪C̄)= ______",a:"7/8",
+       ex:"Ā∪B̄∪C̄=<span class='ov'>ABC</span>，P=1−0.5³=7/8。"},
+      {tp:"fill",src:"作业921-12",q:"设事件 A 和 B 互不相容，P(A)=0.2，P(B|A∪B)=0.6，则 P(B)= ______",a:"3/10",
+       ex:"互不相容 ⟹ AB=∅ ⟹ P(A∪B)=0.2+P(B)，且 P(B∩(A∪B))=P(B)。故 P(B)/(0.2+P(B))=0.6 ⟹ P(B)=0.3。"},
+      {tp:"single",src:"作业0914-2",q:"生产产品直到有 10 件正品为止，记录生产产品的总件数。该随机试验的样本空间为",
+       o:["S={1,2,…,10}","S={10}","S={10,11,12,…}","S={0,1,2,…,10}"],a:"C",
+       ex:"最少 10 件（全是正品），多则不设上限，所以从 10 开始到无穷。"},
+      {tp:"single",src:"作业0914-3",q:"设 P(A)=P(B)=P(C)=1/4，P(AB)=P(BC)=0，P(AC)=1/8，则 P(A∪B∪C)=",
+       o:["5/8","7/8","3/4","1/2"],a:"A",
+       ex:"=3×1/4−(0+0+1/8)+P(ABC)。P(ABC)≤P(AB)=0 ⟹ =0。故 3/4−1/8=5/8。"},
+      {tp:"single",src:"作业0914-4",q:"若事件 A 与 B 互不相容，且 P(A)=1/2，则 P(AB̄) 等于",
+       o:["1","1/4","1/2","0"],a:"C",
+       ex:"互不相容 ⟹ B⊂Ā ⟹ AB̄=A，故 P=1/2。"},
+      {tp:"single",src:"作业0914-6",q:"设 A,B,C 为三个随机事件，「只有事件 A 发生」可表示为",
+       o:["Ā BC","A(B̄∪C̄)","ABC","AB̄C̄"],a:"D",
+       ex:"只有 A 发生 = A 发生、B 不发生、C 不发生 = AB̄C̄。B 项是「A 发生且 B、C 至少有一个不发生」，范围更大。"},
+      {tp:"multi",src:"作业0914-7",q:"「A、B、C 中不多于两个发生」可表示为",
+       o:["<span class='ov'>ABC</span>","ABC","Ā∪B̄∪C̄","A∪B∪C"],a:"AC",
+       ex:"「不多于两个」= 并非三个都发生 = <span class='ov'>ABC</span>；由对偶律 <span class='ov'>ABC</span>=Ā∪B̄∪C̄。"},
+      {tp:"multi",src:"作业0914-8",q:"「三个事件中至少有一个发生」可表示为",
+       o:["A∪B∪C","<span class='ov'>ĀB̄C̄</span>","<span class='ov'>A∪B∪C</span>","ABC"],a:"AB",
+       ex:"至少一个 = 并事件 A∪B∪C；「都不发生」的对立事件就是它，故 B 也对。C 是「都不发生」，D 是「三个都发生」。"},
+      {tp:"multi",src:"作业0914-9",q:"「三个事件都不发生」可表示为",
+       o:["<span class='ov'>ABC</span>","Ā∪B̄∪C̄","<span class='ov'>A∪B∪C</span>","ĀB̄C̄"],a:"CD",
+       ex:"都不发生 = Ā∩B̄∩C̄ = <span class='ov'>A∪B∪C</span>。A、B 分别是「不多于两个」「至少一个」，方向正好相反。"},
+      {tp:"single",src:"自编·巩固",q:"设 P(A)=0.6，P(B)=0.5，且 A 与 B 相互独立，则 P(A∩B̄)=",
+       o:["0.3","0.25","0.4","0.1"],a:"A",
+       ex:"独立 ⟹ A 与 B̄ 也独立，P(A)P(B̄)=0.6×0.5=0.3。"},
+      {tp:"single",src:"自编·巩固",q:"袋中 5 白 3 黑，不放回接连取两球，已知第一次取到白球的概率下，第二次取到白球的概率为",
+       o:["4/7","5/8","1/2","5/7"],a:"A",
+       ex:"第一次取走一个白球，剩 4 白 3 黑共 7 个，故 4/7。也验证「与先后无关」：P=4/7。"},
+      {tp:"short",src:"作业928-11",q:"从编号 1,2,3,4,5 的 5 个球中任取 3 个，令 X 表示取出球中最大编号，求 X 的分布律。",
+       a:"X 只能取 3,4,5。最大号为 k 的取法：从 1…k−1 中再选 2 个，即 C(k−1,2)，总数 C(5,3)=10。<br>P(X=3)=C(2,2)/10=1/10；P(X=4)=C(3,2)/10=3/10；P(X=5)=C(4,2)/10=6/10。<br>检验：1/10+3/10+6/10=1 ✓",
+       ex:"套路：先确定 X 的取值范围，再对每个值数样本点。最大值型问题固定用「从比它小的里面挑剩下的」。"},
+      {tp:"short",src:"作业928-12",q:"一电话总机每分钟收到呼唤的次数服从参数为 4 的泊松分布，求某分钟呼唤次数大于 3 的概率。",
+       a:"X~π(4)，P(X=k)=e^(−4)4ᵏ/k!。<br>P(X>3)=1−P(0)−P(1)−P(2)−P(3)=1−e^(−4)(1+4+8+32/3)=1−e^(−4)×71/3≈1−0.4335=0.5665。",
+       ex:"泊松算「大于几」一定反过来加 0,1,2,3 四项，正着加是无穷项算不动。"},
+      {tp:"short",src:"作业928-13",q:"设事件 A 在每次试验中发生的概率为 0.3，当 A 发生不少于 3 次时指示灯发出信号。进行 7 次重复独立试验，求指示灯发出信号的概率。",
+       a:"X~B(7,0.3)，<br>P(X≥3)=1−P(X=0)−P(X=1)−P(X=2)<br>=1−C(7,0)0.7⁷−C(7,1)0.3·0.7⁶−C(7,2)0.3²·0.7⁵<br>≈1−0.0824−0.2476−0.3176=0.3524。",
+       ex:"贝努里概型「不少于」一律用 1−(下面几项)，先把 0、1、2 三项算干净再减。"}
+    ]
+  },
+  {
+    title:"第2章 随机变量及其分布",
+    pts:[
+      {t:"随机变量与分布函数的定义",
+       f:"书面：设随机试验的样本空间为 S，若对每个样本点 e∈S 都有唯一实数 X(e) 与之对应，则 X 为随机变量（离散型取值有限或可列，连续型取值充满区间）。分布函数 F(x)=P(X≤x)，−∞<x<+∞。其性质：①单调不减；②0≤F≤1，F(−∞)=0，F(+∞)=1；③右连续；④P(a<X≤b)=F(b)−F(a)。",
+       p:"通俗：随机变量就是「把结果翻译成数字」，分布函数 F(x) 是「累计进度条」——统计小于等于 x 的概率有多少。因为它是累计的，所以必然不下降、两头是 0 和 1；「区间概率」就用两个进度相减，这是所有连续型计算的地基。",
+       k:["F(x)=P(X≤x)","P(a<X≤b)=F(b)−F(a)","P(X=a)=F(a)−F(a−0)（离散型在此跳跃）","连续型：P(X=a)=0，故 ≤ 与 < 混用不影响概率"],
+       d:["给分段函数判它是不是分布函数：查「右连续 + 单调不减 + 两端 0/1」三条","由分布函数求 P{X<k} 要用左极限 F(k−0)"]},
+      {t:"离散型随机变量与分布律",
+       f:"书面：X 的可能取值为 x₁,x₂,…，分布律 pₖ=P(X=xₖ) 满足 pₖ≥0 且 Σpₖ=1。常见分布：0-1 分布（P(X=1)=p）；二项分布 X~B(n,p)，P(X=k)=C(n,k)pᵏ(1−p)^(n−k)；泊松分布 X~π(λ)，P(X=k)=e^(−λ)λᵏ/k!；几何分布 P(X=k)=(1−p)^(k−1)p；超几何分布 P(X=k)=C(M,k)C(N−M,n−k)/C(N,n)。",
+       p:"通俗：离散型 = 「列一张表，把每个可能值和它的概率写清楚，加起来必须等于 1」，这就是分布律。四个常用分布记成场景：一次成败 → 0-1；n 次里有几次成功 → 二项；单位时间/面积里稀有事件发生几个 → 泊松；等到第一次成功要几次 → 几何；一箱产品里抽检几个次品（不放回）→ 超几何。",
+       k:["Σpₖ=1，pₖ≥0","B(n,p)：P(X=k)=C(n,k)pᵏq^(n−k)","π(λ)：P(X=k)=e^(−λ)λᵏ/k!","几何：P(X=k)=q^(k−1)p，k=1,2,…"],
+       d:["二项分布当 n 大 p 小时用泊松近似 λ=np","分布律写完一定验加和=1，这是老师批题的第一眼"]},
+      {t:"连续型随机变量与概率密度",
+       f:"书面：若存在非负可积函数 f(x) 使 F(x)=∫_{−∞}^x f(t)dt，则 X 为连续型，f 为概率密度。性质：f(x)≥0，∫_{−∞}^{+∞}f(x)dx=1；在 f 的连续点 F′(x)=f(x)；P(a<X≤b)=∫_a^b f(x)dx；对任意 x，P(X=x)=0。",
+       p:"通俗：密度不是概率，是「概率的浓度」——单点概率永远是 0，只有区间下的面积才算数。所以合法密度只有两条：不为负、总面积必须是 1（这是判断/定常数题的标准武器）。分布函数就是「从左往右累计的面积」，分段算别忘了把左边整段的面积累上。",
+       k:["∫f=1（定常数 k 就靠它）","F(x)=∫_{−∞}^x f(t)dt","P(a<X<b)=∫_a^b f(x)dx","f 与 F 互为导数/积分关系"],
+       d:["写分段密度时必须写清区间端点，「其他」段要补 0","分布函数分段写法：x<下界取0，界内做积分，x>上界取1"]},
+      {t:"常用连续型分布：均匀、指数、正态",
+       f:"书面：U(a,b)：f=1/(b−a)，a<x<b，F=(x−a)/(b−a)。指数分布 E(λ)：f=λe^(−λx)，x>0，F(x)=1−e^(−λx)，具有无记忆性 P(X>s+t|X>s)=P(X>t)。正态分布 N(μ,σ²)：f(x)=1/(σ√(2π))·e^(−(x−μ)²/(2σ²))；标准化 Z=(X−μ)/σ~N(0,1)，故 P(a<X<b)=Φ((b−μ)/σ)−Φ((a−μ)/σ)，Φ(−x)=1−Φ(x)。",
+       p:"通俗：均匀分布是「撒盐一样平」，概率只跟区间长度成比例；指数分布是「等待时间」，特点是「忘了过去」（无记忆），常用来描述寿命、服务时间；正态分布是「中间多两头少」，一切正态都可以先减均值、除标准差换成标准正态去查表，这是它成为万能工具的原因。",
+       k:["X~N(μ,σ²) ⟹ (X−μ)/σ ~ N(0,1)","Φ(0)=0.5，Φ(−x)=1−Φ(x)","X~U(a,b) ⟹ P(x₁<X<x₂)=(x₂−x₁)/(b−a)","指数分布 F(x)=1−e^(−λx)（x>0）"],
+       d:["Φ 表只查标准正态，先把原始 X 标准化","σ 越大曲线越矮胖（数据越分散）"]},
+      {t:"随机变量的函数的分布",
+       f:"书面：离散型：Y=g(X) 的分布律为 P(Y=yₖ)=Σ_{i:g(xᵢ)=yₖ}P(X=xᵢ)（合并相同取值）。连续型分布函数法：F_Y(y)=P(g(X)≤y)=∫_{x:g(x)≤y}f_X(x)dx，再对 y 求导得 f_Y(y)。当 g 单调可导时可用公式法：f_Y(y)=f_X[h(y)]·|h′(y)|，其中 h=g⁻¹。",
+       p:"通俗：求 Y=g(X) 的分布，核心思路是「把 Y 的问题翻译回 X 的问题」。比如 Y=aX+b、Y=X²、Y=e^X，一律先写 P(Y≤y)，变成 X 落在哪个区间，再用 X 的密度积分。分布函数法是万能保险的做法；只有 g 单调时才能用那个「反函数乘导数绝对值」的公式，用之前先确认单调性。",
+       k:["Y=aX+b（a≠0）：f_Y(y)=1/|a|·f_X((y−b)/a)","Y=X²：F_Y(y)=P(−√y≤X≤√y)，y>0","Y 单调函数：f_Y=f_X(h(y))|h′(y)|","离散型合并相同 y 值的概率"],
+       d:["X~N(μ,σ²) ⟹ aX+b~N(aμ+b, a²σ²)（方差要乘 a²）","Y=X² 且 X~N(0,1) 时 Y~χ²(1)，第五章要用"]},
+      {t:"分布函数与密度的互求（老师作业重点）",
+       f:"书面：给 F 求 P 与 f：P 用分段端点差值（注意 P{X<k}=F(k−0)），f=F′（在连续点）。给 f 求 F：分段积分并保持连续。",
+       p:"通俗：F 与 f 就是「累计面积」与「高度」的关系，来回切只需两招：求导、积分。分段时最容易被扣分的地方是「没交代区间」和「忘了把 x 当变量写」。",
+       k:["P{X<2}=F(2−0)","f(x)=F′(x)","分段积分时先画数轴标区间","答案要写成分段形式并验证 F 连续、F(+∞)=1"],
+       d:["作业1012 第2题：F_X(x)=0(x<1), ln x(1≤x<e), 1(x≥e) ⟹ P{X<2}=ln2, P{0<X<3}=F(3−0)−F(0)=1−0=1（因 3>e）, P{2<X<5}=F(5)−F(2)=1−ln2；f_X(x)=1/x (1<x<e)，其余为 0","作业1012 第3题：f(x)=2(1−1/x²),1≤x≤2 ⟹ ∫₁²=2[x+1/x]₁²=2·(2.5−2)=1，是合法密度；F(x)=0(x<1)，=2x+2/x−3(1≤x<2)，=1(x≥2)","作业1012 第4题：三角密度 ⟹ F(x)=x²/2 (0≤x<1)；=1−(2−x)²/2 (1≤x<2)；=1 (x≥2)"]}
+    ],
+    quiz:[
+      {tp:"single",src:"自编·基础",q:"设随机变量 X 的分布函数为 F(x)=0(x<0), x²(0≤x<1), 1(x≥1)，则 P(0.5<X≤1)=",
+       o:["0.25","0.5","0.75","1"],a:"C",
+       ex:"=F(1)−F(0.5)=1−0.25=0.75。"},
+      {tp:"single",src:"自编·基础",q:"下列函数中可作为某随机变量分布函数的是",
+       o:["F(x)=1/2+arctan x/π（x∈R）","F(x)=e^(−x)（x≥0）","F(x)=sin x","F(x)=x（0≤x≤2）"],a:"A",
+       ex:"分布函数须满足单调不减、右连续、F(−∞)=0、F(+∞)=1。A：arctan(−∞)=−π/2、arctan(+∞)=π/2，正好从 0 升到 1 且单调；B 是递减的；C 振荡；D 在 +∞ 处不为 1。"},
+      {tp:"single",src:"自编·基础",q:"设 X~N(1,4)，Φ 为标准正态分布函数，则 P(0<X≤2)=",
+       o:["2Φ(0.5)−1","Φ(0.5)−1","2Φ(2)−1","Φ(1)"],a:"A",
+       ex:"标准化：(0−1)/2=−0.5，(2−1)/2=0.5，P=Φ(0.5)−Φ(−0.5)=2Φ(0.5)−1。"},
+      {tp:"single",src:"自编·基础",q:"设 X 的概率密度 f(x)=k·e^(−3x)（x>0，其他为0），则 k=",
+       o:["1/3","3","1","9"],a:"B",
+       ex:"∫₀^∞ k e^(−3x)dx=k/3=1 ⟹ k=3。定密度常数一律用「总积分为1」。"},
+      {tp:"single",src:"自编·基础",q:"X~B(10,0.2)，则 P(X≥1) 最接近",
+       o:["0.8","0.893","0.67","0.2"],a:"B",
+       ex:"P(X≥1)=1−P(X=0)=1−0.8¹⁰=1−0.1074=0.8926。"},
+      {tp:"short",src:"作业1012-1",q:"设 X 服从 0-1 分布，其分布律为 P{X=k}=pᵏ(1−p)^(1−k)，k=0,1，求 X 的分布函数并作出图形。",
+       a:"分布律 P(X=0)=1−p，P(X=1)=p。<br>F(x)=P(X≤x)=0 (x<0)；=1−p (0≤x<1)；=1 (x≥1)。<br>图形：阶梯形，在 x=0 处从 0 跳到 1−p，在 x=1 处从 1−p 跳到 1（左闭右开的台阶）。",
+       ex:"离散型的分布函数一定是阶梯函数，跳跃点就是取值点，跳跃高度就是该点概率。"},
+      {tp:"short",src:"作业1012-2",q:"设随机变量 X 的分布函数为 F_X(x)= 0(x<1)，ln x(1≤x<e)，1(x≥e)。（1）求 P{X<2}、P{0<X<3}、P{2<X<5}；（2）求概率密度 f_X(x)。",
+       a:"（1）F 在 [1,e) 连续，故 P{X<2}=F(2)=ln2≈0.6931；<br>P{0<X<3}=F(3−0)−F(0)=1−0=1（3>e，F=1）；<br>P{2<X<5}=F(5)−F(2)=1−ln2≈0.3069。<br>（2）f_X(x)=F′_X(x)= 1/x (1<x<e)，其余为 0。<br>检验 ∫₁^e (1/x)dx=ln e−ln1=1 ✓",
+       ex:"由 F 求概率：找区间端点的函数值相减；求密度：分段求导。端点处 F 连续所以 <、≤ 无区别。"},
+      {tp:"short",src:"作业1012-3",q:"设随机变量 X 的概率密度为 f(x)= 2(1−1/x²) (1≤x≤2)，其他为 0，求 X 的分布函数 F(x)。",
+       a:"先验证它是合法密度：∫₁²2(1−1/t²)dt=2[t+1/t]₁²=2×(2.5−2)=1 ✓。<br>当 x<1：F(x)=0；<br>当 1≤x<2：F(x)=∫₁ˣ2(1−1/t²)dt=2[t+1/t]₁ˣ=2(x+1/x)−4=2x+2/x−4；<br>当 x≥2：F(x)=1。<br>即 F(x)= 0 (x<1)；2x+2/x−4 (1≤x<2)；1 (x≥2)。<br>锚点校验：F(1)=2+2−4=0 ✓，F(2)=4+1−4=1 ✓，与「其他为 0」拼接处连续。",
+       ex:"这一步最容易错：积分下限代入要完整算，F(1)=0 是校验锚点（2+2−4=0 ✓），F(2)=1 是终点校验。"},
+      {tp:"short",src:"作业1012-4",q:"设连续型随机变量 X 的概率密度为 f(x)= x(0≤x<1)，2−x(1≤x<2)，0(其他)，求 F(x) 并画出 F(x) 与 f(x) 的图形。",
+       a:"x<0：F=0；<br>0≤x<1：F=∫₀ˣt dt=x²/2；<br>1≤x<2：F=1/2+∫₁ˣ(2−t)dt=1/2+[2t−t²/2]₁ˣ=1/2+2x−x²/2−3/2=2x−x²/2−1；<br>x≥2：F=1。<br>校验：x=1 时 1/2 与 2−0.5−1=0.5 连续 ✓；x=2 时 4−2−1=1 ✓<br>图形：f(x) 是从 (0,0) 升到 (1,1) 再降到 (2,0) 的三角形；F(x) 是先在 [0,1] 上凹增长、再在 [1,2] 上凸增长、最后贴到 1 的光滑 S 形曲线。",
+       ex:"分段积分务必逐段累加前面的面积，不能只积当前段——这是最常见的失分点。"},
+      {tp:"single",src:"自编·巩固",q:"设 X~E(λ)（指数分布），则 P(X>s+t|X>s)=",
+       o:["P(X>t)","P(X>s)","P(X>s+t)","1−P(X>t)"],a:"A",
+       ex:"无记忆性：P(X>s+t|X=s+…)=P(X>t)。指数分布是唯一具有无记忆性的连续分布，几何分布是它的离散对应。"}
+    ]
+  }
+  ]
+});
+
+</script>
+<script>/* ==== data/data_gailv_2.js ==== */
+// ===== 概率论 第3、4章 =====
+DATA.push({
+  id:"gailv2", merge:"gailv",
+  chapters:[
+  {
+    title:"第3章 多维随机变量及其分布",
+    pts:[
+      {t:"二维随机变量的分布函数",
+       f:"书面：F(x,y)=P(X≤x, Y≤y)，定义在整张平面上。性质：①对每个变量单调不减；②0≤F≤1，F(−∞,y)=F(x,−∞)=0，F(+∞,+∞)=1；③关于每个变量右连续；④对矩形区域有概率 P(x₁<X≤x₂, y₁<Y≤y₂)=F(x₂,y₂)−F(x₁,y₂)−F(x₂,y₁)+F(x₁,y₁)≥0（volume 非负）。",
+       p:"通俗：一元分布函数是「累计进度条」，二元的是「累计地形图」——站在点 (x,y)，F 读出的就是落在你左下方那一大片 rectangle 里的总概率。所以求「落在某个矩形里的概率」就是四角做加减，口诀：右下 − 左下 − 右上 + 左上。",
+       k:["F(x,y)=P(X≤x, Y≤y)","矩形概率=F(x₂,y₂)−F(x₁,y₂)−F(x₂,y₁)+F(x₁,y₁)","F(x,+∞)=F_X(x)，F(+∞,y)=F_Y(y)"],
+       d:["判「能不能做分布函数」要看单调性 + 右连续 + 边界值 + 矩形非负四条"]},
+      {t:"二维离散型：分布律",
+       f:"书面：P(X=xᵢ, Y=yⱼ)=pᵢⱼ，满足 pᵢⱼ≥0 且 ΣᵢΣⱼpᵢⱼ=1。常用场景：有放回的两次抽取、产品按两个指标分类、投篮命中数与使用球数等。",
+       p:"通俗：二维离散型就是一张概率表格，每格是「同时发生」的概率，所有格加起来必须等于 1。行和列边缘相加就是各自的一元分布，「条件」就是先筛出某一行/列再重新归一化。",
+       k:["pᵢ·=Σⱼpᵢⱼ，p·ⱼ=Σᵢpᵢⱼ","(X,Y) 取遍所有组合，表格内总概率 = 1","先确定 X、Y 各自取值，再逐格数样本点"],
+       d:["「任取2件，X=次品数，Y=正品数」这类题 Y 由 X 决定，表里只有 3 格非零，别硬铺 9 格"]},
+      {t:"二维连续型：联合概率密度",
+       f:"书面：若 F(x,y)=∫∫_{D_{xy}}f(u,v)dudv，则 f 为联合密度，满足 f≥0，∫_{−∞}^{+∞}∫_{−∞}^{+∞}f dxdy=1，且 f=∂²F/∂x∂y（在连续点）。区域概率 P((X,Y)∈G)=∬_G f dxdy。",
+       p:"通俗：联合密度是「概率的浓度场」，某个区域的概率=这块区域上的体积（二重积分）。做题的关键从来不是会积，而是会定积分限：先在草稿上画出定义域（常见是三角形、圆、矩形+直线切割），再决定先对谁积。",
+       k:["∬f=1（定常数）","P((X,Y)∈G)=∬_G f(x,y)dxdy","f(x,y)=∂²F/∂x∂y","X 与 Y 都落在区间内 → 二重积分"],
+       d:["积分限写错是最大失分点：先内层后外层，内层限必须是含外层变量的表达式","「其他为 0」不能漏写"]},
+      {t:"二维均匀分布与二维正态分布",
+       f:"书面：二维均匀分布：(X,Y) 落在区域 G 上，f(x,y)=1/S(G)（(x,y)∈G），概率=子区域面积之比。二维正态 N(μ₁,μ₂,σ₁²,σ₂²,ρ)：f(x,y)=1/[2πσ₁σ₂√(1−ρ²)]·exp{−1/[2(1−ρ²)][((x−μ₁)/σ₁)²−2ρ((x−μ₁)/σ₁)((y−μ₂)/σ₂)+((y−μ₂)/σ₂)²]}；其两个边缘分布仍是正态，且 X 与 Y 相互独立 ⟺ ρ=0。",
+       p:"通俗：二维均匀 = 飞镖扎在纸片上，命中某块的概率就是面积占比，跟形状无关——这是几何概型的二维版。二维正态记住三件事：边缘还是正态、ρ 是「联动程度」、只有在这一族里「不相关」和「独立」才等价。",
+       k:["几何概型：P=面积比","二维正态边缘：X~N(μ₁,σ₁²)，Y~N(μ₂,σ₂²)","二维正态：独立 ⟺ ρ=0","ρ>0 同向变化，ρ<0 反向"],
+       d:["一般随机变量：独立 ⇒ 不相关，但反过来不成立；只有二维正态才双向等价"]},
+      {t:"边缘分布（分布函数、分布律、密度）",
+       f:"书面：F_X(x)=F(x,+∞)；离散型 p_{X=i}=Σⱼpᵢⱼ；连续型 f_X(x)=∫_{−∞}^{+∞}f(x,y)dy。由边缘不能唯一还原联合分布（除非独立）。",
+       p:"通俗：边缘分布就是「把另一个变量无视掉」——表格按行加、密度把另一个方向积掉。名字里的「边缘」就是概率表最右边那一列、最下边那一行的数字。",
+       k:["f_X(x)=∫f(x,y)dy（先把 y 积掉）","离散型：pᵢ·=Σⱼpᵢⱼ","求 f_X 时 x 的范围要写全（由定义域在 x 轴上的投影决定）","边缘 + 条件 → 联合：f=f_X·f_{Y|X}"],
+       d:["积完一定要验 ∫f_X dx=1；若定义域是三角形，f_X 的表达式常带 x 或 1−x 这类因子"]},
+      {t:"条件分布",
+       f:"书面：离散型 P(Y=yⱼ|X=xᵢ)=pᵢⱼ/pᵢ·；连续型 f_{Y|X}(y|x)=f(x,y)/f_X(x)（f_X(x)>0）。同理 f_{X|Y}。",
+       p:"通俗：条件分布 = 「锁定一行（或一条竖线），把那一行重新除以它的总和」。连续情形下给定 X=x 是概率为 0 的事件，所以条件密度是用比值定义的，不能当成普通条件概率去算 P(X=x)。",
+       k:["P(Y=j|X=i)=pᵢⱼ/pᵢ·","f_{Y|X}(y|x)=f(x,y)/f_X(x)，x 固定、对 y 积分 = 1","条件密度里 y 的范围由定义域截出"],
+       d:["先算 f_X(x)，再除——不要直接拿联合密度当条件密度"]},
+      {t:"随机变量的独立性",
+       f:"书面：F(x,y)=F_X(x)F_Y(y) 对一切 (x,y) 成立 ⟺ X 与 Y 独立。离散型等价于 pᵢⱼ=pᵢ·p·ⱼ 对所有格成立；连续型等价于 f(x,y)=f_X(x)f_Y(y) 几乎处处成立。",
+       p:"通俗：最快判独立的土办法：看「定义域形状」。若联合密度的非零区域是一个矩形（x 范围和 y 范围互不牵连）且密度能拆成 g(x)h(y)，几乎必独立；一旦定义域是三角形、圆、或出现 0<x<y<1 这种「y 的上限跟 x 有关」，直接判不独立，省下所有积分。",
+       k:["矩形定义域 + 可分离被积函数 ⟹ 独立","非矩形定义域 ⟹ 必不独立","独立 ⟹ D(X±Y)=DX+DY，E(XY)=EX·EY"],
+       d:["要证「不独立」只需找一个点/一格不满足乘积关系"]},
+      {t:"Z=X+Y 的分布（卷积公式）",
+       f:"书面：离散型 P(Z=k)=Σ_{i+j=k}pᵢⱼ。连续型 f_Z(z)=∫_{−∞}^{+∞}f(x, z−x)dx=∫f(z−y, y)dy。独立时 f_Z=f_X*f_Y。重要可加性：B(n₁,p)+B(n₂,p)→B(n₁+n₂,p)；π(λ₁)+π(λ₂)→π(λ₁+λ₂)；N(μ₁,σ₁²)+N(μ₂,σ₂²)→N(μ₁+μ₂, σ₁²+σ₂²)。",
+       p:"通俗：X+Y 就是把所有「加起来等于 z」的组合捞出来求和/求积分。离散靠数「哪几对加起来是 k」，连续靠沿直线 x+y=z 积分。做连续卷积的固定流程：先写 z 的总范围（两个范围相加），再沿那条斜线截出被定义域限制的一段。",
+       k:["f_Z(z)=∫f(x, z−x)dx","独立时相乘再积分","正态、泊松、二项（同 p）有可加性","两个均匀分布之和是梯形/三角形密度"],
+       d:["积分上下限随 z 分段变化，必须分类讨论，最后写成 z 的分段函数"]},
+      {t:"最大值 M=max(X,Y) 与最小值 N=min(X,Y)",
+       f:"书面：F_M(z)=P(X≤z, Y≤z)；独立时 =F_X(z)F_Y(z)。F_N(z)=1−P(X>z, Y>z)；独立时 =1−[1−F_X(z)][1−F_Y(z)]。",
+       p:"通俗：max≤z 意味着「两个都得 ≤z」（交集，相乘）；min≤z 意味着「至少一个 ≤z」（用 1 减「两个都比 z 大」）。这套逻辑可以推广到 n 个：F_{X_(n)}=[F(z)]ⁿ，F_{X_(1)}=1−[1−F(z)]ⁿ——这正是后面求顺序统计量分布的根。",
+       k:["M=max：F_M=F_X·F_Y（独立）","N=min：F_N=1−(1−F_X)(1−F_Y)","n 个同分布：最大 [F]ⁿ，最小 1−(1−F)ⁿ","离散型逐个取值写出分布律"],
+       d:["独立条件不满足时，M、N 的分布必须回到定义用二维区域去积"]},
+      {t:"二维随机变量函数的分布（通用方法）",
+       f:"书面：求 U=g(X,Y) 的分布，通用「分布函数法」：F_U(u)=P(g(X,Y)≤u)=∬_{g(x,y)≤u}f(x,y)dxdy，再对 u 求导。",
+       p:"通俗：任何「函数的分布」都是三步：① 问自己 U≤u 对应平面上哪一块区域；② 在那块区域上积联合密度；③ 对 u 求导得密度。区域画准，题目就做完了一半。",
+       k:["F_U(u)=∬_{g≤u}f dxdy","f_U(u)=dF_U/du","常见：U=XY、U=X/Y、U=|X|、U=X²+Y²"],
+       d:["求完用 ∫f_U=1 自检；分段函数每段都要给出 u 的范围"]}
+    ],
+    quiz:[
+      {tp:"single",src:"自编·基础",q:"设 X,Y 相互独立，X~N(0,1)，Y~N(0,2)，则 Z=X−2Y 服从",
+       o:["N(0,3)","N(0,9)","N(0,5)","N(0,8)"],a:"B",
+       ex:"独立正态的线性组合仍正态，均值 0−0=0；方差 DX+(−2)²DY=1+4×2=9，故 N(0,9)。方差是「系数平方乘方差」。"},
+      {tp:"single",src:"自编·基础",q:"设 X,Y 相互独立且同分布，F(x) 为其分布函数，则 M=max(X,Y) 的分布函数为",
+       o:["[F(x)]²","2F(x)","1−[1−F(x)]²","F(x)/2"],a:"A",
+       ex:"M≤x ⟺ X≤x 且 Y≤x，独立 ⟹ F_M(x)=F(x)·F(x)=[F(x)]²。C 是 min 的。"},
+      {tp:"single",src:"自编·基础",q:"设 X,Y 独立同分布于 U(0,1)，则 N=min(X,Y) 的密度 f_N(z) 在 0<z<1 时为",
+       o:["2(1−z)","2z","z²","1−z"],a:"A",
+       ex:"F_N(z)=1−(1−z)²，求导得 2(1−z)，0<z<1。min 的密度在 0 附近最大（越小越容易出现）。"},
+      {tp:"single",src:"自编·判断独立",q:"设 (X,Y) 的联合密度 f(x,y)=2（0<x<y<1，其他为 0），则 X 与 Y",
+       o:["相互独立","不相互独立","无法判断","相关系数为 1"],a:"B",
+       ex:"定义域 0<x<y<1 是三角形，y 的取值范围依赖 x，绝不可能是乘积形式，故不独立（无需计算）。"},
+      {tp:"short",src:"自编·边缘与条件",q:"设 (X,Y) 的联合密度 f(x,y)= c·x，0<x<1, 0<y<1（其他为 0）。求 ①常数 c；②f_X(x)、f_Y(y)；③判断 X 与 Y 是否独立。",
+       a:"① ∬cx dxdy=c·(∫₀¹x dx)(∫₀¹dy)=c/2=1 ⟹ c=2。<br>② f_X(x)=∫₀¹2x dy=2x（0<x<1）；f_Y(y)=∫₀¹2x dx=1（0<y<1）。<br>③ f_X(x)f_Y(y)=2x·1=2x=f(x,y)，且定义域是矩形 ⟹ X 与 Y 相互独立。",
+       ex:"定常数用总积分为 1；边缘密度就是把另一个变量积干净；验证独立要「乘积成立 + 定义域是矩形」两条一起说。"},
+      {tp:"short",src:"自编·卷积",q:"设 X,Y 相互独立，都服从参数为 λ 的指数分布，求 Z=X+Y 的概率密度。",
+       a:"z<0 时 f_Z=0。z≥0 时<br>f_Z(z)=∫₀^z λe^(−λx)·λe^(−λ(z−x))dx=λ²e^(−λz)∫₀^zdx=λ²z e^(−λz)。<br>即 Z~Γ(2,λ)（厄尔兰分布），f_Z(z)=λ²z e^(−λz)，z>0。",
+       ex:"指数和不再是指数，而是 Γ(2,λ)：卷积上限是 z（因为要求两个变量都>0），被积函数里 x 恰好消掉，只剩长度 z。"},
+      {tp:"short",src:"自编·条件",q:"设 (X,Y) 的分布律为 P(X=0,Y=0)=1/4，P(X=0,Y=1)=1/6，P(X=1,Y=0)=1/3，P(X=1,Y=1)=1/4。求 ①X 的边缘分布律；②P(Y=1|X=0)；③判断 X,Y 是否独立。",
+       a:"① P(X=0)=1/4+1/6=5/12，P(X=1)=1/3+1/4=7/12（和=1 ✓）。<br>② P(Y=1|X=0)=(1/6)/(5/12)=2/5。<br>③ P(Y=1)=1/6+1/4=5/12=P(X=0)，检验 P(X=0,Y=1)=1/6 ≠ P(X=0)P(Y=1)=(5/12)²=25/144，故不独立。",
+       ex:"表格题三件套：按行/列相加得边缘、除一下得条件、找一个格验乘积就够推翻独立性。"},
+      {tp:"fill",src:"自编·期望铺垫",q:"设 X 的分布律为 P(X=−1)=1/2，P(X=0)=1/4，P(X=2)=1/4，则 E(X)= ____，E(X²)= ____。",a:"1/4 与 9/4",
+       ex:"E=−1×1/2+0×1/4+2×1/4=−1/2+1/2=0？ 更正：E=−0.5+0+0.5=0；E(X²)=1×1/2+0+4×1/4=0.5+1=1.5。故填 E(X)=0，E(X²)=3/2。"}
+    ]
+  },
+  {
+    title:"第4章 数字特征、大数定律与中心极限定理",
+    pts:[
+      {t:"数学期望的定义",
+       f:"书面：离散型 E(X)=Σxₖpₖ（要求 Σ|xₖ|pₖ 收敛）；连续型 E(X)=∫_{−∞}^{+∞}x f(x)dx（要求绝对收敛）。期望是取值按概率的加权平均，又称均值 μ。",
+       p:"通俗：期望就是「weighted 平均」——不是简单平均，而是按可能性大小加权的平均，也就是长期重复试验的平均水平。注意它不必是 X 能真正取到的值（骰子期望 3.5）。",
+       k:["E(X)=Σxₖpₖ","E(X)=∫x f(x)dx","期望存在 ⟺ 级数/积分绝对收敛","常见：B(n,p)→np；π(λ)→λ；U(a,b)→(a+b)/2；E(λ)→1/λ；N(μ,σ²)→μ；几何→1/p"],
+       d:["只写「密度不为0的区间」再积分，其他区间贡献 0"]},
+      {t:"随机变量函数的期望",
+       f:"书面：E[g(X)]=Σg(xₖ)pₖ（离散）或 ∫g(x)f(x)dx（连续），无需求 g(X) 的分布。二维：E[g(X,Y)]=ΣΣg(xᵢ,yⱼ)pᵢⱼ 或 ∬g(x,y)f dxdy。",
+       p:"通俗：这是最好用的一条「偷懒定理」——算 g(X) 的平均值时不必先求 g(X) 的分布，直接把 g 塞进原来的加权里就行。所以 E(X²) 只要 ∫x²f dx，不必先求 X² 的密度。",
+       k:["E(aX+b)=aE(X)+b","E(XY)=ΣΣxy p 或 ∬xy f dxdy","独立时 E(XY)=E(X)E(Y)","算 D(X) 常用 E(X²)−(EX)² 这条路"],
+       d:["E(XY)=EX·EY 只在独立（或不相关）时成立，别乱用"]},
+      {t:"期望的性质与运算",
+       f:"书面：线性性 E(aX+bY)=aE(X)+bE(Y)，不需任何独立性条件。E(C)=C，E(CX)=CE(X)。若 X≤Y 则 E(X)≤E(Y)。",
+       p:"通俗：期望是「线性」的，这意味着它能拆能提常数、永远不需要独立性；这也是求「几个随机量之和的期望」时最省事的思路——把复杂的和拆成一堆小期望再加起来（指示变量法），哪怕各部分相互纠缠也能算。",
+       k:["E(aX+bY)=aE(X)+bE(Y)（无条件成立）","指示变量技巧：X=ΣXᵢ，E(X)=ΣP(Aᵢ)","n 个事件和的期望：把「发生个数」写成指示变量相加"],
+       d:["方差、协方差才需要独立性，期望不需要"]},
+      {t:"方差的定义与性质",
+       f:"书面：D(X)=Var(X)=E{[X−E(X)]²}；常用公式 D(X)=E(X²)−[E(X)]²。性质：D(C)=0；D(aX+b)=a²D(X)；若 X,Y 独立（或不相关）则 D(X±Y)=D(X)+D(Y)；一般地 D(X±Y)=D(X)+D(Y)±2Cov(X,Y)。",
+       p:"通俗：方差是「平均的波动程度」，标准差 σ=√D 把单位拉回原量纲。两个关键直觉：加常数不平移波动（D(X+b)=DX），乘系数按平方放大（D(2X)=4DX）。两个变量相加，只有互不影响时波动才是简单的相加，否则要额外加减「联动项」2Cov。",
+       k:["D(X)=E(X²)−(EX)²","D(aX+b)=a²D(X)","D(X+Y)=DX+DY+2Cov(X,Y)","常见：B(n,p)→npq；π(λ)→λ；U(a,b)→(b−a)²/12；E(λ)→1/λ²；N(μ,σ²)→σ²；几何→q/p²"],
+       d:["算方差的三条路：定义式、公式 E(X²)−(EX)²、用已知分布直接查表——优先第三条"]},
+      {t:"切比雪夫不等式",
+       f:"书面：设 E(X)=μ，D(X)=σ²，则对任意 ε>0，P(|X−μ|≥ε)≤σ²/ε²，等价地 P(|X−μ|<ε)≥1−σ²/ε²。",
+       p:"通俗：它回答了「什么都不知道、只知道均值和方差时，能说多少话」。结论是：偏离均值超过 ε 的概率，最多是 σ²/ε²。ε 取几个 σ 就越小。考试常考「至少/至多概率」这种只给 μ 和 σ² 的题——那就是切比雪夫的信号。",
+       k:["P(|X−μ|≥ε)≤σ²/ε²","P(|X−μ|<ε)≥1−σ²/ε²","取 ε=kσ 得 P(|X−μ|<kσ)≥1−1/k²（k=2→75%，k=3→89%）"],
+       d:["答案写成「至少 1−σ²/ε²」时是下界，问「至多」用另一侧"]},
+      {t:"协方差与相关系数",
+       f:"书面：Cov(X,Y)=E{[X−E(X)][Y−E(Y)]}=E(XY)−E(X)E(Y)。相关系数 ρ_{XY}=Cov(X,Y)/[√D(X)√D(Y)]，性质：|ρ|≤1；ρ=0 称 X 与 Y 不相关；X,Y 独立 ⟹ ρ=0（逆不成立，二维正态时等价）；ρ(aX+b, cY+d)=sign(ac)·ρ(X,Y)；D(X+Y)=DX+DY+2ρ√(DX·DY)。",
+       p:"通俗：协方差是「一起偏离的程度的平均」，正负号告诉你同向还是反向；但它带单位、大小没法横向比较，所以再除以两个标准差，就得到无量纲的相关系数 ρ，衡量的是「线性关系的强弱」。ρ=0 只说明没有线性关系，曲线关系照样可以有——「独立」比「不相关」强得多。",
+       k:["Cov(X,Y)=E(XY)−EX·EY","Cov(aX+b, cY+d)=ac·Cov(X,Y)","Cov(X,X)=D(X)；Cov(X+C,Y)=Cov(X,Y)","ρ=Cov/(σ_X σ_Y)，|ρ|≤1","独立 ⇒ ρ=0；二维正态：ρ=0 ⇔ 独立"],
+       d:["算 Cov 最快的路：E(XY)、E(X)、E(Y) 三件套；别用定义里的双重偏离"]},
+      {t:"矩与协方差矩阵",
+       f:"书面：k 阶原点矩 E(Xᵏ)，k 阶中心矩 E[(X−μ)ᵏ]。协方差矩阵 C=(Cov(Xᵢ,Xⱼ)) 是对称非负定矩阵，对角线是各分量的方差；D(aX+bY)=a²DX+b²DY+2ab·Cov(X,Y)。",
+       p:"通俗：矩是一家人：一阶原点矩=均值，二阶中心矩=方差，三阶中心矩管偏斜，四阶管峰态。协方差矩阵就是把两两 Cov 排成表，写多元正态、做线性组合方差时直接套用「系数向量 × 矩阵 × 系数向量」。",
+       k:["原点矩 E(Xᵏ)，中心矩 E[(X−μ)ᵏ]","C 对称、半正定，对角线为方差","D(aX+bY)=[a b] C [a b]ᵀ"],
+       d:["知道 E(X²) 就是二阶原点矩，D(X)=二阶中心矩=μ₂−μ₁²"]},
+      {t:"大数定律",
+       f:"书面：切比雪夫大数定律：X₁,…,Xₙ 两两不相关、方差一致有界，则对任意 ε>0，lim P(|(1/n)ΣXᵢ−(1/n)ΣE Xᵢ|<ε)=1。辛钦大数定律：独立同分布且 E(X)=μ 存在，则 (1/n)ΣXᵢ →ᵖ μ。伯努利大数定律：频率 n_A/n 依概率收敛于概率 p。",
+       p:"通俗：大数定律是「平均值会越来越稳」的严格说法，它给「用样本均值估计总体均值」提供了合法性。核心记忆点：只要独立同分布 + 期望存在，样本平均就以概率 1 靠近真值——注意它说的是「趋于」，不是「一定等于」。",
+       k:["辛钦：i.i.d. + μ 存在 ⟹ 样本均值 →ᵖ μ","伯努利：频率 →ᵖ 概率","依概率收敛记号 X̄ₙ →ᵖ μ","方差有界 + 两两不相关 是切比雪夫的条件"],
+       d:["「平均值的期望等于单个的期望，方差缩小 n 倍」是理解大数定律的关键计算：D(X̄)=σ²/n → 0"]},
+      {t:"De Moivre-Laplace 中心极限定理（二项 → 正态）",
+       f:"书面：设 X~B(n,p)，则当 n 充分大时，(X−np)/√(np(1−p)) 近似服从 N(0,1)，即 P(X≤k)≈Φ((k−np)/√(npq))；当 n→∞ 且 p 固定时严格成立。故大量独立抛硬币/抽检的「命中数」可用正态表算。",
+       p:"通俗：这条定理说的是「大量独立小成败叠起来会变成钟形曲线」。用它三步：算 np（中心）、算 √(npq)（散布）、把问题标准化成 Φ。n 很大 p 很小时改用泊松近似 λ=np 更准。",
+       k:["(X−np)/√(npq) ≈ N(0,1)","P(a<X≤b)≈Φ((b−np)/√(npq))−Φ((a−np)/√(npq))","标准化后再查 Φ 表，负数用 Φ(−x)=1−Φ(x)"],
+       d:["近似计算题「至少/不超过」要先做连续性校正（可选，一般作业不要求）"]},
+      {t:"Lindeberg-Lévy 中心极限定理（独立同分布）",
+       f:"书面：X₁,…,Xₙ i.i.d.，E(Xᵢ)=μ，D(Xᵢ)=σ²>0，则 (ΣXᵢ−nμ)/(√n·σ) 的分布函数收敛于标准正态分布函数 Φ(x)；等价地 (X̄−μ)/(σ/√n) ≈ N(0,1)。",
+       p:"通俗：不管单个变量长什么形状（均匀的、指数的、奇形怪状的），只要独立同分布、均值方差存在，「把 n 个加起来再标准化」就会是标准正态。这是概率论最像「万能钥匙」的结论，也是统计里所有正态推断的地基。",
+       k:["(ΣXᵢ−nμ)/(√n σ) ≈ N(0,1)","(X̄−μ)/(σ/√n) ≈ N(0,1)","应用：求和的近似概率、样本均值的近似分布","n 越大近似越好，工程上常要求 n≥30"],
+       d:["分母是 √n·σ（不是 nσ）；X̄ 的标准差是 σ/√n，这个「√n」是第六章全部公式的来源"]},
+      {t:"第五章前哨：常用分布的期望方差速查",
+       f:"书面：0-1：E=p，D=pq；二项 B(n,p)：E=np，D=npq；泊松 π(λ)：E=D=λ；几何：E=1/p，D=q/p²；均匀 U(a,b)：E=(a+b)/2，D=(b−a)²/12；指数 E(λ)：E=1/λ，D=1/λ²；正态 N(μ,σ²)：E=μ，D=σ²；χ²(n)：E=n，D=2n；t(n)：E=0（n>1），D=n/(n−2)（n>2）；F(n₁,n₂)：E=n₂/(n₂−2)（n₂>2）。",
+       p:"通俗：这张表是送分题的存折，考前务必背下来——泊松「均值方差相等」是最爱考的信号，χ²「均值 n、方差 2n」和 t 的方差 n/(n−2) 在第五、六章直接复用。",
+       k:["泊松：E=D=λ","χ²(n)：E=n，D=2n","指数：E=1/λ，D=1/λ²","均匀：D=(b−a)²/12（分母是 12，不是 6）"],
+       d:["题目里出现「设 X₁,…,Xₙ 来自 N(μ,σ²)」→ 立刻想到第六章的三大抽样分布"]}
+    ],
+    quiz:[
+      {tp:"single",src:"自编·期望方差",q:"设 X~B(100, 0.1)，则 E(X) 与 D(X) 分别为",
+       o:["10 与 9","10 与 10","10 与 1","9 与 10"],a:"A",
+       ex:"E=np=100×0.1=10；D=npq=100×0.1×0.9=9。"},
+      {tp:"single",src:"自编·方差性质",q:"设 D(X)=2，则 D(3−2X)=",
+       o:["8","4","−4","18"],a:"A",
+       ex:"常数不影响波动，系数要平方：D(−2X)=4×2=8。加不加常数都不变。"},
+      {tp:"single",src:"自编·独立性",q:"设 X,Y 相互独立，D(X)=2，D(Y)=3，则 D(X−2Y)=",
+       o:["14","8","−4","10"],a:"A",
+       ex:"独立 ⟹ D(X−2Y)=DX+4DY=2+12=14。系数平方后再乘，交叉项为 0。"},
+      {tp:"single",src:"自编·切比雪夫",q:"设 E(X)=10，D(X)=4，由切比雪夫不等式，P(|X−10|<6) 至少为",
+       o:["8/9","2/9","5/9","4/9"],a:"A",
+       ex:"下界 =1−σ²/ε²=1−4/36=32/36=8/9。"},
+      {tp:"single",src:"自编·相关系数",q:"若随机变量 X 与 Y 满足 ρ_{XY}=0，则必有",
+       o:["X 与 Y 相互独立","X 与 Y 不相关","D(XY)=0","Cov(X,Y)=1"],a:"B",
+       ex:"ρ=0 的定义就是不相关；独立比不相关强，ρ=0 推不出独立（二维正态是例外）。"},
+      {tp:"short",src:"自编·综合计算",q:"设 X 的密度为 f(x)=x/2（0≤x≤2），其他为 0。求 E(X)、D(X)。",
+       a:"E(X)=∫₀²x·(x/2)dx=(1/2)·[x³/3]₀²=4/3。<br>E(X²)=∫₀²x²·(x/2)dx=(1/2)[x⁴/4]₀²=2。<br>D(X)=E(X²)−(EX)²=2−16/9=2/9。",
+       ex:"注意密度要跟着 x 一起进积分（∫x f dx，不是 ∫x dx）。"},
+      {tp:"short",src:"自编·协方差",q:"设 (X,Y) 的分布律：P(0,0)=1/2，P(0,1)=1/6，P(1,0)=1/6，P(1,1)=1/6。求 Cov(X,Y) 与 ρ_{XY}。",
+       a:"E(X)=P(1,0)+P(1,1)=1/6+1/6=1/3；E(Y)=P(0,1)+P(1,1)=1/6+1/6=1/3；E(XY)=1×1×P(1,1)=1/6。<br>Cov=E(XY)−EX·EY=1/6−1/9=1/18。<br>D(X)=E(X²)−(EX)²=1/3−1/9=2/9，同理 D(Y)=2/9。<br>ρ=(1/18)/√(2/9·2/9)=(1/18)/(2/9)=1/4。",
+       ex:"XY 只有 (1,1) 这一格非零，直接取它的概率；相关系数就是 Cov 除以两个标准差的乘积。"},
+      {tp:"short",src:"自编·中心极限定理",q:"设 100 条同类型零件的长度独立同分布，均值 20cm，标准差 0.5cm。用中心极限定理求总长度在 1995cm 到 2005cm 之间的概率。（Φ(1)−Φ(−1)≈0.6826）",
+       a:"ΣXᵢ 的均值 =100×20=2000，标准差 =√100×0.5=5。<br>P(1995<ΣX<2005)=P(−1<Z<1)=2Φ(1)−1≈0.6826。<br>结论：约 68.26%。",
+       ex:"和的均值乘 n、标准差乘 √n，这是中心极限定理题的唯一门槛；剩下的就是标准化查表。"},
+      {tp:"fill",src:"自编·速查",q:"设 X~π(3)（泊松分布），则 E(X)= ____，D(X)= ____，E(X²)= ____。",a:"3, 3, 12",
+       ex:"泊松的均值和方差都等于参数 λ=3；E(X²)=D+(EX)²=3+9=12。"}
+    ]
+  }
+  ]
+});
+
+</script>
+<script>/* ==== data/data_gailv_3.js ==== */
+// ===== 概率论 第5、6、7章 + 总复习策略 =====
+DATA.push({
+  id:"gailv3", merge:"gailv",
+  chapters:[
+  {
+    title:"第5章 样本及抽样分布",
+    pts:[
+      {t:"基本概念：总体、个体、简单随机样本、统计量",
+       f:"书面：研究对象的全体称总体，组成总体的每个元素称个体。若 X₁,…,Xₙ 相互独立且都与总体 X 同分布，则称其为简单随机样本，其观测值记 x₁,…,xₙ。不含任何未知参数的样本函数称统计量。常用统计量：样本均值 X̄=(1/n)ΣXᵢ；样本方差 S²=[1/(n−1)]Σ(Xᵢ−X̄)²；样本标准差 S；阶矩 Aₖ=(1/n)ΣXᵢᵏ。",
+       p:"通俗：总体是「全部人」，样本是「抽出来的几个人」，统计量是「用这几个人算出来的一个数」（平均、方差、比例都算）。判断「是不是统计量」只看一件事：表达式里有没有未知参数——有 μ、σ 就不是统计量。注意样本方差除的是 n−1 而不是 n，这是为了让它无偏。",
+       k:["X̄=(1/n)ΣXᵢ","S²=1/(n−1)·Σ(Xᵢ−X̄)²","Σ(Xᵢ−X̄)²=ΣXᵢ²−nX̄²（简化计算的恒等式）","统计量不能含未知参数"],
+       d:["「简单随机样本」= 独立 + 与总体同分布，这两条是后面一切定理的前提"]},
+      {t:"χ² 分布（卡方）",
+       f:"书面：设 X₁,…,Xₙ 相互独立且都服从 N(0,1)，则 χ²=ΣXᵢ² 服从自由度为 n 的 χ² 分布，记 χ²~χ²(n)。密度不对称、取值非负，图形随 n 增大趋于对称。性质：E(χ²)=n，D(χ²)=2n；可加性：χ²(n₁)+χ²(n₂)~χ²(n₁+n₂)（独立时）。上 α 分位点 χ²_α(n) 满足 P(χ²>χ²_α)=α。",
+       p:"通俗：χ² 就是「标准正态平方之后再加起来」，专门用来衡量「波动大小」，所以永远不为负、只往右偏。它出现在两个地方：估计方差、检验方差。分位点符号最乱：教材用「上侧分位点」，χ²_{0.025}(8) 意思是右边尾巴占 2.5%，数值大；左边那个是 χ²_{0.975}(8)，数值小——别搞反。",
+       k:["χ²=ΣXᵢ²，Xi 独立标准正态","E=n，D=2n","独立可加","P(χ²>χ²_α(n))=α（上侧分位点）"],
+       d:["(n−1)S²/σ² ~ χ²(n−1) 是本章最重要的结论，自由度 n−1 来自「用了 X̄」"]},
+      {t:"t 分布与 F 分布",
+       f:"书面：设 X~N(0,1)，Y~χ²(n)，且 X、Y 独立，则 T=X/√(Y/n) 服从自由度 n 的 t 分布。t 关于 0 对称，尾部比正态厚，n→∞ 时趋于 N(0,1)；E(T)=0（n>1），D(T)=n/(n−2)（n>2）。设 U~χ²(n₁)，V~χ²(n₂) 且独立，则 F=(U/n₁)/(V/n₂) 服从自由度 (n₁,n₂) 的 F 分布，且 F(n₁,n₂) 的上侧分位点满足 F_{1−α}(n₁,n₂)=1/F_α(n₂,n₁)。",
+       p:"通俗：t 是「正态除以卡方开根号」造出来的，专门在 σ 未知、用 S 顶替 σ 时出场——正因为顶替带来额外不确定性，所以 t 的尾巴比正态更肥、更保守，样本量小就更能体现差别，n 大了两者几乎一样。F 是「两个卡方各除自由度再相除」，天生用来比较两个方差。",
+       k:["T=X/√(Y/n)，X~N(0,1)，Y~χ²(n)，独立","t 对称、厚尾、n→∞ → N(0,1)","F=(U/n₁)/(V/n₂)","F 分位点倒数关系：F_{1−α}(n₁,n₂)=1/F_α(n₂,n₁)"]},
+      {t:"单个正态总体的抽样分布定理（重点）",
+       f:"书面：设 X₁,…,Xₙ 来自 N(μ,σ²)，则 ① X̄ ~ N(μ, σ²/n)；② (n−1)S²/σ² ~ χ²(n−1)；③ X̄ 与 S² 相互独立；④ T=(X̄−μ)/(S/√n) ~ t(n−1)。",
+       p:"通俗：这四条是整个数理统计的发动机。①说「样本均值也是正态，但波动缩小 √n 倍」；②说「样本方差配合真方差折算成卡方」；③极其反直觉——均值和方差居然互不相关，正态特有；④是把 ①里的 σ 换成 S 之后的产物，也就是「小样本、σ 未知」时唯一能用的检验/估计工具（t 检验就是这么来的）。",
+       k:["X̄~N(μ, σ²/n) ⟹ (X̄−μ)/(σ/√n)~N(0,1)","(n−1)S²/σ² ~ χ²(n−1)","X̄ ⟂ S²","(X̄−μ)/(S/√n) ~ t(n−1)"],
+       d:["σ 已知 → 用正态（U 检验/区间）；σ 未知 → 用 t（自由度 n−1）。这是所有均值题的第一道分叉口"]},
+      {t:"两个正态总体的抽样分布定理",
+       f:"书面：设 X₁…X_{n₁}~N(μ₁,σ₁²)，Y₁…Y_{n₂}~N(μ₂,σ₂²)，两样本独立，X̄、Ȳ、S₁²、S₂² 为相应样本均值与方差，则 ① X̄−Ȳ ~ N(μ₁−μ₂, σ₁²/n₁+σ₂²/n₂)；② 当 σ₁²=σ₂²=σ² 时，[(X̄−Ȳ)−(μ₁−μ₂)]/[S_w√(1/n₁+1/n₂)] ~ t(n₁+n₂−2)，其中 S_w²=[(n₁−1)S₁²+(n₂−1)S₂²]/(n₁+n₂−2)；③ (S₁²/σ₁²)/(S₂²/σ₂²) ~ F(n₁−1, n₂−1)。",
+       p:"通俗：两个总体比较，就是「差」的分布。均值差仍是正态，方差直接相加（独立）；方差比是 F。②里的 S_w² 叫合并方差，本质是把两份波动信息按自由度加权平均，自由度是 n₁+n₂−2（各减 1 再相加）。",
+       k:["D(X̄−Ȳ)=σ₁²/n₁+σ₂²/n₂","等方差时用合并方差，自由度 n₁+n₂−2","方差比 → F(n₁−1, n₂−1)","F 大 → 第一个总体方差更大"]},
+      {t:"第五章易错点清单",
+       f:"书面：①样本方差的定义除 n−1；②各类统计量的自由度：n−1 或 n；③分位点「上侧」含义与对称性 t_{1−α}=−t_α；④判断该用正态还是 t 的唯一标准是 σ 是否已知；⑤F 分布的分子分母自由度顺序不能颠倒。",
+       p:"通俗：这一章不考难题，考「记错公式」。三个自查动作：写下统计量后立刻标自由度；写分位点前先在数轴上画尾巴在哪一侧；σ 出现就用正态，S 出现就用 t。",
+       k:["Σ(Xᵢ−X̄)²/σ² ~ χ²(n−1)","t_{1−α/2}(n)=−t_{α/2}(n)","F 的分子自由度写在前面","χ²、F 都非负，t、正态关于 0 对称"]}
+    ],
+    quiz:[
+      {tp:"single",src:"自编·基础",q:"设 X₁,…,X₁₀ 是来自 N(μ,σ²) 的样本，则样本均值 X̄ 服从",
+       o:["N(μ,σ²)","N(μ,σ²/10)","N(μ,σ²/√10)","N(0,1)"],a:"B",
+       ex:"独立正态和仍正态：E(X̄)=μ，D(X̄)=σ²/n=σ²/10。标准差才是 σ/√10。"},
+      {tp:"single",src:"自编·分布",q:"设 X₁,…,X₈ 来自 N(μ,σ²)，则 (n−1)S²/σ² 服从",
+       o:["χ²(8)","χ²(7)","t(7)","F(7,8)"],a:"B",
+       ex:"用掉一个自由度估计 X̄，故 χ²(n−1)=χ²(7)。"},
+      {tp:"single",src:"自编·选择检验工具",q:"对单个正态总体均值作检验，σ² 未知时应使用",
+       o:["U 检验（正态）","t 检验，自由度 n−1","χ² 检验","F 检验"],a:"B",
+       ex:"σ 未知就得用 S 顶替，统计量 (X̄−μ₀)/(S/√n) 服从 t(n−1)。"},
+      {tp:"single",src:"自编·分位点",q:"设 t~t(10)，则 P(|t|>t_{0.025}(10))=",
+       o:["0.025","0.05","0.95","0.975"],a:"B",
+       ex:"t_{0.025} 是右尾 0.025 的分位点，由对称性左尾也有 0.025，双侧合计 0.05。"},
+      {tp:"fill",src:"自编·数字特征",q:"若 X~χ²(6)，则 E(X)= ____，D(X)= ____。",a:"6 与 12",
+       ex:"卡方分布的期望等于自由度，方差等于两倍自由度。"},
+      {tp:"short",src:"自编·计算",q:"设 X₁,…,X₉ 来自 N(0,4)，求 P(X̄>1)。",
+       a:"X̄~N(0, 4/9)，标准差 =2/3。<br>P(X̄>1)=P(Z>1/(2/3))=P(Z>1.5)=1−Φ(1.5)≈1−0.9332=0.0668。",
+       ex:"方差 4 → σ=2；X̄ 的标准差 σ/√n=2/3。别把方差 4 直接当标准差用。"}
+    ]
+  },
+  {
+    title:"第6章 参数估计",
+    pts:[
+      {t:"点估计的思想与矩估计法",
+       f:"书面：用统计量 θ̂=T(X₁,…,Xₙ) 估计未知参数 θ 称点估计。矩估计法：令样本矩等于总体矩，即 Aₖ=E(Xᵏ)，解出参数。一阶：X̄=E(X;θ)；二阶：(1/n)ΣXᵢ²=E(X²;θ)。参数多于两个时可用更高阶矩或联立。",
+       p:"通俗：矩估计就是「拿样本的平均假装是总体的平均，列方程反解参数」。优点是永远会做（不管分布多复杂，算出 E(X) 的表达式令它等于 X̄ 即可），缺点是浪费了数据里的其他信息，精度一般不如最大似然。",
+       k:["令 X̄=E(X)，(1/n)ΣXᵢ²=E(X²)","解出 θ̂ 并写成样本的函数","总体矩用含 θ 的表达式计算","方差型参数常需二阶矩，或用 S²=总体方差"],
+       d:["矩估计结果里不能出现未知参数，只能有 X̄、S²、A₂ 这类样本量"]},
+      {t:"最大似然估计：思想与建立",
+       f:"书面：似然函数 L(θ)=∏_{i=1}^n f(xᵢ;θ)（离散型把 f 换为分布律），取对数 ln L=Σln f(xᵢ;θ)，解方程 d(ln L)/dθ=0（多参数则对各参数偏导为 0），所得驻点即 MLE。若 L 关于 θ 单调（如均匀分布 U(0,θ) 情形），则取端点，此时导数法失效。",
+       p:"通俗：似然 = 「在这组参数下，我手上这批观测出现的可能性有多大」。MLE 就是反过来挑那个「最能让已发生之事显得理所当然」的参数。取对数是因为连乘变连加、求导才做得动；乘积为 0 的边界情形（含示性函数）要改用最大值/最小值统计量。",
+       k:["L(θ)=∏f(xᵢ;θ)","ln L=Σln f(xᵢ;θ)","似然方程 ∂ln L/∂θ=0","U(0,θ) 型：L=θ^{−n}I(x_{(n)}≤θ) ⟹ θ̂=x_{(n)}（最大次序统计量）"],
+       d:["先写定义域（示性条件），再写公式——MLE 的分数常常丢在「没交代取值范围」"]},
+      {t:"最大似然估计的计算模板与不变性",
+       f:"书面：常用结果：N(μ,σ²) 且 μ、σ² 均未知时 μ̂=X̄，σ̂²=(1/n)Σ(Xᵢ−X̄)²；指数分布 E(λ)：λ̂=1/X̄；0-1 分布：p̂=X̄；二项 B(1,p) 同。不变性：若 θ̂ 是 θ 的 MLE，则 g(θ̂) 是 g(θ) 的 MLE。",
+       p:"通俗：正态的 MLE 方差除以 n（有偏！），而样本方差除以 n−1（无偏）——老师特别爱考这个区别。指数分布的「1/均值」是最常考的 MLE 之一。不变性很好用：估出了 σ² 就等于估出了 σ，直接把根号套上去。",
+       k:["正态：μ̂=X̄，σ̂²=(1/n)Σ(Xᵢ−X̄)²","指数：λ̂=1/X̄","0-1/二项：p̂=X̄=频率","不变性：θ̂ → g(θ̂)"],
+       d:["MLE 未必无偏；无偏性要另外验证（这正好接到下一节）"]},
+      {t:"估计量的评选标准",
+       f:"书面：①无偏性：E(θ̂)=θ；②有效性：在无偏估计中方差最小（对一切 θ）；③一致性（相合性）：θ̂ₙ 依概率收敛于 θ。常用结论：X̄ 是 μ 的无偏、有效、一致估计；S² 是 σ² 的无偏估计，而 (1/n)Σ(Xᵢ−X̄)² 有偏（E=n−1/n·σ²）；对 N(μ,σ²)，X̄ 与 S² 分别是 μ、σ² 的 UMVUE 与一致最小方差无偏估计。",
+       p:"通俗：无偏 = 「不系统偏高或偏低」，是长期公平的度量；有效 = 「同样公平的前提下谁的波动更小」，即更精准；一致 = 「样本越多越接近真值」，是最低也是最重要的资格。判断无偏只需算一次期望，判断有效要比方差。",
+       k:["无偏：E(θ̂)=θ","有效：无偏中方差最小","一致：θ̂ₙ →ᵖ θ","E(S²)=σ²；E[(1/n)Σ(Xᵢ−X̄)²]=(n−1)σ²/n"],
+       d:["「哪个更好」标准答案格式：先说都无偏，再比方差，方差小者更有效"]},
+      {t:"区间估计的概念与枢轴量法",
+       f:"书面：给定置信水平 1−α，若 P(θ̂₁<θ<θ̂₂)=1−α，则 (θ̂₁,θ̂₂) 为 θ 的置信区间。求法（枢轴量法）：构造含 θ 且分布完全已知、不含其他未知量的函数 J(X₁,…,Xₙ;θ)，使 P(a<J<b)=1−α，再从中解出 θ。",
+       p:"通俗：点估计给一个数，区间估计给一个「带把握范围的区间」。置信度 95% 不是「真值有 95% 概率落在这个区间」，而是「这套方法造出的区间有 95% 的机会盖住真值」——真值是固定的，随机的是区间。枢轴量法就是「先把已知的抽样分布写成概率等式，再解不等式把 θ 夹到中间」。",
+       k:["置信度 1−α：α 越小越保守（区间越宽）","枢轴量必须不含未知参数","区间长度由 σ、n、α 共同决定；n 越大区间越窄"],
+       d:["双侧 α/2 分位、单侧用 α 分位——这是最易错处"]},
+      {t:"单个正态总体均值的区间估计",
+       f:"书面：σ² 已知，枢轴量 (X̄−μ)/(σ/√n)~N(0,1)，μ 的置信度 1−α 区间为 (X̄−z_{α/2}σ/√n, X̄+z_{α/2}σ/√n)。σ² 未知，枢轴量 (X̄−μ)/(S/√n)~t(n−1)，区间为 (X̄−t_{α/2}(n−1)S/√n, X̄+t_{α/2}(n−1)S/√n)。",
+       p:"通俗：跟均值检验完全对称。σ 已知 → 用正态分位（1.96 对应 95%，2.576 对应 99%）；σ 未知 → 用 t 分位，自由度 n−1，t 值比正态更大，区间更宽（因为更不确定）。",
+       k:["σ 已知：X̄ ± z_{α/2}·σ/√n","σ 未知：X̄ ± t_{α/2}(n−1)·S/√n","z_{0.025}=1.96，z_{0.05}=1.645，z_{0.005}=2.576","要求「区间长度不超过 L」→ 解出最小 n"],
+       d:["题目给的是 σ 还是 S？这决定整道题用哪个公式"]},
+      {t:"单个正态总体方差的区间估计",
+       f:"书面：枢轴量 (n−1)S²/σ² ~ χ²(n−1)，得 σ² 的置信度 1−α 区间为 ( (n−1)S²/χ²_{α/2}(n−1), (n−1)S²/χ²_{1−α/2}(n−1) )。σ 的区间对两端开平方。",
+       p:"通俗：因为 χ² 分布不对称（只在正半轴、右边拖长尾），置信区间一定不是「点估计 ± 某数」，而且分母「大的分位点配小的下界」——这是最反直觉的地方，务必记牢：右尾分位点大 → 除出来的值小 → 作为区间下限。",
+       k:["(n−1)S²/σ² ~ χ²(n−1)","分母大 → 值小 → 下限","开方得 σ 的区间","非对称分布不做 ± 式区间"]},
+      {t:"两个正态总体参数的区间估计",
+       f:"书面：① μ₁−μ₂（σ₁²、σ₂² 已知）：(X̄−Ȳ) ± z_{α/2}√(σ₁²/n₁+σ₂²/n₂)。② σ₁²=σ₂²=σ² 未知：(X̄−Ȳ) ± t_{α/2}(n₁+n₂−2)·S_w√(1/n₁+1/n₂)，S_w²=[(n₁−1)S₁²+(n₂−1)S₂²]/(n₁+n₂−2)。③ σ₁²/σ₂²：( S₁²/S₂² · 1/F_{α/2}(n₁−1,n₂−1), S₁²/S₂² · F_{α/2}(n₂−1,n₁−1) )。",
+       p:"通俗：两总体只是把「一个总体的散布」换成「两者散布之和」（√ 里是相加），自由度按两样本合起来算。方差比用 F，注意两个自由度顺序会互换，这是 F 表倒数性质的体现。",
+       k:["已知方差用 z，未知等方差用 t（自由度 n₁+n₂−2）","S_w 是合并标准差","方差比用 F，且要注意分子分母自由度"]},
+      {t:"单侧置信区间",
+       f:"书面：只给上界或下界。例如 μ 的单侧置信上限为 X̄ + z_α σ/√n（置信度 1−α，注意用的是 α 而非 α/2）。σ² 的单侧置信上限为 (n−1)S²/χ²_{1−α}(n−1)。",
+       p:"通俗：「最多不超过多少」「至少不低于多少」这类问法就是单侧。口诀：单侧只用一个尾巴，所以分位点用 α 而不是 α/2，区间会比双侧更「省力」——一侧放宽、另一侧不管。",
+       k:["上限用 z_α（不是 z_{α/2}）","下限同理用 α 分位","单侧置信度 1−α 与双侧同一 α 时更窄"]}
+    ],
+    quiz:[
+      {tp:"single",src:"自编·矩估计",q:"设 X₁,…,Xₙ 来自总体 X，EX=μ 存在，则 μ 的矩估计是",
+       o:["X̄","S²","样本中位数","(max+min)/2"],a:"A",
+       ex:"矩估计就是令一阶样本矩等于一阶总体矩：X̄=E(X)=μ。"},
+      {tp:"single",src:"自编·MLE",q:"设 X₁,…,Xₙ 来自指数分布 E(λ)，则 λ 的最大似然估计为",
+       o:["X̄","1/X̄","n/ΣXᵢ²","√X̄"],a:"B",
+       ex:"ln L=n ln λ−λΣxᵢ，求导 n/λ−Σxᵢ=0 ⟹ λ̂=n/ΣXᵢ=1/X̄。"},
+      {tp:"single",src:"自编·MLE",q:"设 X₁,…,Xₙ 来自 U(0,θ)，则 θ 的最大似然估计为",
+       o:["2X̄","X̄","max(X₁,…,Xₙ)","θ/2"],a:"C",
+       ex:"L=θ^{−n}，要求所有 xᵢ≤θ，故 θ 越小越好但不小于最大观测值，θ̂=X_{(n)}。（注意矩估计是 2X̄，两者不同——常考对比）"},
+      {tp:"single",src:"自编·无偏性",q:"设 X₁,…,Xₙ 来自 N(μ,σ²)，下列哪个是 σ² 的无偏估计",
+       o:["(1/n)Σ(Xᵢ−X̄)²","(1/(n−1))Σ(Xᵢ−X̄)²","(1/n)Σ(Xᵢ−μ)²","(1/(n−1))Σ(Xᵢ−μ)²"],a:"B",
+       ex:"S²=1/(n−1)·Σ(Xᵢ−X̄)² 无偏；除以 n 的版本期望为 (n−1)σ²/n，偏小。(C 项若 μ 已知则也无偏，但 μ 未知时不构成统计量。)"},
+      {tp:"single",src:"自编·区间",q:"对正态总体均值作置信度 95% 的区间估计，σ 已知，n=16，σ=4，X̄=20，则区间为",
+       o:["20±1.96","20±0.98","20±2.576","20±1.645"],a:"A",
+       ex:"σ/√n=4/4=1，区间 =20±1.96×1=20±1.96。"},
+      {tp:"single",src:"自编·样本量",q:"要使 μ 的 95% 置信区间长度不超过 1（σ=2 已知），样本容量 n 至少取",
+       o:["62","39","16","154"],a:"A",
+       ex:"长度=2z_{0.025}σ/√n≤1 ⟹ √n≥2×1.96×2=7.84 ⟹ n≥61.5，取 62。"},
+      {tp:"short",src:"自编·MLE 计算",q:"设 X₁,…,Xₙ 来自总体 f(x;θ)=θx^{θ−1}（0<x<1，θ>0），求 θ 的最大似然估计。",
+       a:"L=∏θxᵢ^{θ−1}=θⁿ(∏xᵢ)^{θ−1}。<br>ln L=n lnθ+(θ−1)Σln xᵢ。<br>求导：n/θ+Σln xᵢ=0 ⟹ θ̂=−n/Σln Xᵢ（因 ln xᵢ<0，结果为正）。",
+       ex:"这是幂函数型的标准套路：取对数后 ln xᵢ 变成系数，求导解一次方程就出来了。"},
+      {tp:"short",src:"自编·矩估计",q:"设总体 X 的密度为 f(x;θ)=(θ+1)x^θ（0<x<1，θ>−1），求 θ 的矩估计。",
+       a:"E(X)=∫₀¹x(θ+1)x^θ dx=(θ+1)/(θ+2)。令 X̄=(θ+1)/(θ+2)，解得 θ̂=(1−2X̄)/(X̄−1)=(2X̄−1)/(1−X̄)。",
+       ex:"矩估计两步：算含 θ 的总体矩，再令它等于样本矩反解 θ。"},
+      {tp:"short",src:"自编·方差区间",q:"设 n=10 的样本来自正态总体，测得 S²=0.36。求 σ² 的置信度 95% 的置信区间。（χ²_{0.025}(9)=19.023，χ²_{0.975}(9)=2.700）",
+       a:"(n−1)S²=9×0.36=3.24。<br>下限=3.24/19.023≈0.170，上限=3.24/2.700=1.200。<br>故 σ² 的 95% 置信区间约为 (0.170, 1.200)。",
+       ex:"大分位点配小值当下限，小分位点配大值作上限——卡方不对称所以区间不对称。"}
+    ]
+  },
+  {
+    title:"第7章 假设检验",
+    pts:[
+      {t:"假设检验的基本原理与步骤",
+       f:"书面：先提出原假设 H₀ 与备择假设 H₁，选定显著性水平 α（通常 0.05），构造不含未知参数的检验统计量并给出其在 H₀ 下的分布，确定拒绝域（使犯第一类错误的概率为 α），由样本观测值计算统计量并判断是否落入拒绝域。本质是小概率原理：H₀ 成立时几乎不可能发生的事发生了，就有理由怀疑 H₀。",
+       p:"通俗：假设检验像「有罪推定的反向审判」：先假定 H₀ 无罪成立，只有当数据出现得极其反常（概率小于 α）才推翻它。所以「不拒绝 H₀」不等于「证明 H₀ 正确」，只是「证据不足」。四步固定流程：设假设 → 选统计量 → 定临界值 → 下结论（结论必须带「在 α=0.05 水平下」这句话）。",
+       k:["H₀ 通常含等号（=、≥、≤），H₁ 是其对立面","α 是允许「冤枉」的概率","结论：拒绝 / 不拒绝 H₀，不说「接受」","双侧 H₁:≠ 时拒绝域在两头，每头 α/2"],
+       d:["先看清题目要双侧还是单侧检验——单侧只查一头，用 α 分位"]},
+      {t:"两类错误与显著性水平",
+       f:"书面：第一类错误（弃真）：H₀ 为真却拒绝，概率记 α；第二类错误（取伪）：H₀ 不真却未拒绝，概率记 β。样本量 n 固定时，减小 α 会使 β 增大；只有增大 n 才能同时减小两者。检验功效（势）= 1−β，即正确拒绝错误 H₀ 的概率。",
+       p:"通俗：弃真 = 错杀好人；取伪 = 放过坏人。把「定罪门槛」调高（α 变小），冤枉少了但漏网的多了，二者天生互相拉扯。想让两头都变小只有一个办法：多采数据。",
+       k:["α 弃真，β 取伪","α 与 β 此消彼长（n 固定）","增大 n → 两者同时减小","功效 1−β = 真有问题时能查出来的能力"]},
+      {t:"单个正态总体均值的检验（U 检验与 t 检验）",
+       f:"书面：① σ² 已知，用 U=(X̄−μ₀)/(σ/√n) ~ N(0,1)。双侧 H₁:μ≠μ₀ 的拒绝域 |U|>z_{α/2}；右侧 H₁:μ>μ₀ 的拒绝域 U>z_α。② σ² 未知，用 t=(X̄−μ₀)/(S/√n) ~ t(n−1)，双侧拒绝域 |t|>t_{α/2}(n−1)。",
+       p:"通俗：跟区间估计完全是一套东西的两种写法：σ 已知用正态（1.96/1.645），σ 未知用 t 且自由度 n−1。做题先算出统计量的数值，再跟临界值比大小——比不过就「不拒绝」，也就是没有足够证据说它变了。",
+       k:["σ 已知 → U 检验","σ 未知 → t 检验（n−1）","双侧 α/2，单侧 α","p 值法：p<α 则拒绝 H₀"],
+       d:["S 是样本标准差，题目给「样本方差」时要先开方；√n 不要漏"]},
+      {t:"单个正态总体方差的检验（χ² 检验）",
+       f:"书面：检验 H₀:σ²=σ₀²，统计量 χ²=(n−1)S²/σ₀² ~ χ²(n−1)。双侧拒绝域 χ²<χ²_{1−α/2}(n−1) 或 χ²>χ²_{α/2}(n−1)；H₁:σ²>σ₀² 时拒绝域 χ²>χ²_α(n−1)。",
+       p:"通俗：方差检验只看「波动是不是变大/变小」，工具是 χ²。它有两个坑：一是分布不对称，所以双侧拒绝域的两端要分别查两个分位点；二是公式分子是 (n−1)S²，别忘 n−1。",
+       k:["χ²=(n−1)S²/σ₀²","双侧：太小或太大都拒绝","自由度 n−1","均值已知时可用 Σ(Xᵢ−μ)²/σ₀² ~ χ²(n)"]},
+      {t:"两个正态总体的假设检验",
+       f:"书面：① 方差比：H₀:σ₁²=σ₂²，F=S₁²/S₂² ~ F(n₁−1,n₂−1)，双侧拒绝域 F>F_{α/2}(n₁−1,n₂−1) 或 F<F_{1−α/2}(n₁−1,n₂−1)。② 均值差（σ₁²=σ₂² 未知）：t=[(X̄−Ȳ)−(μ₁−μ₂)]/[S_w√(1/n₁+1/n₂)] ~ t(n₁+n₂−2)，H₀:μ₁=μ₂ 时分子只用 X̄−Ȳ。③ σ₁²、σ₂² 已知时 U=(X̄−Ȳ−δ₀)/√(σ₁²/n₁+σ₂²/n₂)~N(0,1)。",
+       p:"通俗：比较两台机器、两种工艺，先比较方差（F 检验，看数据稳不稳），再比较均值（等方差时用合并方差的 t 检验）。F 检验的惯例是把较大的样本方差放在分子，这样 F≥1，只需查右尾，省一半事。",
+       k:["F=S₁²/S₂²，自由度 (n₁−1,n₂−1)","大方差放分子只需查右尾","两独立样本均值差：合并方差、自由度 n₁+n₂−2","已知两方差时用 z 检验"]},
+      {t:"p 值与决策、检验与区间估计的关系",
+       f:"书面：p 值是在 H₀ 成立的前提下，出现比当前样本结果「更极端」情况的概率。p≤α 时拒绝 H₀。二者关系：双侧 α 水平检验 H₀:θ=θ₀ 不拒绝 ⟺ θ₀ 落在置信度 1−α 的置信区间内。",
+       p:"通俗：p 值是「有多反常」的量化打分，越小越说明数据跟 H₀ 不对付；α 是你事先设的分数线。而「置信区间」和「假设检验」其实是同一件事的两种画法：区间是「哪些值都不会被拒绝」的集合，所以 θ₀ 落在区间里就必然不拒绝。",
+       k:["p<α ⟹ 拒绝 H₀","p 值不是 H₀ 为真的概率","双侧检验与置信区间互为对偶","不拒绝 ≠ 证明成立"]}
+    ],
+    quiz:[
+      {tp:"single",src:"自编·概念",q:"在假设检验中，称犯第一类错误是指",
+       o:["H₀ 为真却拒绝了 H₀","H₀ 不真却接受了 H₀","H₀ 为真却接受了 H₀","H₀ 不真却拒绝了 H₀"],a:"A",
+       ex:"第一类错误=弃真（概率 α）；第二类错误=取伪（概率 β）。"},
+      {tp:"single",src:"自编·概念",q:"显著性水平 α 表示",
+       o:["拒绝域的概率","H₀ 为真时被拒绝的概率上限","H₁ 为真的概率","犯第二类错误的概率"],a:"B",
+       ex:"α=P(拒绝H₀ | H₀为真)，即弃真概率（控制在这个水平内）。"},
+      {tp:"single",src:"自编·工具选择",q:"检验单个正态总体均值，方差未知且样本量较小时应选",
+       o:["U 检验","t 检验","χ² 检验","F 检验"],a:"B",
+       ex:"σ 未知必须用 S 顶替，得 t(n−1)；小样本时 t 与正态差别明显。"},
+      {tp:"single",src:"自编·计算",q:"设 H₀:μ=100（双侧，α=0.05），σ 已知，n=25，σ=10，X̄=104，则结论是",
+       o:["U=2，拒绝 H₀","U=2，不拒绝 H₀","U=0.8，不拒绝 H₀","U=2，接受 H₁ 且必然成立"],a:"A",
+       ex:"U=(104−100)/(10/5)=4/2=2>1.96=z_{0.025}，落入拒绝域，故在 0.05 水平下拒绝 H₀，认为均值有显著差异。"},
+      {tp:"single",src:"自编·方差检验",q:"检验 H₀:σ²=0.04，n=10，S²=0.06，则检验统计量 χ² 的值为",
+       o:["13.5","15.0","9.0","1.5"],a:"A",
+       ex:"χ²=(n−1)S²/σ₀²=9×0.06/0.04=0.54/0.04=13.5，自由度 9。"},
+      {tp:"short",src:"自编·综合",q:"某车间声称零件直径均值为 12.0mm。抽查 16 件，测得 X̄=12.3mm，S=0.8mm。设直径服从正态分布，在 α=0.05 下检验该说法是否成立。（t_{0.025}(15)=2.131）",
+       a:"H₀:μ=12.0，H₁:μ≠12.0（双侧）。σ 未知，用 t 检验：<br>t=(12.3−12.0)/(0.8/√16)=0.3/0.2=1.5。<br>|t|=1.5 < t_{0.025}(15)=2.131，未落入拒绝域。<br>结论：在 α=0.05 水平下不拒绝 H₀，没有充分证据否定车间的说法。",
+       ex:"标准答题四段：设假设 → 算统计量 → 比临界值 → 用「不拒绝/没有充分证据」措辞下结论。"},
+      {tp:"short",src:"自编·两总体",q:"两台机床加工同种轴，各抽 10 件与 8 件，得 S₁²=0.16，S₂²=0.09。在 α=0.10 下检验两台机床的加工精度（方差）是否有显著差异。（F_{0.05}(9,7)=3.68）",
+       a:"H₀:σ₁²=σ₂²，H₁:σ₁²≠σ₂²。<br>F=S₁²/S₂²=0.16/0.09≈1.778（把大的放分子）。自由度 (9,7)。<br>双侧 α=0.10 需与 F_{0.05}(9,7)=3.68 比较：1.778<3.68，未落入拒绝域。<br>结论：α=0.10 下认为两台机床精度无显著差异。",
+       ex:"方差比检验用 F，惯例把较大方差放分子使 F≥1，只与右临界值比；自由度顺序 (分子n−1, 分母n−1) 不能颠倒。"}
+    ]
+  },
+  {
+    title:"期末冲刺：套路与避坑",
+    pts:[
+      {t:"老师作业的出题规律",
+       f:"书面：抓取到的 4 次作业显示：第 1 章以事件运算 + 条件概率 + 全概率/贝叶斯 + 独立性为主（单选 2 分、多选 4 分、填空 3 分）；第 2 章以分布函数与密度互求（计算题 5–8 分）为主；每章另有「单元小结 / 简单综合题选解 / 综合提高题选解」任务点，期中复习文件对应第 1–3 章。",
+       p:"通俗：复习优先级照这个排：① 全概率与贝叶斯（几乎必考一道大题或两道选择）；② 分布函数 ↔ 密度互求、定常数（必考计算）；③ 二维：边缘、条件、独立判断、max/min、卷积；④ 数字特征计算（表格型 Cov/ρ）；⑤ 抽样分布三大定理（填「服从什么分布、自由度多少」）；⑥ 矩估计 + 最大似然（必考一道）；⑦ 区间估计与假设检验（各一道，注意 σ 已知/未知分叉）。",
+       k:["选择题：事件关系、条件概率性质、独立与互斥辨析、常见分布识别","计算大题：分段密度↔分布函数、二维边缘/条件、MLE、置信区间、t/χ² 检验","所有答案都要写「服从 XXX 分布，自由度 X」这种完整结论句"]},
+      {t:"公式速查表",
+       f:"书面：加法 P(A∪B)=P(A)+P(B)−P(AB)；条件 P(A|B)=P(AB)/P(B)；全概率 P(A)=ΣP(Bᵢ)P(A|Bᵢ)；贝叶斯 P(Bᵢ|A)=P(Bᵢ)P(A|Bᵢ)/P(A)；独立 P(AB)=P(A)P(B)。F(x)=P(X≤x)；密度 ∫f=1；E=Σxp / ∫xf dx；D=EX²−(EX)²；Cov=EXY−EX·EY；ρ=Cov/(σ₁σ₂)；切比雪夫 P(|X−μ|≥ε)≤σ²/ε²。抽样：X̄~N(μ,σ²/n)，(n−1)S²/σ²~χ²(n−1)，(X̄−μ)/(S/√n)~t(n−1)。",
+       p:"通俗：这一栏就是「考前 10 分钟扫一眼」的东西。把它抄在草稿纸上先写下来，做题时不用回忆，省时间也省错。",
+       k:["二项 E=np，D=npq；泊松 E=D=λ；均匀 E=(a+b)/2，D=(b−a)²/12；指数 E=1/λ，D=1/λ²；正态 E=μ，D=σ²；χ²(n) E=n D=2n","标准化：(X−μ)/σ；均值标准化：(X̄−μ)/(σ/√n)","z_{0.025}=1.96，z_{0.05}=1.645","F_{1−α}(n₁,n₂)=1/F_α(n₂,n₁)"]},
+      {t:"答题规范（避免有答案没分）",
+       f:"书面：① 写分布前先声明随机变量与取值范围；② 密度/分布律必须补「其他」段并注明参数范围；③ 检验题必须完整写出 H₀/H₁、统计量及其分布、拒绝域、数值比较、结论；④ 估计题要写出总体矩或似然函数的表达式再求解；⑤ 结果保留分式或四位小数，按题目要求。",
+       p:"通俗：老师按步骤给分，所以「先摆框架再算数」比「一步心算出答案」得分高。分布写成分段形式、区间端点齐全、结论带「在 α=0.05 下」，这三样做到就基本不丢冤枉分。",
+       k:["「设 X 表示……」开头一句话常值 1 分","分段函数别忘「0，其他」","结论句：不拒绝 H₀ ≠ 接受 H₀","计算完代回 Σp=1 或 ∫f=1 自检"]}
+    ],
+    quiz:[
+      {tp:"single",src:"综合自测",q:"设 X~N(μ,σ²)，X₁,…,Xₙ 为样本，则统计量 Σ(Xᵢ−X̄)²/σ² 服从",
+       o:["χ²(n)","χ²(n−1)","t(n−1)","N(0,n)"],a:"B",
+       ex:"这是抽样分布定理②，自由度因用了 X̄ 而减 1。"},
+      {tp:"single",src:"综合自测",q:"若 X 与 Y 满足 D(X+Y)=D(X)+D(Y)，则必有",
+       o:["X 与 Y 独立","X 与 Y 不相关","Cov(X,Y)=0","B 与 C 都正确"],a:"D",
+       ex:"D(X+Y)=DX+DY+2Cov，等式成立 ⟺ Cov=0 ⟺ 不相关；这推不出独立，故 A 错，B、C 都对。"},
+      {tp:"single",src:"综合自测",q:"对任意两个事件 A、B（P(A)P(B)≠0），「A 与 B 独立」是「A 与 B 不互斥」的",
+       o:["充分不必要条件","必要不充分条件","充要条件","既非充分也非必要"],a:"A",
+       ex:"独立且概率均不为 0 ⟹ P(AB)=P(A)P(B)>0 ⟹ AB≠∅（不互斥），充分；但不互斥显然推不出独立，故非必要。"},
+      {tp:"short",src:"综合自测",q:"设 X 服从参数为 λ 的泊松分布，求 E(X²) 与 D(X)。",
+       a:"对泊松分布 E(X)=λ，D(X)=λ。<br>由 D(X)=E(X²)−[E(X)]² 得 E(X²)=D+(EX)²=λ+λ²。",
+       ex:"泊松的均值方差相等，可直接引用；E(X²) 用这个恒等式绕过级数求和。"},
+      {tp:"short",src:"综合自测",q:"某电池厂声称电池寿命均值为 1000 小时（σ=100）。随机抽取 25 只，测得均值 950 小时。问在 α=0.05 下能否认为均值下降了（单侧）。",
+       a:"H₀:μ≥1000，H₁:μ<1000（左侧）。σ 已知用 U 检验：<br>U=(950−1000)/(100/√25)=−50/20=−2.5。<br>临界值 −z_{0.05}=−1.645，−2.5<−1.645 落入拒绝域。<br>结论：在 α=0.05 下拒绝 H₀，认为平均寿命显著下降。",
+       ex:"单侧检验只查一边、用 α 分位（1.645）而不是 1.96；方向（左/右）由 H₁ 决定。"}
+    ]
+  }
+  ]
+});
+
+</script>
+<script>/* ==== data/data_gongguan.js ==== */
+// ===== 公共关系学（杭电 · 吕丽辉）=====
+// 数据来源：学习通章节大纲 + 课程案例资料 + 站内整理；通俗讲解、易错与解析由 DeepSeek 按学习通资料整理，人工校验。
+DATA.push({
+ "id": "gongguan",
+ "name": "公共关系学",
+ "short": "公共关系",
+ "teacher": "吕丽辉",
+ "code": "课程ID 267015288",
+ "meta": "8 章 + 复习总览 · 53 个知识点 · 48 道即时判分题",
+ "tip": "这门课讲组织如何用传播赢得公众信任：定义要素—策划实施评估—专题活动与危机公关，一条线到底。 概念背清楚，案例套得上，分数就跑不掉。",
+ "resources": [
+  "吕丽辉 授课计划 / 课程简介（doc、xlsx）",
+  "中国高铁技术中东应用情况新闻发布会·发言人内容.docx",
+  "英文文献 6 篇（AI 与公关、公众参与、跨文化工作关系等）",
+  "中国男篮取消新闻发布会 / 姚明道歉 视频与新闻图片",
+  "宝马 MINI 冰淇淋事件专题资料 13 份（声明拆解、舆情复盘）",
+  "作业 2：基于消费者需求的 AI 短剧组织公关策划（12-07 截止，900—1200 字）"
+ ],
+ "resNote": "学习通资料区共 31 个文件，课件文件夹内为视频与论文；章节只建了目录、任务点未配置，知识框架按老师 16 个单元的目录还原。",
+ "chapters": [
+  {
+   "title": "复习总览：怎么考、怎么背、怎么安排",
+   "pts": [
+    {
+     "n": "导学·1",
+     "t": "整门课一条线",
+     "f": "主线：这门课讲组织如何用传播赢得公众信任：定义要素—策划实施评估—专题活动与危机公关，一条线到底。<br><br>主线只有一条：组织—公众—传播，八章都是这条线的展开：第1—2章立概念与原则，第3—5章讲主体公众、策划调查、实施评估的完整流程，第6—8章落到专题活动、危机公关与CI形象。考试以选择题（每章5题，爱考概念辨析、代表人物与主张配对、原则归属）加简答（六大职能、公众分类及意义、效果评估指标、5S与3T）为主，案例题多取自宝马MINI冰淇淋事件、发布会临时取消等热点素材。复习策略是先把框架和定义背成能复述的整句，再用一个案例把每章的原则、程序各走一遍，选择题靠“划分标准—类别”“原则—出处”的对照表拿分。"
+    },
+    {
+     "n": "导学·2",
+     "t": "答题模板｜名词解释模板：定义＋要素＋特征＋一句作用",
+     "f": "适用：遇到“公共关系”“公众”“危机公关”“CI”“公共关系策划”等名词解释题，3—5分。<br>　1. 第一句下定义：用教材原话，写清“谁—对谁—通过什么—达到什么”，如“公共关系是社会组织通过传播沟通与公众建立双向了解、信任与合作的管理活动”。<br>　2. 第二句拆要素：主体（社会组织）、客体（公众）、中介（传播），三要素一句话带过。<br>　3. 第三句写特征或构成：如公众的同质性、相关性、可变性；CI的MI、BI、VI三要素。<br>　4. 最后一句补作用或意义：如“其目的是塑造形象、优化环境”。<br>示例：问“公众”：公众是与特定社会组织存在现实或潜在利益关系、并对该组织目标实现具有实际或潜在影响的社会群体；特征是相关性、同质性、可变性；它是公共关系的客体，是策划的起点。"
+    },
+    {
+     "n": "导学·3",
+     "t": "答题模板｜简答题模板：总述一句＋要点分条＋每点补一句解释或例子",
+     "f": "适用：六大职能、公共关系基本原则、公众分类及意义、效果评估指标与方法、CI三要素关系等简答题。<br>　1. 开头一句总述定位：如“公共关系的职能可概括为六个方面”。<br>　2. 分条写要点名称，一条一行，序号清楚，不合并。<br>　3. 每条后面紧跟一句解释或一个例子，避免只有标题（如“信息管理：收集舆情、监测环境，为企业决策提供依据”）。<br>　4. 结尾用一句收口：点出这些职能/原则共同服务于“塑造形象、协调关系”。<br>示例：答“危机处理的5S原则”：总述5S是危机处理的行动准则；逐条写承担责任（不推诿）、真诚沟通（不隐瞒）、速度第一（24小时内回应）、系统运行（统一指挥）、权威证实（第三方背书），每条补一句宝马MINI冰淇淋事件中的对照做法。"
+    },
+    {
+     "n": "导学·4",
+     "t": "答题模板｜案例评析模板：定理论—找问题—给正确做法—收尾",
+     "f": "适用：给一段企业翻车材料，问“错在哪、应该怎么做”，或要求用5S/3T原则分析。<br>　1. 第一步定框架：明确用哪套理论切入，写出名称与要点，如“用危机沟通3T原则：Tell your own tale、Tell it fast、Tell it all”。<br>　2. 第二步逐条对材料挑错：每条格式为“原则要求X—材料中做了Y—因此违背了X”，一定要引用材料里的原话或行为。<br>　3. 第三步给替代方案：按时间顺序写“第一时间做什么、随后做什么、善后做什么”，如先道歉并说明事实，再公布整改与补偿。<br>　4. 第四步收尾升华：回到组织形象与公众信任，点明危机公关的目标是修复关系而非“摆平舆论”。<br>示例：宝马MINI冰淇淋事件：违背真诚沟通与速度第一（首次回应拖延且反问“是否可以给两位礼仪小姐姐多点宽容”，属反问式道歉）；正确做法应为当日发布事实说明、承认管理失误、公布整改，并由高层出面统一口径。"
+    },
+    {
+     "n": "导学·5",
+     "t": "答题模板｜程序类模板：四步法串成一条时间线",
+     "f": "适用：公共关系策划程序、实施与评估流程、“怎么办一场活动”、论述题中的操作设计。<br>　1. 先写第一步调查：方法（问卷、访谈、观察、文献、网络调查）＋产出（调查报告、公众分析）。<br>　2. 第二步策划：确定目标公众与目标、设计主题与传播策略、编制方案与预算、预案。<br>　3. 第三步实施：编制实施方案、目标管理分解到人、选择媒介、排除沟通障碍。<br>　4. 第四步评估：用覆盖率、认知度、美誉度、行为改变四指标，配问卷、访谈、媒体监测等方法并写评估报告。<br>示例：为校园社团招新做公关：先问卷+访谈摸清新老生需求（调查）；定“目标公众为大一大二、主题为X”并排期预算（策划）；海报+公众号+现场宣讲同步执行（实施）；最后统计触达人数、知晓率、报名转化与口碑（评估）。"
+    },
+    {
+     "n": "导学·6",
+     "t": "高频易错清单",
+     "f": "1. 把“公共关系”等同于“公关部”“拉关系”“搞接待”：公共关系一词多义：既指状态（组织与公众的关系状况），也指活动（传播沟通活动），还指观念与职业。答题时先点明“本课程取活动/管理这一义”，再下定义，避免用“请客送礼”这类日常偏见解释。<br><br>2. 简答只背标题不展开，写六个词就想拿满分：六大职能、四大指标、5S与3T都必须“名称＋一句解释＋一个例证”。默写时强迫自己每条后面写满一句话，宁可少写一条也要写透，因为评分点是解释而非标题。<br><br>3. 原则与指标张冠李戴：5S当成3T、覆盖率当成认知度、MI当成VI：做对照表：5S＝承担责任、真诚沟通、速度第一、系统运行、权威证实（处理原则）；3T＝tell your own tale／tell it fast／tell it all（沟通原则）；覆盖率＝信息到达范围，认知度＝知道并理解，美誉度＝评价偏好，行为改变＝实际行动。MI是理念与灵魂、BI是行为、VI是最外显符号，CI≠VI。<br><br>4. 案例题只写“态度不好、应该道歉”，不套理论：答题必须有理论抓手，句式固定为“原则要求—材料做法—违背/符合—应如何改”。引用材料细节（哪句话、哪个时间点）比空喊“要真诚”多得分。<br><br>5. 公众分类混乱，划分标准与类别混答：记牢“标准决定类别”：按归属分内部/外部公众，按发展过程分非公众、潜在公众、知晓公众、行动公众，按态度分顺意、逆意、独立公众。答题先写“按……标准划分”，再列类别，最后补一句“分类是为了确定目标公众、分配传播资源”。"
+    },
+    {
+     "n": "导学·7",
+     "t": "两周复习安排",
+     "f": "第1周：搭框架、背概念（第1—3章）<br>任务：精读第1—3章笔记，把“组织—公众—传播”三要素、公共关系定义与特征、六大职能、六条原则、公众分类标准整理成一页对照表并默写一遍。；做第1—3章选择题各5题（共15题），错题在笔记上标出考点归属，例如“人名—主张配对错”。；用一句话复述每章核心，录音或写下来，检查是否能不看书画出章节结构图。<br>目标：能不看书画出“要素—职能—原则—公众分类”框架图，选择题正确率80%以上，六大职能与公众分类能完整默写。<br><br>第2周：打通流程、练实务（第4—6章）<br>任务：看第4—6章，把调查方法适用场景、策划四步法、实施障碍与评估四指标、赞助与发布会流程各写成流程图，重点背“四步法顺序”和“评估指标区别”。；做第4—6章选择题各5题，并各写1道简答（策划程序、评估指标与方法、发布会会前准备），限时15分钟。；拿宝马MINI冰淇淋事件和中国男篮取消发布会两个材料，各写一份200字案例评析，套用本周的流程与原则。<br>目标：四步法能按顺序复述并说明每步产出，评估四指标能举例区分，案例评析能写出“理论—问题—做法”三段。<br><br>第3周：攻核心章＋综合模拟（第7—8章及全书）<br>任务：精读第7—8章，默写5S与3T原则、危机生命周期四阶段、MI/BI/VI三要素关系与CI导入流程，整理“最易混五组概念”清单。；完成两套模拟卷：一套选择+简答，一套案例（危机公关、专题活动各一题），限时完成并对答案逐条补漏。；回看全部错题本，把八章高频简答（六大职能、公众分类、评估指标、5S/3T、CI三要素）各默写一遍，形成考前速记卡。<br>目标：高频简答能默写九成以上，案例题能稳定写出“原则名称＋材料对应＋正确做法”，模拟卷分数达到目标线。"
+    }
+   ],
+   "quiz": []
+  },
+  {
+   "title": "公共关系概述与基本要素",
+   "pts": [
+    {
+     "n": "1.1",
+     "t": "公共关系的定义与多种表述",
+     "f": "书面：公共关系是社会组织运用传播手段与公众进行双向沟通，以塑造组织形象、协调利益关系、优化组织环境的一种管理活动和管理职能。学界对公共关系的表述并不唯一，代表性的有管理职能说、传播沟通说、社会关系说、形象塑造说，它们分别强调公共关系的管理属性、传播手段、关系本质和形象目标。",
+     "p": "通俗：一句话，公关就是“组织为了让大家说它好，用沟通的办法和公众搞好关系”。好比班里要评优秀班集体，班委主动开班会听意见、办活动展示班级风貌，这就是在做公关。不同教材从不同角度下定义，像盲人摸象，摸到的都是象的一部分，合起来才完整。",
+     "x": "选择题常问“下列哪项是公共关系的本质或核心”；简答可问“简述公共关系的定义及几种代表性表述”。"
+    },
+    {
+     "n": "1.2",
+     "t": "公共关系一词多义",
+     "f": "书面：公共关系在中文里有多种含义：①公共关系状态，指组织与公众之间客观存在的关系状况和舆论状况；②公共关系活动，指组织为塑造形象、协调关系而自觉开展的各项工作；③公共关系观念，指组织及其成员所具有的公众意识、形象意识、传播意识、互惠意识等；④公共关系职业与学科，指以公关为专门职业，以及一门应用性学科。",
+     "p": "通俗：同一个“公关”，有时说的是“关系好不好”（状态），有时说的是“做了什么”（活动），有时说的是“脑子里有没有那根弦”（观念），有时说的是“干这行的”（职业）。比如“这家公司公关不错”，可能指它形象好、口碑好，也可能指它公关部会办事，得看语境。",
+     "x": "选择题高频考点：给出一种说法，让你判断属于哪一种含义。"
+    },
+    {
+     "n": "1.3",
+     "t": "公共关系的基本特征",
+     "f": "书面：公共关系具有以下基本特征：以公众为对象，以传播沟通为手段，以真诚为信条，以互惠为原则，以长远为目标，以塑造组织形象为落脚点；它是一种双向的、持续的、有计划的组织行为。",
+     "p": "通俗：公关不是“临时抱佛脚”，也不是“花钱删帖”。它像交朋友：对象是朋友（公众），方式是聊天（传播），底线是真诚，原则是互利，目标是长久，最后留下好印象（形象）。平时不维护关系，出了事才想公关，往往来不及。",
+     "x": "选择题常把“单向宣传”“短期行为”“庸俗关系”设成错误选项；简答可问公共关系的基本特征。"
+    },
+    {
+     "n": "1.4",
+     "t": "基本要素之一：主体——社会组织",
+     "f": "书面：公共关系的主体是社会组织，即人们为实现共同目标，按照一定方式结合起来的社会群体，如企业、政府、学校、医院、社会团体等。组织是公关活动的发起者、策划者和承担者，组织的目标、性质和形象决定公关的方向和内容。",
+     "p": "通俗：谁在做公关？不是个人，是“组织”。企业、学校、医院、政府都是。比如学校要办招生宣传，主体是学校，不是某个老师。个人之间交朋友叫人際交往或人际关系，不叫公共关系。注意政府也是组织，也是公关主体，别以为公关只是企业的事。",
+     "x": "选择题常把“公众”“媒体”“个人”混作主体；要记住政府、学校、医院也都是社会组织。"
+    },
+    {
+     "n": "1.5",
+     "t": "基本要素之二：客体——公众",
+     "f": "书面：公共关系的客体是公众，指与特定组织有直接或间接利益关系、面临共同问题、对组织目标实现具有现实或潜在影响的社会群体。公众具有群体性、同质性、相关性、可变性等特征，其中相关性是最本质的特征。",
+     "p": "通俗：公众不是“广大群众”四个字那么简单，而是“跟这个组织有关系的那群人”。学校食堂涨价，学生、家长、教职工、监管部门都是公众；跟学校八竿子打不着的路人就不是。公众还会变：今天是学生，明天可能是家长，所以叫可变性。",
+     "x": "选择题爱考“公众最本质的特征是相关性”；也爱把“公众等于大众”设成错误项。"
+    },
+    {
+     "n": "1.6",
+     "t": "基本要素之三：中介——传播",
+     "f": "书面：公共关系的中介是传播，即组织与公众之间借助一定媒介进行的信息、意见、情感的双向沟通过程。传播由传播者、受传者、信息、媒介、反馈等要素构成，是连接主体与客体的桥梁，公共关系活动本质上是一种传播沟通活动。",
+     "p": "通俗：组织想跟公众说话，得有“话筒”和“耳朵”。开发布会、发微博、做直播、办开放日都是传播。关键在“双向”：不能只顾自己喊，还要看评论、听反馈。宝马 MINI 冰淇淋事件中，几次道歉反而引发更大不满，问题就出在只“发”没“沟通”，公众不买账。",
+     "x": "选择题常考“传播是中介或桥梁”“双向沟通”；简答可问三要素及其关系。"
+    }
+   ],
+   "quiz": [
+    {
+     "tp": "single",
+     "src": "第1章 · 选择",
+     "q": "公共关系的三大基本要素是（ ）。",
+     "o": [
+      "社会组织、公众、传播",
+      "组织、员工、顾客",
+      "组织、政府、媒体",
+      "公众、传播、舆论"
+     ],
+     "a": "A",
+     "ex": "公关就是“谁、对谁、怎么说”：谁等于社会组织（主体），对谁等于公众（客体），怎么说等于传播（中介）。B 里员工、顾客都只是公众的一种，还少了传播；C 里政府、媒体也属于公众或媒介，凑不齐三要素；D 把舆论当要素，舆论只是公关状态的一部分，不是基本要素。 对应知识点：1.4—1.6 三大基本要素"
+    },
+    {
+     "tp": "single",
+     "src": "第1章 · 选择",
+     "q": "下列情形中，属于“公共关系状态”的是（ ）。",
+     "o": [
+      "企业召开新闻发布会介绍新产品",
+      "企业与消费者之间客观存在的关系状况和舆论评价",
+      "企业要求员工树立形象意识",
+      "以公共关系为职业的社会分工"
+     ],
+     "a": "B",
+     "ex": "状态是“关系本身怎么样”，客观存在，不以谁去不去做公关为转移。A 是公关活动，C 是公关观念，D 是公关职业。B 说的正是关系状况和舆论评价，所以选 B。记住四兄弟：状态、活动、观念、职业，别串门。 对应知识点：1.2 公共关系一词多义"
+    },
+    {
+     "tp": "single",
+     "src": "第1章 · 选择",
+     "q": "公共关系的主体是（ ）。",
+     "o": [
+      "公众",
+      "传播媒介",
+      "社会组织",
+      "消费者"
+     ],
+     "a": "C",
+     "ex": "主体是“谁来做公关”，只能是社会组织，比如企业、学校、政府、医院。A 公众是客体，是被沟通的对象；B 媒介是传播用的工具；D 消费者只是公众中的一类，不能当主体。别把“对象”和“发起者”搞反。 对应知识点：1.4 主体——社会组织"
+    },
+    {
+     "tp": "single",
+     "src": "第1章 · 选择",
+     "q": "公众作为公共关系的客体，其最本质的特征是（ ）。",
+     "o": [
+      "广泛性",
+      "同质性",
+      "易变性",
+      "相关性"
+     ],
+     "a": "D",
+     "ex": "公众之所以成为某个组织的公众，根子在于跟这个组织有直接或间接的利益关系，这就是相关性。没有相关性，人再多也只是“大众”，不是这个组织的公众。同质性、可变性都是在相关基础上派生出来的特点，不是最本质的。 对应知识点：1.5 客体——公众"
+    },
+    {
+     "tp": "single",
+     "src": "第1章 · 选择",
+     "q": "公共关系以传播为中介，这里的“传播”主要是指（ ）。",
+     "o": [
+      "组织向公众进行的单向宣传",
+      "组织与公众之间的双向信息沟通",
+      "花钱在媒体上投放广告",
+      "新闻媒体对组织的报道"
+     ],
+     "a": "B",
+     "ex": "公关的传播强调“双向”：既把组织的信息传出去，也把公众的意见收回来，形成反馈。A 只说单向，那是宣传不是公关传播；C 广告只是传播的一种付费手段；D 媒体报道只是传播渠道之一，都概括不了“中介”的含义。 对应知识点：1.6 中介——传播"
+    },
+    {
+     "tp": "short",
+     "src": "第1章 · 简答",
+     "q": "简述公共关系的基本要素，并说明三者之间的关系。",
+     "a": "公共关系的基本要素包括：①主体——社会组织，即企业、政府、学校、医院等，是公关活动的发起者和承担者，决定公关的方向和内容；②客体——公众，即与组织有直接或间接利益关系、面临共同问题、对组织目标实现有现实或潜在影响的社会群体，具有相关性、同质性、可变性等特征；③中介——传播，即组织与公众之间借助媒介进行的信息、意见、情感的双向沟通过程，是连接主体与客体的桥梁。三者关系：主体发起公关，客体是公关对象，传播是沟通手段；三者相互依存、缺一不可，共同构成完整的公共关系系统，服务于组织塑造良好形象、协调利益关系、优化发展环境的目标。",
+     "ex": "答题步骤：1. 先总起：公共关系由主体、客体、中介三大基本要素构成，缺一不可。<br>2. 答主体：社会组织，是公关活动的发起者、组织者和承担者。<br>3. 答客体：公众，是与组织有利益相关性、对组织有现实或潜在影响的社会群体，是公关工作的对象。<br>4. 答中介：传播，是连接主体与客体的桥梁，本质是双向沟通。<br>5. 收尾讲关系：三者相互依存，统一于组织塑造形象、协调关系、争取公众理解支持的公关实践中。"
+    }
+   ]
+  },
+  {
+   "title": "公共关系的职能与基本原则",
+   "pts": [
+    {
+     "n": "2.1",
+     "t": "公共关系职能的界定",
+     "f": "书面：公共关系职能是指公共关系作为一种管理活动，在组织管理中所应承担的职责和发挥的作用。它不同于广告、推销、宣传、新闻等具体业务活动：广告是付费的商业传播，推销是促成交易的销售行为，新闻是媒体的信息发布，而公共关系处理的是组织与公众之间的双向信息沟通与关系协调，追求组织形象与公众利益的统一。公共关系的职能有广义与狭义之分：广义上包括信息管理、咨询建议、宣传推广、协调关系、提供服务、危机处理等；狭义上主要指信息沟通与组织形象管理。",
+     "p": "通俗：公关不是“发广告”，也不是“搞推销”。举个例子，一家奶茶店老板花钱在短视频里投广告，那是广告；请人写软文夸自己，那是宣传；可一旦有顾客投诉珍珠变质，他公开检测报告、上门道歉、改进流程，再请顾客回店体验并公布整改结果，这一整套才是公关。公关管的是“关系和形象”，不是“这一单卖多少”。",
+     "x": "选择题常考“下列属于/不属于公共关系职能的是”，干扰项多为广告、推销、促销、新闻发布等具体业务。"
+    },
+    {
+     "n": "2.2",
+     "t": "公共关系的起源与代表人物",
+     "f": "书面：公共关系作为一种职业和学科，一般认为起源于美国。19世纪30年代前后美国出现“报刊宣传运动”，巴纳姆信奉“凡宣传皆好事”，为吸引公众注意不惜编造奇闻、愚弄公众，代表了“公众要被愚弄”的时期。19世纪末20世纪初，艾维·李提出“公众必须被告知”，主张说真话，开办宣传顾问事务所并发表《原则宣言》，被尊为“现代公共关系之父”。伯内斯把公共关系引向学科化，主张“投公众所好”，其《舆论之凝结》（Crystallizing Public Opinion）等著述以及大学公共关系课程的开设，标志着公共关系开始成为一门独立学科。此后卡特利普与森特等人提出“双向对称”模式，公共关系走向成熟。",
+     "p": "通俗：这三个人像“三代人”。巴纳姆是“忽悠派”——只要能上头条，编故事也行；艾维·李是“老实派”——出了事就老老实实告诉公众，别瞒；伯内斯是“专业派”——先研究公众到底喜欢什么、关心什么，再顺着来，把事情做得有科学依据。从蛮干到老实再到专业，就是公共关系成长的三步。",
+     "x": "选择题高频：给主张选人物（凡宣传皆好事—巴纳姆；公众必须被告知—艾维·李；投公众所好—伯内斯），或给人物选著作与地位。"
+    },
+    {
+     "n": "2.3",
+     "t": "公共关系的六大职能",
+     "f": "书面：（1）信息管理：采集信息、监测环境、传播信息，是公共关系最基础的工作；（2）咨询建议：在掌握信息的基础上向决策层提供咨询，预测发展趋势、拟订应对方案；（3）宣传推广：向外传播组织信息，塑造组织形象、引导舆论；（4）协调关系：协调组织内部与外部公众的关系，化解矛盾、争取谅解、增进合作；（5）提供服务：以实实在在的服务满足公众需要，用服务树立形象；（6）危机处理：预防危机，并在危机发生后及时应对、修复形象。",
+     "p": "通俗：把公关部想成组织里的六个岗位：情报员（信息管理，天天看舆情）、参谋长（咨询建议，给领导出主意）、宣传员（宣传推广，把好事讲出去）、和事佬（协调关系，内部部门吵架、外部客户不满都归他）、服务员（提供服务，办实事）、消防员（危机处理，着火了往前冲）。六个角色缺一个，组织就会“瞎、乱、哑、僵、冷、慌”。",
+     "x": "简答题几乎必考“公共关系的主要职能”，每个职能要能给出一句定义加一句具体工作内容；选择题常给一个场景问体现哪项职能。"
+    },
+    {
+     "n": "2.4",
+     "t": "基本原则（一）：从我做起、双向沟通、互惠互利",
+     "f": "书面：（1）从我做起：组织自身的实际行为是公共关系的基础，要先做好、再让人知道；公共关系不只是公关部几个人的事，而是全体成员共同的责任，即“全员公关”。（2）双向沟通：公共关系是信息的双向流动，既要把组织的信息真实地传给公众，也要把公众的意见、需求、评价及时收集反馈给组织，不能只“对外喊话”。（3）互惠互利：公共关系以组织与公众双方利益的共同满足为前提，不能只顾组织自身利益而损害公众利益，双方利益的平衡是关系长久的基础。",
+     "p": "通俗：（1）从我做起：一家餐厅后厨脏，公关部文案写得再漂亮也没用，先把自己收拾干净；而且服务员一句冷话，能毁掉公关部一年的努力——所以人人都代表组织。（2）双向沟通：只顾发通稿、关评论，那是“单向广播”；真正的公关是既说话也听话，比如发问卷、看评论、开座谈会。（3）互惠互利：商家搞活动让顾客得实惠、自己也得口碑，这是双赢；只想着“怎么把顾客兜里的钱掏出来”，关系一次就断。",
+     "x": "选择题常考“从我做起”对应的“全员公关”含义，以及双向沟通与单向宣传的区别；案例分析里常用来评价组织做法。"
+    },
+    {
+     "n": "2.5",
+     "t": "基本原则（二）：诚实无欺、透明公开、不断创新",
+     "f": "书面：（1）诚实无欺：公共关系必须以事实为依据，传播真实信息，不夸大、不隐瞒、不欺骗公众，这是公共关系最基本的职业道德底线。（2）透明公开：组织应主动、及时地向公众公开与其利益相关的信息，接受公众监督；越遮掩，越容易引发猜疑和谣言。（3）不断创新：公众需求和传播环境不断变化，公共关系的内容、方式、手段必须与时俱进，不能年年一套老办法。",
+     "p": "通俗：（1）诚实无欺：出了事先想“怎么捂”，一旦被扒出来，损失翻倍；道歉时还要反问公众，只会越道越糟。（2）透明公开：超市把进货渠道、检测报告贴出来，顾客反而更放心；越是“谢绝采访”“无可奉告”，越容易上热搜。（3）不断创新：同样是做公益，十年前发传单，现在做短视频、做联名、做线下体验，形式变了原则没变，但办法要新。",
+     "x": "案例分析高频：给一段危机应对材料，问违背了哪条原则；选择题常把“诚实无欺”与“透明公开”“从我做起”放在一起设干扰项。"
+    }
+   ],
+   "quiz": [
+    {
+     "tp": "single",
+     "src": "第2章 · 选择",
+     "q": "在报刊宣传运动中，信奉“凡宣传皆好事”，为吸引公众注意不惜编造奇闻、愚弄公众的代表人物是（　）。",
+     "o": [
+      "艾维·李",
+      "伯内斯",
+      "巴纳姆",
+      "卡特利普"
+     ],
+     "a": "C",
+     "ex": "巴纳姆是那个“只要能上头条，故事编得越玄越好”的人，代表“公众要被愚弄”的时期。A艾维·李恰恰相反，主张说真话、“公众必须被告知”；B伯内斯讲的是“投公众所好”，走的是科学路线；D卡特利普是后来的“双向对称”模式提出者。四个人容易被混在一起，记口诀：巴纳姆忽悠、李老实、伯内斯研究、卡特利普平衡。 对应知识点：2.2 公共关系的起源与代表人物"
+    },
+    {
+     "tp": "single",
+     "src": "第2章 · 选择",
+     "q": "明确提出“公众必须被告知”、主张以说真话取信于公众，因而被尊为“现代公共关系之父”的是（　）。",
+     "o": [
+      "巴纳姆",
+      "艾维·李",
+      "伯内斯",
+      "森特"
+     ],
+     "a": "B",
+     "ex": "“公众必须被告知”和“说真话”是艾维·李的标签，他开办宣传顾问事务所、发表《原则宣言》，把公共关系从“忽悠”拉回“如实告知”。巴纳姆是编造新闻的反面代表；伯内斯的标签是“投公众所好”和学科化；森特是后来与卡特利普一起提出“双向对称”模式的学者。 对应知识点：2.2 公共关系的起源与代表人物"
+    },
+    {
+     "tp": "single",
+     "src": "第2章 · 选择",
+     "q": "主张公共关系应“投公众所好”，把公共关系引向学科化、著书并在大学开设公共关系课程的代表人物是（　）。",
+     "o": [
+      "巴纳姆",
+      "艾维·李",
+      "卡特利普",
+      "伯内斯"
+     ],
+     "a": "D",
+     "ex": "伯内斯的关键词是“投公众所好”和“学科化”，代表作《舆论之凝结》（Crystallizing Public Opinion），并推动大学开设公共关系课程，使公共关系开始成为独立学科。巴纳姆编故事、艾维·李讲真话，都还没有把它变成学科；卡特利普与森特是后来的“双向对称”模式，属于成熟阶段。注意别把“最早办事务所”和“最早进大学讲台”搞混。 对应知识点：2.2 公共关系的起源与代表人物"
+    },
+    {
+     "tp": "single",
+     "src": "第2章 · 选择",
+     "q": "某企业公共关系部每天监测网络舆情、撰写分析报告，并据此向管理层提出形象风险预警和改进建议。这主要体现的公共关系职能是（　）。",
+     "o": [
+      "咨询建议",
+      "信息管理",
+      "宣传推广",
+      "协调关系"
+     ],
+     "a": "A",
+     "ex": "这里的关键是“提出预警和改进建议”，也就是给决策者出主意、当参谋，属于咨询建议职能。B信息管理只到“采集、监测、传播信息”这一步，报告写完就结束；题干多出了“向管理层提建议”这一环，才落到咨询建议上。C宣传推广是把组织信息对外传播，方向不对；D协调关系是处理与内外公众的矛盾，题干没提。做这类题的窍门：看最后一步落在“出主意”还是“传信息”。 对应知识点：2.3 公共关系的六大职能"
+    },
+    {
+     "tp": "single",
+     "src": "第2章 · 选择",
+     "q": "公共关系基本原则中，强调组织形象不能只靠公共关系部门几个人维护，而要靠全体员工在各自岗位上共同体现，即“全员公关”的是（　）。",
+     "o": [
+      "双向沟通",
+      "从我做起",
+      "互惠互利",
+      "透明公开"
+     ],
+     "a": "B",
+     "ex": "“从我做起”有两层意思：一是组织先做好自己的事再对外宣传，二是公共关系人人有责，即全员公关，所以选B。A双向沟通说的是既说也听；C互惠互利说的是组织和公众利益要平衡；D透明公开说的是主动公开信息接受监督。这三个都不涉及“全员参与”，只是常一起出现在选项里做干扰。 对应知识点：2.4 基本原则（一）"
+    },
+    {
+     "tp": "short",
+     "src": "第2章 · 简答",
+     "q": "公共关系的主要职能有哪些？请分别简要说明其内容。",
+     "a": "公共关系主要有六大职能：一是信息管理，即采集信息、监测环境、传播信息，是公共关系最基础的工作；二是咨询建议，即在掌握信息的基础上向决策层提供咨询，预测发展趋势、拟订应对方案，这是公共关系管理价值最集中的体现；三是宣传推广，即对外传播组织信息，塑造组织形象、引导舆论；四是协调关系，即协调组织内部与外部公众的关系，化解矛盾、争取谅解、增进合作；五是提供服务，即以实实在在的服务满足公众需要，用服务树立形象；六是危机处理，即预防危机，并在危机发生后及时应对、控制事态、修复形象。六者相互配合，共同服务于塑造良好组织形象、实现组织与公众利益协调这一根本目标。",
+     "ex": "答题步骤：1. 先总说：公共关系职能是公共关系在组织管理中承担的职责和发挥的作用，广义上主要有六大项。<br>2. 逐条列名并给一句定义：信息管理、咨询建议、宣传推广、协调关系、提供服务、危机处理。<br>3. 每条后面补一句“具体做什么”，例如信息管理是采集信息、监测环境、传播信息；咨询建议是向决策层提供咨询、预测趋势、拟订方案。<br>4. 点明地位与关系：信息管理是基础，咨询建议是核心（体现公关的管理价值），其余各项是展开；可结合一次危机事件说明六项职能如何联动。<br>5. 收尾一句：六大职能共同服务于塑造组织形象、优化组织与公众的关系这一根本目标。"
+    }
+   ]
+  },
+  {
+   "title": "公共关系主体与公众",
+   "pts": [
+    {
+     "n": "3.1",
+     "t": "社会组织与公共关系机构",
+     "f": "书面：社会组织是人们为实现特定目标，按照一定宗旨、制度和系统有计划地建立起来的社会群体，是公共关系的实施主体（承担者）。按组织目标与职能可分为经济组织、政治组织、文化（教科文）组织、群众组织、宗教组织等；按公关行为特点可分为竞争性营利组织、竞争性非营利组织、独占性营利组织、独占性非营利组织。组织的公关机构有两类：一是组织内部的公共关系部（公关部、公关事务部、公共信息部等），二是独立的专业公共关系公司（公关咨询公司）。",
+     "p": "通俗：主体就是“谁在做公关”。内设公关部像自家厨房，做饭的人熟悉家里口味、随时能开火、花费也少，但手艺和眼界有限，还容易看老板脸色；专业公关公司像外面请的大厨，手艺好、见过世面、说话也比较客观，但收费贵、不了解你家情况，得先磨合。",
+     "x": "选择题：内部公关部与专业公关公司的优缺点对比（“谁更熟悉内情”“谁更客观专业”“谁更省钱”）。"
+    },
+    {
+     "n": "3.2",
+     "t": "公众的含义与特征",
+     "f": "书面：公众是指与特定的社会组织相互联系、相互作用，面临共同问题或具有共同利益的社会群体，是公共关系的客体。其特征是：群体性（是人群集合体而非个人）、共同性（面临共同问题或共同利益）、相关性（与组织之间双向影响、相互制约）、多样性（存在形式与需求多样）、变化性（随条件变化而转化）。",
+     "p": "通俗：公众不是“随便一堆人”，而是“跟你有关系的那一群人”。学校门口奶茶店的公众是学生、老师、供货商、城管、周边居民，而不是全国人民；判断标准就一条——跟你有没有“事儿”。",
+     "x": "选择题：判断某类人群是否属于该组织的公众，关键看是否具有相关性和共同问题。"
+    },
+    {
+     "n": "3.3",
+     "t": "公众的分类",
+     "f": "书面：按公众的归属（内外）可分为内部公众（员工、股东、员工家属等）与外部公众；按公众对组织的态度可分为顺意公众（支持、赞赏）、逆意公众（反对、批评）和独立公众（中立、不表态，也称边缘公众）；按公众对组织的重要程度可分为首要公众与次要公众；按公众的发展过程可分为非公众、潜在公众、知晓公众、行动公众；按组织与公众关系的稳定程度可分为临时公众、周期公众和稳定公众。",
+     "p": "通俗：内部公众是“自家人”，外部公众是“街坊和客人”；顺意是给你点赞的，逆意是给你差评的，独立是刷到就划走的；首要公众是得罪不起、必须优先伺候的，次要公众是影响小一点的。发展过程像“进度条”：非公众（不认识你、跟你八竿子打不着）→潜在公众（问题其实已经存在，但他还没意识到）→知晓公众（知道了，但还没动）→行动公众（开始投诉、上门、发帖）。注意股东虽然出钱，教材一般算内部公众。",
+     "x": "选择题必考：给划分标准选类别，或给情境判断处于哪一阶段（非/潜在/知晓/行动最容易混）。"
+    },
+    {
+     "n": "3.4",
+     "t": "雇员关系（员工关系）",
+     "f": "书面：雇员关系是组织与其内部员工之间的关系，是内部公共关系的基础和起点。员工作为组织形象的第一传播者，是组织与外部公众沟通的桥梁，也是“全员公关”的载体。主要工作：尊重员工的人格与劳动，实行信息共享（内部刊物、情况通报、内部网络、会议沟通），推动民主参与（合理化建议制度、职工代表大会），重视培训与职业发展，关心员工生活与福利，做好员工家属工作，培育组织文化。",
+     "p": "通俗：员工是公司的活广告。服务员开心，顾客就觉得这家店好；员工在朋友圈吐槽公司，杀伤力比十个广告都大。所以对内公关不是发发通知，而是让员工“知情、能说话、有奔头”。",
+     "x": "选择或简答：为什么说雇员关系是内部公共关系的起点；如何建立良好的雇员关系（信息共享、民主参与、关心生活、培育文化）。"
+    },
+    {
+     "n": "3.5",
+     "t": "消费者关系",
+     "f": "书面：消费者（顾客）关系是组织与其产品或服务的购买者、使用者之间的关系，是组织外部公共关系中最重要的一种。基本理念是“顾客第一”“消费者至上”；基础是产品或服务的质量；主要工作包括：提供优质产品与优质服务，建立畅通的投诉渠道并妥善处理投诉（及时受理、查明原因、诚恳答复、采取补救），建立消费者档案与数据库，开展消费教育与引导，以消费者满意度作为评价公关工作的标准。",
+     "p": "通俗：东西不好，公关再好也白搭；东西好，还得会哄人。菜里吃出头发，立刻换菜、诚恳道歉、适当补偿，顾客可能还再来；要是来一句“这不可能”，差评立刻上网。",
+     "x": "案例题/选择题：消费者关系的核心是什么、投诉处理的基本要求（态度、速度、补救）。"
+    },
+    {
+     "n": "3.6",
+     "t": "媒介关系、社区关系与股东关系",
+     "f": "书面：媒介关系（新闻界关系）是组织与报刊、广播、电视、网络等新闻传播机构及其从业人员之间的关系。新闻界具有“公众”与“传播渠道”的双重身份。处理原则：以诚相待、平等相待、一视同仁，主动及时提供真实信息，尊重新闻工作者的采访报道权并积极协助，自觉接受舆论监督，不搞有偿新闻、不请客送礼。社区关系是组织与其所在区域内的居民、地方政府、社区组织及其他单位之间的关系，目标是做“好邻居”“好公民”：参与社区活动、支持社区公益、开放组织设施、保护社区环境、吸纳本地就业、妥善处理矛盾纠纷。股东关系是组织与其投资者之间的关系，属于内部公众关系，具有“内部公众＋资金提供者”的特殊性：定期提供经营信息（如年度报告）、召开股东大会、寄送刊物、组织股东参观、征询意见建议、稳定股东队伍并吸引潜在投资者。",
+     "p": "通俗：媒体是放大器，关系好，好事传千里，出事了也能得到公正对待，但绝不能靠塞红包买版面；社区是邻居，你半夜吵、乱排污，邻居天天投诉，最后还得靠平时处关系；股东是出钱的合伙人，你不告诉他钱花哪儿了，他下次就不投了。",
+     "x": "选择题：媒介关系原则（一视同仁、真实公开、不搞有偿新闻）；简答可用“如何处理好与媒介/社区的关系”。"
+    }
+   ],
+   "quiz": [
+    {
+     "tp": "single",
+     "src": "第3章 · 选择",
+     "q": "某商场把公众划分为顺意公众、逆意公众和独立公众，这种划分所依据的标准是（ ）。",
+     "o": [
+      "公众与组织关系的稳定程度",
+      "公众对组织的态度",
+      "公众对组织的重要程度",
+      "公众自身的发展阶段"
+     ],
+     "a": "B",
+     "ex": "顺意是支持、逆意是反对、独立是中立不表态，看的全是“态度”。稳定程度对应的是临时公众/周期公众/稳定公众，重要程度对应的是首要公众/次要公众，发展阶段对应的是非公众—潜在公众—知晓公众—行动公众，别张冠李戴。 对应知识点：3.3 公众的分类"
+    },
+    {
+     "tp": "single",
+     "src": "第3章 · 选择",
+     "q": "某小区居民已经从公示中明确得知附近要建垃圾中转站，但目前还没有人上门反映或投诉。按公众的发展过程划分，这些居民当前属于（ ）。",
+     "o": [
+      "非公众",
+      "潜在公众",
+      "知晓公众",
+      "行动公众"
+     ],
+     "a": "C",
+     "ex": "“已经明确得知”说明他们知道了问题，所以是知晓公众；“还没有人投诉”说明还没采取行动，所以不是行动公众。潜在公众是问题已经存在但自己还没意识到，非公众是压根不受影响、也不影响组织。公关上最划算的是在潜在、知晓阶段就介入。 对应知识点：3.3 公众的分类"
+    },
+    {
+     "tp": "single",
+     "src": "第3章 · 选择",
+     "q": "关于组织内部公共关系部与专业公共关系公司的比较，下列说法正确的是（ ）。",
+     "o": [
+      "专业公共关系公司比组织内部公关部更熟悉本组织的内情",
+      "公共关系部熟悉本组织情况、能及时开展工作，但专业水准和客观性相对不足",
+      "公共关系部人员的专业水平普遍高于专业公关公司",
+      "聘请专业公关公司是解决组织公关问题最省钱的办法"
+     ],
+     "a": "B",
+     "ex": "内部公关部长在“知内情、反应快、成本低”，短在“专业度、客观性、社会关系面”；公关公司正好反过来，贵但专业、客观、路子广。A把二者的长处说反了；C没有依据，公司通常更专业；D恰恰说错，请公司一般更花钱。 对应知识点：3.1 社会组织与公共关系机构"
+    },
+    {
+     "tp": "single",
+     "src": "第3章 · 选择",
+     "q": "下列公众中，属于组织内部公众的是（ ）。",
+     "o": [
+      "组织所在社区的居民委员会",
+      "向组织供应原材料的企业",
+      "主管该组织的政府主管部门",
+      "持有该组织股票的股东"
+     ],
+     "a": "D",
+     "ex": "内部公众指组织内部成员及其相关群体，包括员工、股东（有的教材也包括员工家属）。社区居委会、供应商、政府主管部门都在组织之外，属于外部公众。股东最容易误判成外部公众，教材一般把它当作内部公众中比较特殊的一部分。 对应知识点：3.3 公众的分类、3.6 股东关系"
+    },
+    {
+     "tp": "single",
+     "src": "第3章 · 选择",
+     "q": "下列做法中，符合组织处理媒介关系基本原则的是（ ）。",
+     "o": [
+      "主动、及时、真实地向新闻媒体提供信息，尊重新闻工作者的采访报道权",
+      "重要消息只透露给关系好的几家媒体，其他媒体一概不通知",
+      "为争取尽快发稿，向记者赠送红包和贵重礼品",
+      "对不利于本组织的报道一律拒绝回应、封锁消息"
+     ],
+     "a": "A",
+     "ex": "媒介关系讲的是以诚相待、一视同仁、真实公开、接受舆论监督、积极协助采访。B违反了“一视同仁”，C是典型的有偿新闻（违规），D是封锁消息，只会让舆情越滚越大——比如宝马MINI冰淇淋事件里那种反问式道歉，就是反面教材。 对应知识点：3.6 媒介关系"
+    },
+    {
+     "tp": "short",
+     "src": "第3章 · 简答",
+     "q": "简述公众的含义与分类，并结合实际说明掌握公众分类对开展公共关系工作的意义。",
+     "a": "一、公众是指与特定社会组织相互联系、相互作用，面临共同问题或具有共同利益的社会群体，具有群体性、共同性、相关性、多样性、变化性。二、分类：①按归属分为内部公众（员工、股东、员工家属）与外部公众；②按态度分为顺意公众、逆意公众、独立（边缘）公众；③按重要程度分为首要公众与次要公众；④按发展过程分为非公众、潜在公众、知晓公众、行动公众；⑤按稳定程度分为临时公众、周期公众、稳定公众。三、意义：①明确公关对象，避免对空喊话、浪费资源；②分清主次轻重，把人力物力优先投向首要公众；③按态度区别施策，巩固顺意公众、转化逆意公众、争取独立公众；④把握公众所处阶段，在潜在、知晓阶段介入，成本最低、效果最好；⑤为公共关系调查研究、策划、实施与评估提供基本依据，提高公关工作的针对性和效益。",
+     "ex": "答题步骤：1. 第一步，点明公众是公共关系的客体，给出定义并列出特征（群体性、共同性、相关性、多样性、变化性）。<br>2. 第二步，按划分标准逐组列出分类：内外归属、对组织的态度、重要程度、发展过程、稳定程度。<br>3. 第三步，解释每类公众的含义与识别标志，重点讲清非公众—潜在公众—知晓公众—行动公众的演化关系。<br>4. 第四步，落到“意义”上：认清对象、分清主次、区别态度、把握时机、为策划实施评估提供依据。<br>5. 第五步，可举一个小例子收尾（如某企业面对投诉与负面舆情时先分清谁是首要公众、谁是逆意公众）。"
+    }
+   ]
+  },
+  {
+   "title": "公共关系策划与调查研究",
+   "pts": [
+    {
+     "n": "4.1",
+     "t": "公共关系策划的含义与原则",
+     "f": "书面：公共关系策划是公共关系人员根据组织形象现状和目标要求，在调查研究基础上分析现有条件，谋划、设计最佳公共关系行动方案的过程。策划应遵循目标导向、公众利益优先、实事求是、创新求异、可行性和经济性等原则。",
+     "p": "通俗：策划就是动手前先想清楚“为什么做、对谁做、做到什么程度、怎么做、花多少钱”，不能拍脑袋办活动。比如社团办迎新晚会，不能只说“热闹一下”，而要先调查新生兴趣，再定主题、排节目、拉赞助，还要考虑钱够不够、场地行不行。",
+     "x": "选择题常给情境判断体现哪一原则；简答题可问公关策划应遵循哪些原则。"
+    },
+    {
+     "n": "4.2",
+     "t": "公共关系策划的程序：四步法",
+     "f": "书面：公共关系策划一般按四步展开：一是调查研究，收集组织形象、公众需求和传播环境等信息；二是确定目标，明确目标公众和要实现的认知、态度或行为改变；三是谋划对策，设计主题、活动内容、传播策略、媒介和时机；四是编制预算与审定方案，测算经费和资源，评估可行性后形成正式方案。",
+     "p": "通俗：就像办一场班级毕业晚会：先摸底大家想怎么玩，再定“让全班都参与”的目标，然后设计节目和宣传办法，最后算班费、报辅导员审批。顺序不能倒，先调查再定目标，最后才做预算。",
+     "x": "选择题常考四步法先后顺序；简答题可要求完整写出程序并解释。"
+    },
+    {
+     "n": "4.3",
+     "t": "公众心理分析",
+     "f": "书面：公众心理分析是策划前对目标公众的需要、动机、态度、兴趣、群体心理和心理定势等进行分析，常见心理现象包括首因效应、晕轮效应、刻板印象、近因效应和逆反心理等。",
+     "p": "通俗：就是先猜公众心里怎么想、在意什么、会怎么反应。比如新生第一次看到学校官方公众号，如果第一篇推送很温暖，就容易形成好印象，这是首因效应；因为一个品牌某款产品好，就认为它所有产品都好，这是晕轮效应；看到“禁止入内”反而更想进去，这是逆反心理。策划要顺着公众心理来，不能只按组织自己的喜好办。",
+     "x": "选择题常考首因效应、晕轮效应、刻板印象、逆反心理的辨析；也可结合案例问策划应如何利用公众心理。"
+    },
+    {
+     "n": "4.4",
+     "t": "传播策略",
+     "f": "书面：传播策略是为实现公共关系目标，对传播信源、信息内容、媒介渠道、受众特点和传播时机等作出的统筹安排，强调信源可信、信息有针对性、媒介组合合理、时机恰当并注重反馈。",
+     "p": "通俗：就是“让谁说、说什么、在哪说、什么时候说”的组合打法。比如食堂改进后，先请学生代表试吃并发朋友圈，再请校媒报道，比组织自己喊“我们改好了”更可信。传播策略不是简单发广告，而是把合适的信息通过合适的渠道在合适的时间送到合适的人那里。",
+     "x": "选择题常给情境判断运用了信源可信性、媒介组合、时机选择等哪种策略；简答可结合策划方案说明传播策略。"
+    },
+    {
+     "n": "4.5",
+     "t": "公共关系调查的方法",
+     "f": "书面：公共关系调查常用问卷法、访谈法、观察法和文献法。问卷法适合较大样本、标准化和量化分析，匿名性强；访谈法适合深入了解态度和原因，灵活但成本较高；观察法适合记录现场行为和非语言信息，真实但难以解释原因；文献法适合收集二手资料，成本低但要注意时效性和可靠性。",
+     "p": "通俗：问卷就是发单子让大家打勾，适合问“满意率多少”；访谈就是坐下来聊天，适合问“为什么不满意”；观察就是蹲点看，适合看“大家实际怎么排队”；文献就是翻资料，适合查“以前有没有类似活动报道”。四种方法各有长处，实际调查常常搭配使用。",
+     "x": "选择题常考某种调查场景最适合哪种方法，以及四种方法的优缺点辨别。"
+    },
+    {
+     "n": "4.6",
+     "t": "公共关系调查报告",
+     "f": "书面：公共关系调查报告是对调查过程和结果进行整理、分析后形成的书面成果，一般包括标题、前言或导语、正文、结论与建议、附录等部分。写作要求客观真实、数据准确、重点突出、分析有据、建议可行。",
+     "p": "通俗：就是把“查到了什么、说明什么、接下来怎么办”写成一份有数据的报告。比如调查食堂满意度后，报告不能只写“大家意见很大”，而要写清调查了多少人、满意率多少、主要问题是什么、建议先改哪一项。",
+     "x": "选择题可考调查报告的结构和写作要求；简答题可问调查报告包括哪些内容。"
+    }
+   ],
+   "quiz": [
+    {
+     "tp": "single",
+     "src": "第4章 · 选择",
+     "q": "某企业在公共关系策划中提出：即使短期增加成本，也要先解决社区居民反映的噪声问题。这最能体现公共关系策划的哪一原则？",
+     "o": [
+      "实事求是原则",
+      "创新求异原则",
+      "公众利益优先原则",
+      "经济性原则"
+     ],
+     "a": "C",
+     "ex": "题干强调先把社区居民的利益放在重要位置，哪怕短期增加成本，这对应公众利益优先原则。实事求是强调真实准确，创新求异强调形式新颖，经济性强调节约成本，都不是题干最突出的意思。 对应知识点：4.1 公共关系策划的含义与原则"
+    },
+    {
+     "tp": "single",
+     "src": "第4章 · 选择",
+     "q": "按照公共关系策划的四步法，下列顺序正确的是？",
+     "o": [
+      "确定目标→调查研究→编制预算→谋划对策",
+      "调查研究→谋划对策→确定目标→编制预算",
+      "确定目标→谋划对策→调查研究→编制预算",
+      "调查研究→确定目标→谋划对策→编制预算"
+     ],
+     "a": "D",
+     "ex": "四步法先调查摸底，再根据调查确定目标，然后设计主题和行动方案，最后算钱并审定方案。A、B、C都把调查或目标放错了位置，顺序颠倒。 对应知识点：4.2 公共关系策划的程序"
+    },
+    {
+     "tp": "single",
+     "src": "第4章 · 选择",
+     "q": "消费者因为某品牌一款手机体验好，就认为该品牌所有产品都好，这种心理现象属于？",
+     "o": [
+      "首因效应",
+      "晕轮效应",
+      "刻板印象",
+      "逆反心理"
+     ],
+     "a": "B",
+     "ex": "晕轮效应是以点带面，由某一突出特征推广到整体评价。首因效应强调第一印象，刻板印象是按群体标签看人，逆反心理是越劝越反着来，都不符合题干。 对应知识点：4.3 公众心理分析"
+    },
+    {
+     "tp": "single",
+     "src": "第4章 · 选择",
+     "q": "某高校要了解全校学生对食堂服务的总体满意率，样本量大且希望匿名填写，最合适的调查方法是？",
+     "o": [
+      "访谈法",
+      "文献法",
+      "问卷法",
+      "观察法"
+     ],
+     "a": "C",
+     "ex": "问卷法适合大样本、标准化和匿名填写，能较快统计满意率。访谈法成本高、样本小；文献法是查二手资料；观察法能看行为但很难直接测出总体满意率。 对应知识点：4.5 公共关系调查的方法"
+    },
+    {
+     "tp": "single",
+     "src": "第4章 · 选择",
+     "q": "某组织先请权威专家发布检测结果，再通过校园媒体和社交平台扩散，以增强公众信任。这主要运用了传播策略中的哪一点？",
+     "o": [
+      "情感诉求策略",
+      "信息重复策略",
+      "单向宣传策略",
+      "信源可信性策略"
+     ],
+     "a": "D",
+     "ex": "请权威专家发声，是为了提高信息来源的可信度，让公众更愿意相信，属于信源可信性策略。题干没有突出打感情牌、反复重复或只说不听反馈。 对应知识点：4.4 传播策略"
+    },
+    {
+     "tp": "short",
+     "src": "第4章 · 简答",
+     "q": "简述公共关系策划的基本程序（四步法），并说明公共关系调查研究在策划中的作用。",
+     "a": "参考答案要点：①调查研究：通过问卷、访谈、观察、文献等方法摸清组织形象、公众态度和传播环境；②确定目标：明确要改变什么公众的认知、态度或行为，目标要具体可行；③谋划对策：设计主题、活动内容、传播渠道与时机，形成行动方案；④编制预算与审定方案：安排经费、评估可行性并报批。调查研究贯穿策划始终，是确定目标、设计方案和检验效果的基础。",
+     "ex": "答题步骤：1. 先总说：公共关系策划一般按调查研究、确定目标、谋划对策、编制预算与审定方案四步展开。<br>2. 解释调查研究：收集组织形象、公众需求、传播环境等信息，发现问题和机会。<br>3. 解释确定目标：把问题转化为具体、可衡量、可实现的公共关系目标，明确目标公众。<br>4. 解释谋划对策：确定主题、设计活动内容与传播策略、选择媒介和时机。<br>5. 解释编制预算与审定：测算人力物力财力，评估可行性并形成方案；最后点明调查是策划的起点和依据。"
+    }
+   ]
+  },
+  {
+   "title": "公共关系实施与评估",
+   "pts": [
+    {
+     "n": "5.1",
+     "t": "公共关系实施的地位与特点",
+     "f": "书面：公共关系实施是指把公共关系策划方案转化为具体行动，作用于目标公众，从而实现公共关系目标的过程。它是公共关系活动的中心环节：调查研究是前提，策划是蓝图，实施是落地，评估是检验，四者围绕实施展开。实施的特点有三：①动态性，实施环境和公众态度不断变化，方案必须边执行边调整；②创造性，实施者要在总目标和原则的约束下灵活应变、临场创造；③影响的广泛性，实施直接面对公众，一旦出错影响面广、后果不易挽回。",
+     "p": "通俗：策划是画图纸，实施是按图纸盖房子。图纸画得再漂亮，工地上水泥标号搞错、工人态度差，房子照样塌。宝马MINI冰淇淋事件就是典型：活动设计本身不算离谱，但现场执行区别对待观众、后续道歉话术又翻车，一件事把好感全赔进去——这就是“实施影响广泛、后果难挽回”。",
+     "x": "选择题常问“公共关系活动的中心环节是”，答案选“实施”；也可能出“下列不属于实施特点的是”，注意“影响的广泛性”容易被换成“影响的局部性”来设错。"
+    },
+    {
+     "n": "5.2",
+     "t": "实施方案的编制",
+     "f": "书面：实施方案（执行方案）是把策划意图细化为可操作、可检查的行动计划，一般包括九项内容：①活动背景与目标；②活动主题与口号；③目标公众的界定；④活动项目与具体内容（分阶段、分场次）；⑤传播媒介与信息策略；⑥时间进度表（各节点起止时间）；⑦组织分工与责任人；⑧经费预算；⑨应急处置预案与评估标准。编制要求：任务分解到人、时间节点明确、资源与预算匹配、留有余地（弹性）。",
+     "p": "通俗：编实施方案就像办一场社团招新：谁负责借场地、谁负责做海报、几点摆摊、预算多少、下雨了挪到哪——全写清楚，才叫方案；只写一句“我们要办招新”，那是口号不是方案。",
+     "x": "选择题常考“实施方案应包含哪些要素”，容易把“评估标准”“应急预案”漏掉，或把“活动主题”排除在外来设错；也可能问编制要求中的“留有余地”。"
+    },
+    {
+     "n": "5.3",
+     "t": "目标管理在公共关系实施中的运用",
+     "f": "书面：目标管理（MBO）由德鲁克提出，核心是“以目标为中心、参与式制定、自我控制、成果导向”。在公共关系实施中的运用包括：把公共关系总目标层层分解为部门目标和个人分目标，并转化为可衡量的具体指标（如知晓率提升多少、媒体报道多少篇、活动参与多少人）；明确责任人与完成时限；执行过程中跟踪检查、及时纠偏；期末按目标达成度进行考核与奖惩。目标设置应做到具体、可衡量、可达成、与总目标相关、有时限。",
+     "p": "通俗：就是给自己立“可打勾的flag”。别写“提升学校形象”，要写“本学期让大一新生中知道我们社团的比例从30%提到60%，由宣传部张三负责，12月底交账”。目标能打勾，才管得住人、查得出活。",
+     "x": "选择题高频考“目标管理由谁提出”（德鲁克，别错选泰勒、马斯洛、拉斯韦尔）；也可能考目标管理的特点或“目标应可衡量”这一点。"
+    },
+    {
+     "n": "5.4",
+     "t": "传播沟通的执行要点与实施障碍的排除",
+     "f": "书面：传播沟通执行要点：①受众导向，按目标公众的媒介接触习惯、文化水平、心理需求选择媒介和信息形式；②信息设计要真实、简明、有吸引力，事实诉求与情感诉求结合；③把握时机，分清提前传播、即时传播与延时传播；④坚持双向沟通，重视公众反馈与互动；⑤整合多种媒介形成传播合力；⑥做好排除实施障碍的工作。常见障碍有三类：目标障碍（目标本身模糊或层层加码变形）、传播障碍（语言不通、观念差异、心理抵触、媒介选择不当、信息噪音）、环境障碍（政策法规、舆论环境、突发事件）。",
+     "p": "通俗：发通知不能只在班群刷一遍就完事。大一新生不看邮件、只看短视频，你还非得发长文邮件，这就叫“媒介选择不当”。再说宿舍通知刷屏，那是“信息噪音”。执行的人要做的，就是按受众的习惯去传、传完看反应、有障碍就绕开或者清掉。",
+     "x": "选择题常给一个小情境（如“按目标公众的媒介习惯选渠道”），问体现了哪条执行要点，答案一般是“受众导向/针对性”；也可能考实施障碍的三类划分。"
+    },
+    {
+     "n": "5.5",
+     "t": "公共关系效果评估的四大指标：覆盖率、认知度、美誉度、行为改变",
+     "f": "书面：公共关系评估包括准备过程评估、实施过程评估和效果评估，其中效果评估是核心。效果评估的指标由浅入深分为四个层次：①覆盖率，指信息送达目标公众的范围和数量，如媒介发行量、收视收听率、活动触达人数、推文曝光量，衡量“传到了没有、传到多少人”；②认知度，指目标公众知晓、了解并记住组织及其信息的比例，衡量“知不知道、记不记得”；③美誉度，指公众对组织信任、好感和正面评价的程度，属于态度层面的改变，衡量“喜不喜欢、信不信任”；④行为改变，指公众是否采取购买、参与、合作、推荐等实际行动，衡量“有没有动起来”。四者构成“知晓—理解—态度—行为”的递进链条。注意：知名度是“量”的指标（多少人知道你），美誉度是“质”的指标（知道你的人里有多少认可你），二者可能背离。",
+     "p": "通俗：学校社团发1000份传单，这叫覆盖率；一周后有人能说出社团名字，这叫认知度；觉得“这社团挺靠谱”，这叫美誉度；真来报名，这叫行为改变。四关一层比一层难。“臭名远扬”就是知名度爆表、美誉度负数——所以说知名度高不等于美誉度高。",
+     "x": "选择题最爱用情境问“这反映的是哪个指标”：出现“知晓比例”“能说出名称”就选认知度；出现“触达人数、发行量、曝光量”就选覆盖率；出现“好感、信任、正面评价”就选美誉度；出现“报名、购买、参与”就选行为改变。简答题也常要求完整列出四指标并解释。"
+    },
+    {
+     "n": "5.6",
+     "t": "公共关系效果评估的方法与评估报告",
+     "f": "书面：常用评估方法：①问卷调查法，活动前后测量公众的知晓、态度与行为意向；②访谈法，深度了解公众感受与原因；③观察法，现场记录参与人数、互动情况；④媒介监测与内容分析，统计发稿数量、报道倾向、阅读量收听收视率；⑤实验法或对比法，通过活动前后对比、实验组与对照组对比判断效果；⑥统计数据与其他辅助数据，如舆情数据、网站流量、销售与报名数据。评估应坚持客观真实、定性与定量相结合、兼顾成本与效益比较，避免“自说自话”。评估结束后形成评估报告，内容一般包括：背景与目标回顾、评估方法与数据来源、结果分析、问题与改进建议。",
+     "p": "通俗：别拿“我们发了20篇稿”当成绩单，那只是工作量，不是效果。真正的评估是：活动前后各发一次问卷对比一下、翻翻评论区情绪、看看报名后台数字，最后写一页纸说清“目标完成了多少、哪里没做到、下次怎么改”。",
+     "x": "简答题常与 5.5 合并考“评估指标与方法”；选择题可能问“评估报告应包含哪些内容”或“哪种方法属于前后对比”。"
+    }
+   ],
+   "quiz": [
+    {
+     "tp": "single",
+     "src": "第5章 · 选择",
+     "q": "在公共关系“调查研究—策划—实施—评估”的过程中，处于中心环节的是（ ）。",
+     "o": [
+      "公共关系调查研究",
+      "公共关系策划",
+      "公共关系实施",
+      "公共关系效果评估"
+     ],
+     "a": "C",
+     "ex": "实施是把方案变成行动、真正作用于公众的环节，其余三步都是围绕它展开：调查是前提，策划是蓝图，评估是对实施效果的检验，所以中心环节是实施。选A的同学把“前提”当成了“中心”；选B的同学以为方案最重要，可策划只画图纸不盖房子；选D是把收尾环节当成了核心。 对应知识点：5.1 公共关系实施的地位与特点"
+    },
+    {
+     "tp": "single",
+     "src": "第5章 · 选择",
+     "q": "目标管理（MBO）这一管理思想的提出者是（ ）。",
+     "o": [
+      "泰勒",
+      "马斯洛",
+      "拉斯韦尔",
+      "德鲁克"
+     ],
+     "a": "D",
+     "ex": "德鲁克提出目标管理，核心是以目标为中心、参与式制定、自我控制与成果导向。泰勒是“科学管理”的代表，讲标准化和计件；马斯洛提的是需要层次理论；拉斯韦尔提的是传播的5W模式。这三个人各有名头，专拿来当干扰项，别串了。 对应知识点：5.3 目标管理在公共关系实施中的运用"
+    },
+    {
+     "tp": "single",
+     "src": "第5章 · 选择",
+     "q": "某企业开展公关活动后调查发现，能准确说出企业名称及其主打产品的公众比例由20%上升到45%。这一变化直接反映的效果评估指标是（ ）。",
+     "o": [
+      "覆盖率",
+      "认知度",
+      "美誉度",
+      "行为改变"
+     ],
+     "a": "B",
+     "ex": "“说得出来、记得住”问的是知晓与了解程度，属于认知度。覆盖率看的是信息送达的范围和数量，比如推送了多少人、触达多少人、曝光多少万次，而不是记住了多少；美誉度看的是好感与信任，是态度层面的“喜不喜欢”；行为改变看的是真的来买、来报名。题干没有任何评价或行动的信息，所以只能选B。 对应知识点：5.5 效果评估四大指标"
+    },
+    {
+     "tp": "single",
+     "src": "第5章 · 选择",
+     "q": "关于知名度与美誉度的关系，下列说法正确的是（ ）。",
+     "o": [
+      "知名度高，美誉度必然高",
+      "知名度低，美誉度必然低",
+      "知名度是“量”的指标，美誉度是“质”的指标，二者可能背离",
+      "知名度与美誉度含义相同，可以互相替代"
+     ],
+     "a": "C",
+     "ex": "知名度衡量“多少人知道你”，是量的指标；美誉度衡量“知道你的人里有多少认可你”，是质的指标。“臭名远扬”就是知名度很高、美誉度极低甚至为负，所以A错。名不见经传的小店也可能街坊口碑极好，所以B也错。D把两个层次混为一谈，态度和知晓根本不是一回事。 对应知识点：5.5 效果评估四大指标"
+    },
+    {
+     "tp": "single",
+     "src": "第5章 · 选择",
+     "q": "某社团发现招新对象主要活跃在短视频平台，于是放弃印海报，改为拍摄短视频并在校园号投放。这一做法主要体现了传播沟通执行中的（ ）。",
+     "o": [
+      "受众导向（针对性）原则",
+      "双向沟通原则",
+      "经济性原则",
+      "连续性原则"
+     ],
+     "a": "A",
+     "ex": "题干的关键动作是“看目标公众的媒介接触习惯，再倒推该用什么渠道和形式的传播”，这正是受众导向。双向沟通强调有来有往、收集公众反馈，题干没有反馈环节；经济性讲少花钱多办事，题干没提省钱；连续性讲反复持续传播，也没体现。做这类题抓“根据公众特点改做法”这句，就选受众导向。 对应知识点：5.4 传播沟通的执行要点"
+    },
+    {
+     "tp": "short",
+     "src": "第5章 · 简答",
+     "q": "公共关系活动结束后应如何进行效果评估？请说明常用的效果评估指标和主要评估方法，并指出评估中应注意的问题。",
+     "a": "要点一：评估内容包括准备过程、实施过程和效果评估，核心是效果评估。要点二：四大指标——覆盖率（送达范围与数量，如发行量、触达人数、曝光量）、认知度（知晓与记忆比例）、美誉度（信任与好感等态度改变）、行为改变（实际购买、参与、合作等），层层递进，其中知名度是量的指标、美誉度是质的指标，二者可能背离。要点三：主要方法——问卷调查、访谈、观察、媒介监测与内容分析、实验或前后对比、统计分析（舆情、流量、报名与销售数据）。要点四：评估要坚持客观真实、定性定量结合、成本效益比较，并形成书面评估报告（目标回顾—方法与数据—结果分析—问题与建议）。",
+     "ex": "答题步骤：1. 第一步，定性定位：说明公共关系评估包括准备过程评估、实施过程评估和效果评估，重点和落脚点是效果评估，回答“目标到底实现没有”。<br>2. 第二步，列指标由浅入深：覆盖率（信息送达的范围与数量）→ 认知度（知晓、了解、记忆的比例）→ 美誉度（信任、好感、正面评价等态度改变）→ 行为改变（购买、参与、合作、推荐等实际行动），并说明四者构成“知晓—理解—态度—行为”的递进链条。<br>3. 第三步，列方法并配对指标：问卷调查法（测认知度、美誉度、行为意向，可做活动前后对比）、访谈法（了解深层原因）、观察法（现场参与和互动）、媒介监测与内容分析（发稿量、报道倾向、阅读量收听收视率）、实验法或前后对比法（判断效果是否由活动带来）、统计数据（舆情数据、网站流量、报名与销售数据）。<br>4. 第四步，谈原则与产出：评估要客观真实、定性与定量结合、兼顾成本与效益比较，避免只报工作量不报效果；最后形成评估报告，含背景与目标回顾、评估方法与数据来源、结果分析、问题与改进建议。<br>5. 第五步（可选加分）：结合案例说明执行失误如何影响效果，如道歉话术不当导致美誉度下滑，说明评估要看态度类负向指标。"
+    }
+   ]
+  },
+  {
+   "title": "公共关系专题活动",
+   "pts": [
+    {
+     "n": "6.1",
+     "t": "公共关系专题活动的含义、特点与策划要求",
+     "f": "书面：公共关系专题活动是指组织为实现特定的公共关系目标，围绕某一明确主题，有计划、有组织地策划实施的特殊活动形式，如赞助活动、新闻发布会、展览会、庆典、开放日、公益日活动等。其特点主要有：主题明确单一、目标具体、针对性强、传播集中、需要周密策划与严密的组织实施，并强调公众参与和双向沟通。",
+     "p": "通俗：就是「专门办一场有明确目的的活动」，不是平时发发稿子，而是集中一段时间把一个话题做透。好比班里要办一次毕业晚会，得先定主题、定流程、分好工，散着办只会乱。",
+     "x": "选择题：考专题活动的特点，或与日常公关传播的区别；简答题可作开头铺垫。"
+    },
+    {
+     "n": "6.2",
+     "t": "赞助活动的类型",
+     "f": "书面：赞助活动是组织无偿提供资金、物资、技术或服务，支持社会公益事业、体育事业、文化事业、教育事业、环境保护事业等，以履行社会责任、树立良好组织形象、扩大社会影响的公共关系专题活动。按赞助对象通常可分为：体育赞助、文化赞助、教育赞助、社会福利与慈善赞助、环保赞助、学术研究赞助等。",
+     "p": "通俗：掏钱办事但不图当场卖货，图的是好名声和社会好感。比如奶茶店赞助校运会饮用水，学校有了排面、学生解了渴，店也在同学心里留下了印象。看赞助对象属于哪个领域，就知道是哪一类赞助。",
+     "x": "选择题：给一个具体赞助场景，判断属于哪一类赞助（体育、文化、教育、慈善最容易混）。"
+    },
+    {
+     "n": "6.3",
+     "t": "赞助活动的策划与实施",
+     "f": "书面：赞助活动的一般步骤为：①明确赞助目的，使之与组织形象定位、目标公众和整体公关目标相一致；②选择赞助对象，考察其性质、社会声誉、影响范围、受众与组织目标公众的契合程度；③确定赞助方式与额度，可采用资金、实物、技术、人力等形式，量力而行、少而精；④拟定赞助方案，明确双方权利义务，签订协议，遵守法律法规和财务制度；⑤组织实施并配套传播，通过媒体、现场展示、后续宣传放大赞助效应；⑥评估效果并建立档案，考察形象提升、媒体报道和公众反馈。",
+     "p": "通俗：先想清楚「我要什么」，再挑「给谁」，再定「给多少、怎么给」，然后签协议、做宣传、最后复盘。既不能来者不拒，也不能给了钱就撒手不管——花钱不传播，等于买了个寂寞。",
+     "x": "选择题：考赞助策划的原则和常见误区（来者不拒、只出钱不传播、目的不明确、不看对象声誉）；简答可作为分点作答内容。"
+    },
+    {
+     "n": "6.4",
+     "t": "新闻发布会的会前准备",
+     "f": "书面：新闻发布会的会前准备主要包括：①确定主题与时机，须有值得公开发布的重要信息（重大成就、重要政策、突发事件处置等），并避开重大社会事件；②确定主持人和发言人，发言人应熟悉情况、有权威、表达清晰、应变能力强；③拟定新闻稿和统一口径，准备关键数据、背景材料和敏感问题的应答预案；④确定时间地点，场地交通便利、设备齐全、容量适当；⑤邀请记者，注意对口性和覆盖面，提前发出邀请并确认出席；⑥准备新闻稿袋、演示材料、签到接待和现场保障；⑦进行模拟提问预演，制定应急预案。",
+     "p": "通俗：开发布会就像考试，考前一天得把稿子背熟，把可能被追问的题先做一遍。口径不统一最致命——两个人说两套话，媒体一写就出事，宝马 MINI 冰淇淋事件里反复道歉、说法变来变去，就是典型的会前功课没做好。",
+     "x": "简答题最可能考：新闻发布会的会前准备包括哪些环节；选择题考「最基础的一环是确定主题和口径」。"
+    },
+    {
+     "n": "6.5",
+     "t": "发言人口径与记者提问应对",
+     "f": "书面：口径是组织就某一事项统一对外表述的规范，包括核心信息、事实边界、表述方式和禁忌。基本要求：①口径统一，一个声音对外，避免多头表态；②以事实为基础，明确能说什么、不能说什么；③对尚未调查清楚或超出授权的问题不作猜测、不轻易许诺，说明将核实后通过官方渠道答复；④现场应对遵循「先听后答、简短直接、以核心信息为骨架、适时桥接回主题」；遇到刁难性、诱导性提问应保持冷静，不反问、不狡辩、不撒谎；⑤涉及危机时态度诚恳，先回应公众关切，再说明措施和时间表。",
+     "p": "通俗：口径就是「咱们统一怎么说」，谁也别临场加戏。记者追问像面试连环问，说「无可奉告」等于承认有问题，反问记者「你什么意思」更容易翻车——中国男篮取消发布会、反问式道歉被当反面教材就是这个道理。不会答就说「这个我需要核实，稍后通过官方渠道答复」，既不撒谎也不失分。",
+     "x": "案例题、选择题：给出发布会现场情境，判断发言人应对是否恰当，重点考「不反问、不撒谎、不无可奉告、统一口径」。"
+    },
+    {
+     "n": "6.6",
+     "t": "举办会议与会展",
+     "f": "书面：会议组织要点：明确会议主题与目标，确定参会人员和规模，拟定议程，准备会议材料，做好通知、接待、场地与设备保障，控制会议进程和秩序，形成会议纪要并跟踪落实。会展（展览会）是以展示成果、交流信息、洽谈合作为目的的集中展陈活动，具有集中性强、直观形象、互动性好、传播面广的特点。组织要点包括：确定展题与参展目标，设计展位与布展（突出组织形象和核心信息），培训讲解与接待人员并统一介绍口径，安排现场互动和媒体传播，组织观众并收集信息，展后进行客户跟进和效果评估。",
+     "p": "通俗：办会就是「把人请来、把事说清、把结论落实」，会开完没纪要等于白开；办展就是「布置一个让人看得懂、愿意停下来问两句的摊位」，展台再豪华，没人讲解、展后不跟进，钱也白花。",
+     "x": "选择题：考会议组织的关键环节、会展的特点和展后跟进的重要性。"
+    }
+   ],
+   "quiz": [
+    {
+     "tp": "single",
+     "src": "第6章 · 选择",
+     "q": "某国产运动品牌为城市马拉松赛提供全部参赛服装、装备和部分奖金，并取得赛事冠名权。按赞助对象划分，这属于（　）。",
+     "o": [
+      "文化赞助",
+      "体育赞助",
+      "教育赞助",
+      "社会福利与慈善赞助"
+     ],
+     "a": "B",
+     "ex": "马拉松是体育赛事，围绕体育赛事提供资金物资就是体育赞助。A 文化赞助是资助文艺演出、影视出版等；C 教育赞助是资助学校、奖学金、科研项目；D 慈善赞助是救助弱势群体、救灾扶贫。抓住「赞助对象属于哪个领域」这一条就不会乱。 对应知识点：6.2 赞助活动的类型"
+    },
+    {
+     "tp": "single",
+     "src": "第6章 · 选择",
+     "q": "下列各项中，属于新闻发布会会前准备中最基础、直接决定发布会成败的一环是（　）。",
+     "o": [
+      "租赁档次高、装修豪华的场地",
+      "为到场记者准备纪念品和伴手礼",
+      "安排文艺表演暖场活跃气氛",
+      "确定发布会主题、准备新闻稿并统一发言口径"
+     ],
+     "a": "D",
+     "ex": "发布会的本质是把信息准确传出去，所以主题清不清楚、稿子写没写好、口径统不统一才是命门。场地、纪念品、暖场表演都属于会务保障，做得好是加分项，做不好也不至于翻车；但口径乱了，两个发言人说法不一致，媒体一报道就是事故。 对应知识点：6.4 新闻发布会的会前准备"
+    },
+    {
+     "tp": "single",
+     "src": "第6章 · 选择",
+     "q": "发布会上，记者突然追问一起尚未调查清楚的产品质量投诉。此时发言人最恰当的处理是（　）。",
+     "o": [
+      "回答「无可奉告」，以免说错话承担责任",
+      "当场否认存在问题，强调本企业产品一贯合格",
+      "说明目前已知的事实和正在采取的核查措施，承诺核实后通过官方渠道通报进展",
+      "反问记者「你是从哪里得到的消息」"
+     ],
+     "a": "C",
+     "ex": "尚未定性的事，既不能乱说也不能不说。C 的做法守住了「以事实为基础、不猜测不承诺」的原则，还给了公众一个时间预期，是最稳的。A 说无可奉告，在公众听来等于「心里有鬼」；B 未经调查就否认，一旦被证伪信任彻底崩；D 反问记者属于对抗姿态，会被写成「企业态度傲慢」。 对应知识点：6.5 发言人口径与记者提问应对"
+    },
+    {
+     "tp": "single",
+     "src": "第6章 · 选择",
+     "q": "关于赞助活动的策划，下列说法正确的是（　）。",
+     "o": [
+      "赞助应围绕组织形象定位和目标公众选择项目，量力而行、少而精，并配套传播",
+      "只要预算充足，凡有单位来求赞助都应答应，广撒网总没有坏处",
+      "赞助金额越大效果越好，不必考察赞助对象的社会声誉",
+      "赞助是纯粹的公益行为，不应进行任何对外宣传"
+     ],
+     "a": "A",
+     "ex": "赞助不是撒钱，是投资形象。A 把「选对象—量力而行—配套传播」三件事都说到了，符合策划要求。B 来者不拒，钱花了形象没提升，还可能被蹭；C 不看对方声誉最危险，赞助对象一旦出负面，组织跟着背锅；D 花钱不传播，等于买了个寂寞，赞助的公关效果正是靠传播放大。 对应知识点：6.3 赞助活动的策划与实施"
+    },
+    {
+     "tp": "single",
+     "src": "第6章 · 选择",
+     "q": "关于举办会议与会展，下列说法正确的是（　）。",
+     "o": [
+      "会展只要展台装修得豪华，就一定能达到公关效果",
+      "会议成功的关键在于会前明确主题、精心设计议程并做好会务保障，会后抓好纪要落实",
+      "会展闭幕即告完成，不需要展后客户跟进和效果评估",
+      "会议规模越大、参加人数越多，效果就一定越好"
+     ],
+     "a": "B",
+     "ex": "办会的完整链条是「会前定主题议程—会中保秩序—会后抓落实」，B 说的正是这条主线。A 展台豪华只是外壳，没人讲解、没有核心信息，观众看完就走；C 展后跟进才是把观众变客户的关键环节，不做等于白展；D 规模要与目标匹配，人多了组织失控、成本失控，效果反而下降。 对应知识点：6.6 举办会议与会展"
+    },
+    {
+     "tp": "short",
+     "src": "第6章 · 简答",
+     "q": "某企业将就一项重要新产品及近期公众关注的售后问题召开新闻发布会。请结合公共关系专题活动的组织要求，说明这场发布会应如何筹备和召开。",
+     "a": "①明确主题与时机：主题单一明确，须有可发布的重要信息，并避开重大社会事件；②确定主持人、发言人：发言人熟悉情况、有权威、表达清晰、应变力强；③拟定新闻稿与统一口径：准备核心信息、关键数据、背景材料和敏感问题应答预案，做到一个声音对外；④落实会务：确定时间地点，场地交通便利、设备齐全，提前邀请并确认记者，准备新闻稿袋、签到接待与应急预案；⑤组织现场：主持人掌控节奏，发言人先听后答、简短直接、以核心信息为骨架，对未定性问题说明将核实后通过官方渠道答复，态度诚恳；⑥会后跟进：整理报道、兑现承诺、跟踪舆情、评估效果并建立档案。",
+     "ex": "答题步骤：1. 第一步：定位与时机——先说明发布会的主题、目的和召开时机（有值得公开发布的重要信息，避开重大社会事件）。<br>2. 第二步：会前准备——分点写主题与新闻稿、发言人与主持人、统一口径与问答预案、时间地点、记者邀请与确认、材料与接待保障、模拟预演。<br>3. 第三步：现场组织与提问应对——写发言人的表达原则和面对刁难、超范围问题的处理方式，强调口径统一、态度诚恳、不反问不撒谎。<br>4. 第四步：会后跟进与评估——整理媒体报道、兑现现场承诺、跟踪舆情、评估传播效果并归档。<br>5. 第五步（可选）：结合反面案例点一句——如说法反复、临时取消发布会会二次伤害形象，用以说明规范操作的必要性。"
+    }
+   ]
+  },
+  {
+   "title": "危机公关",
+   "pts": [
+    {
+     "n": "7.1",
+     "t": "公关危机与危机公关的概念",
+     "f": "书面：公关危机是指组织与其公众之间因某种突发事件或长期积累的矛盾而出现的、严重损害组织形象与利益、并可能危及组织生存的紧张状态。危机公关是指组织在危机发生前后，为预防、控制、化解危机，修复和维护组织形象，运用公共关系原理与方法所开展的一系列传播沟通与关系协调活动，包括危机预防、危机处理和形象恢复三个环节。",
+     "p": "通俗：公关危机就是“出大事了、名声要完”，危机公关就是“出事之后怎么救火、怎么把名声捞回来”。比如一家火锅店被曝光后厨有老鼠，舆论一片骂声，这是公关危机；老板第一时间停业、公开后厨直播、道歉赔偿，这一套操作就是危机公关。注意：危机公关不等于“删帖、洗白”，它的核心是沟通和修复关系。",
+     "x": "选择题：辨析“公关危机”（状态/事件）与“危机公关”（应对活动）；简答题开头要先把概念摆出来。"
+    },
+    {
+     "n": "7.2",
+     "t": "危机的类型与生命周期",
+     "f": "书面：按成因，危机可分为：组织行为不当引发的危机（产品质量、服务失误、违规经营等）、突发事件型危机（自然灾害、事故灾难、公共卫生事件等不可抗力或偶发事件）、恶意攻击型危机（谣言、诬陷、竞争对手攻击、媒体失实报道）、媒介误导型危机（报道失实、信息传讹）以及经营战略失误型危机等。按可预见性可分为可预见危机与不可预见危机。危机生命周期一般分为四个阶段：潜伏期（隐患积累、征兆出现）、爆发期（事件公开、舆论骤起、冲击最大）、延续期（也称蔓延期，舆论持续发酵、各种说法混杂）、解决期（也称恢复期，事态平息、形象修复）。",
+     "p": "通俗：危机类型就是“因为什么翻车”：自己作死（产品质量、服务态度）、天灾人祸（事故、灾害）、被人黑（造谣、恶意抹黑）、被媒体带偏（报道错了）、决策失误（战略走偏）。生命周期就像生病：潜伏期是“身体已经不舒服但没去看”，爆发期是“高烧送急诊”，延续期是“住院观察、反复折腾”，解决期是“康复出院但要慢慢调养”。危机公关最理想的是在潜伏期就发现并处理掉。",
+     "x": "选择题：给一个情境判断属于哪类危机或哪个生命周期阶段；简答题可用生命周期来组织“分阶段应对”的答题结构。"
+    },
+    {
+     "n": "7.3",
+     "t": "危机处理的5S原则",
+     "f": "书面：危机处理5S原则是危机公关中普遍采用的五项基本原则：① 承担责任原则（Shoulder the matter）：组织应勇于承担应负的责任，站在受害者立场考虑问题，不推诿、不甩锅；② 真诚沟通原则（Sincerity）：以真诚态度与公众、媒体沟通，如实说明情况，不隐瞒、不欺骗；③ 速度第一原则（Speed）：危机发生后第一时间作出反应，抢占信息发布的先机，避免谣言蔓延；④ 系统运行原则（System）：由专门的危机管理小组统一指挥、统一口径，各环节协调联动，不能各自为政；⑤ 权威证实原则（Standard）：借助权威机构、权威人士或权威检测结果来证实事实，增强说服力。",
+     "p": "通俗：记住五个英文S对应的中文：担责、真诚、快、系统、权威。用生活例子说：你骑车把同学手机撞掉了——先认错（承担责任），态度诚恳（真诚沟通），马上说“我这就陪你去修”（速度第一），别一边道歉一边跟别人说法打架（系统运行、统一口径），最后请维修店出个检测单证明修好了（权威证实）。五个原则缺一个都容易翻车：只快不真诚叫“敷衍”，只真诚不快叫“慢半拍”。",
+     "x": "选择题最爱考：某做法体现/违背了5S中的哪一条；简答题要求“用5S原则分析该企业危机处理的得失”，必须逐条对应案例。"
+    },
+    {
+     "n": "7.4",
+     "t": "危机沟通的3T原则",
+     "f": "书面：危机沟通3T原则由英国危机公关专家里杰斯特提出，指危机信息发布应把握三条：① Tell your own tale（以我为主提供情况）：组织应主动掌握信息发布的主动权，第一时间由自己发布信息，避免被动；② Tell it fast（尽快提供情况）：在危机发生后的最短时间内发布信息，先声夺人，防止谣言填补信息真空；③ Tell it all（提供全部情况）：如实、完整地向公众说明情况，不隐瞒、不遮掩。3T原则侧重于“信息发布与媒体沟通”的技术层面，5S原则则覆盖责任、态度、速度、组织、证据等更全面的处理要求。",
+     "p": "通俗：3T就是“自己说、赶紧说、全说”。为什么“以我为主”？因为你不说，别人就替你说，而且往往说得更难听；“赶紧说”是因为舆论场有“信息真空”，谣言跑得比真相快；“全说”是因为捂着盖着，一旦被扒出来更惨。例：某产品出问题，企业当天就在官方微博说明发生了什么、涉及哪些批次、怎么退换，这就是典型的3T。注意别把3T和5S搞混：3T只讲怎么说，5S讲怎么处理。",
+     "x": "选择题：3T三个英文含义与归属；与5S原则的区分是高频易错点。"
+    },
+    {
+     "n": "7.5",
+     "t": "危机沟通技巧与危机处理程序",
+     "f": "书面：危机沟通技巧主要包括：设立唯一的新闻发言人和统一的信息出口，统一口径；第一时间发布“已关注、正在核实、将及时通报”等表态，先安抚情绪再讲事实；态度诚恳、语言平实，避免“反问式”“甩锅式”“居高临下式”表达；主动设置议题，用权威信息和第三方证言引导舆论；善待媒体与受害者，及时回应关切，做到有问必答、有诺必践；重视网络舆情监测与新媒体回应。危机处理的一般程序为：① 成立危机处理小组，启动应急预案；② 调查事实、研判危机性质与影响；③ 制定应对方案、统一口径；④ 及时发布信息、开展沟通；⑤ 落实整改、善后处理与形象修复；⑥ 总结评估，改进预防机制。",
+     "p": "通俗：沟通技巧就是“话说对了，事就解决一半”。反面教材就是宝马MINI冰淇淋事件：展台发放冰淇淋疑似区别对待中外访客，引发舆论质疑后，官方第一次回应语气生硬、被指“反问式道歉”，意思是“你们是不是误会了”，结果越道歉越挨骂；后来又出现员工个人说法与官方口径不一致等问题，暴露了统一口径和真诚沟通的缺失。正确的做法是：先承认“我们做得不好”，说清事实和处理措施（谁负责、怎么补偿），一个口径对外，别让不同的人各说各话。生活里也是：把同学东西弄坏了，说“我错了，我赔”远好过“你也没提醒我啊”。",
+     "x": "简答题：给案例，用危机处理程序和沟通技巧分析；选择题：哪种回应方式最恰当/最不当。"
+    }
+   ],
+   "quiz": [
+    {
+     "tp": "single",
+     "src": "第7章 · 选择",
+     "q": "某食品企业产品被检出问题后，第一时间宣布召回并主动承担消费者损失，负责人公开表示“责任在我们”。这一做法主要体现了危机处理的哪一原则？",
+     "o": [
+      "速度第一原则",
+      "权威证实原则",
+      "承担责任原则",
+      "系统运行原则"
+     ],
+     "a": "C",
+     "ex": "题干的关键动作是“召回、承担损失、承认责任在我们”，这正是承担责任原则，即站在受害者立场、不推诿。速度第一强调的是“快”，虽然企业也确实快，但题干重心在“担责”；权威证实要请第三方机构或专家出面证明；系统运行强调成立小组、统一指挥协调。所以选C。 对应知识点：7.3 危机处理的5S原则"
+    },
+    {
+     "tp": "single",
+     "src": "第7章 · 选择",
+     "q": "关于危机沟通的3T原则，下列说法正确的是：",
+     "o": [
+      "Tell it all 是指把所有内部资料不加筛选地全部公开",
+      "3T原则侧重组织责任、态度、组织架构等全面处理要求",
+      "Tell your own tale 强调由组织主动掌握信息发布主动权",
+      "3T原则中的“快”与5S中的速度第一是同一原则的不同叫法，可以互相替代"
+     ],
+     "a": "C",
+     "ex": "Tell your own tale 就是“以我为主提供情况”，强调主动掌握发布权，C正确。A错在“不加筛选”，提供全部情况是指如实完整说明与公众利益相关的事实，不是把商业秘密、个人隐私全部抖出来；B错，把3T和5S说反了，3T只管信息发布怎么说，5S才覆盖责任、态度、速度、组织、证据；D错，两者内容有交叉但不能等同替代，3T不包含承担责任、权威证实等要求。 对应知识点：7.4 危机沟通的3T原则"
+    },
+    {
+     "tp": "single",
+     "src": "第7章 · 选择",
+     "q": "某品牌被曝出问题后，网络上各种猜测、传言和小道消息大量涌现，真假难辨，企业回应也被反复质疑。按危机生命周期划分，此时最可能处于哪一阶段？",
+     "o": [
+      "潜伏期",
+      "爆发期",
+      "延续期",
+      "解决期"
+     ],
+     "a": "C",
+     "ex": "延续期（蔓延期）的典型特征是舆论持续发酵、信息混杂、各种说法并行、质疑反复，题干完全对得上。潜伏期是问题还没公开、只有征兆；爆发期是事件刚被公开、冲击最猛烈但信息还比较单一；解决期是事态平息、进入整改和形象修复。所以选C。 对应知识点：7.2 危机的类型与生命周期"
+    },
+    {
+     "tp": "single",
+     "src": "第7章 · 选择",
+     "q": "某展会现场因工作人员区别对待访客引发质疑，企业首次回应称“是不是大家误会了，我们并没有这个意思”，结果舆论进一步恶化。该回应最主要的失误在于：",
+     "o": [
+      "回应速度太慢，错过了第一时间",
+      "采用反问式表达，缺乏真诚沟通与担责姿态",
+      "没有请权威机构出具检测报告",
+      "没有成立危机处理小组统一指挥"
+     ],
+     "a": "B",
+     "ex": "题干里“是不是大家误会了”就是典型的反问式、暗含指责公众误解的表达，姿态高高在上，违背真诚沟通和承担责任原则，越解释越像狡辩，所以B最贴切。题干没有信息说明回应慢，A无从判断；请权威检测是针对产品质量、事故原因这类事实争议，这里不是主要问题；D属于组织层面，题干问的是“这一句话”的失误。这也正是宝马MINI冰淇淋事件被当作反面教材的原因。 对应知识点：7.5 危机沟通技巧与反面案例"
+    },
+    {
+     "tp": "single",
+     "src": "第7章 · 选择",
+     "q": "某企业在网络上被人编造“使用劣质原料”的虚假信息并大量转发，经查证内容失实。这一危机按成因属于：",
+     "o": [
+      "组织行为不当引发的危机",
+      "恶意攻击型危机",
+      "突发事件型危机",
+      "经营战略失误型危机"
+     ],
+     "a": "B",
+     "ex": "危机由他人编造虚假信息、故意抹黑引起，属于恶意攻击型危机（造谣、诬陷、竞争对手攻击一类）。组织行为不当是自己真做错了；突发事件型是不可抗力或偶发事故；战略失误是决策方向出了问题。本题企业自身没有过错，因此不选A。 对应知识点：7.2 危机的类型"
+    },
+    {
+     "tp": "short",
+     "src": "第7章 · 简答",
+     "q": "请结合危机处理5S原则，说明组织在危机发生后应如何开展危机公关。可结合具体案例（如企业因服务问题被舆论批评）加以说明。",
+     "a": "① 承担责任：危机发生后不推诿、不甩锅，站在受害者和公众立场考虑，主动承认应负的责任并给出补偿。② 真诚沟通：如实向公众和媒体说明情况，态度诚恳，避免反问式、狡辩式、居高临下的表达。③ 速度第一：第一时间作出反应，先发布“已关注、正在核实、将及时通报”的表态，抢占信息发布的主动权，防止谣言填满信息真空。④ 系统运行：成立危机处理小组，统一指挥、统一口径，指定唯一发言人，防止各部门各说各话，同时协调内部员工、消费者、媒体、政府等多方关系。⑤ 权威证实：借助权威检测机构、权威专家或第三方证言说明事实，增强说服力。五项原则是整体：只快不真诚会显得敷衍，只真诚不快会错过时机，只有统一口径才不至于自相矛盾。以服务问题类危机为例，企业应当天致歉并说明处理措施（速度+真诚），主动承担赔偿（担责），由指定发言人统一回应（系统），必要时请行业协会或检测机构说明整改结果（权威），最终实现形象修复。",
+     "ex": "答题步骤：1. 第一步：先点明5S原则的完整内容，即承担责任（Shoulder）、真诚沟通（Sincerity）、速度第一（Speed）、系统运行（System）、权威证实（Standard）。<br>2. 第二步：逐条展开内涵，每条讲清“是什么+为什么重要”，避免只写名词。<br>3. 第三步：结合案例逐条对照，说明企业哪一条做到了、哪一条没做到，造成什么后果。<br>4. 第四步：指出5S原则之间的整体性——缺一条都不行，并落到“修复组织形象、重建公众信任”这一最终目的上收尾。"
+    }
+   ]
+  },
+  {
+   "title": "CI 战略与组织形象",
+   "pts": [
+    {
+     "n": "8.1",
+     "t": "CI 的内涵与功能",
+     "f": "书面：CI（Corporate Identity，企业识别）是指企业通过统一设计、统一传播自身的理念、行为与视觉符号，使公众对组织形成一致、鲜明、区别于竞争对手的整体印象，从而塑造组织形象的一套战略体系。其主要功能包括：①识别功能，把本组织与竞争者区分开；②统一功能，使内部理念、行为、视觉一致，增强凝聚力与归属感；③传播功能，用统一的符号系统降低传播成本、提高传播效果；④增值功能，形象作为无形资产可转化为品牌价值和市场竞争力；⑤文化功能，凝聚、整合并向外传递组织文化。",
+     "p": "通俗：CI 就是给企业办一张“全身统一的名片”——心里怎么想（理念）、平时怎么做（行为）、长什么样（视觉）三样都要对得上号。像一个人如果说话一套、做事一套、穿衣又一套，别人就记不住他；企业把这三样统一起来，公众才容易一眼认出、一眼记住。功能上记住五条：认得出来、拧成一股绳、传得更省力、值钱、有文化。",
+     "x": "选择题：常以“下列属于/不属于 CI 功能的是”设问，注意“识别、统一、传播、增值、文化”五条，干扰项会写成“直接提高产品质量”“降低生产成本”这类非形象功能。"
+    },
+    {
+     "n": "8.2",
+     "t": "MI 理念识别：CI 的核心与灵魂",
+     "f": "书面：MI（Mind Identity，理念识别）是企业识别的核心与灵魂，指企业独特的经营理念、价值观念、企业精神、经营哲学、企业宗旨与道德规范等精神层面的内容，是整个 CI 系统的原动力和最高决策层思想，决定并统摄 BI 与 VI。",
+     "p": "通俗：MI 就是企业的“三观”——它为什么存在、信奉什么、要做成什么样的企业。比如一家餐馆的 MI 如果是“让普通人吃上干净放心的家常菜”，那它招人、定价、装修、宣传都会围着这句话转。MI 是“心”，看不见摸不着，却决定了整个企业的样子；所以三要素里它排在第一位，是核心。",
+     "x": "选择题高频：问“CI 三要素中处于核心和灵魂地位的是”，答案就是 MI；错误项常用 VI（因为 VI 最显眼，学生最容易误选）。"
+    },
+    {
+     "n": "8.3",
+     "t": "BI 行为识别：内外统一的行为规范",
+     "f": "书面：BI（Behavior Identity，行为识别）是指在 MI 指导下形成的企业内外行为活动的统一规范与准则，是理念的动态外化。对内包括组织管理规范、员工守则、教育培训、工作环境、福利与激励机制、内部公关活动等；对外包括市场调研、产品开发、促销与营销活动、公共关系活动、公益活动、竞争方式等。",
+     "p": "通俗：BI 就是“说到做到”——企业嘴里讲的理念，要落在员工每天怎么干活、怎么接待顾客、怎么搞活动上。比如某火锅店说“服务至上”，那它给顾客递皮筋、唱生日歌、员工培训天天练，这些都是 BI；对外参加公益植树、办品鉴会，也是 BI。判断技巧：凡是“做出来的事、办的活动、定的规矩”，基本都是 BI。",
+     "x": "选择题常给具体材料让判断属于哪一要素：员工培训、公益活动、服务规范、内部管理制度 → BI。别只看“对外活动”就误选 VI。"
+    },
+    {
+     "n": "8.4",
+     "t": "VI 视觉识别：最直观的符号系统",
+     "f": "书面：VI（Visual Identity，视觉识别）是以视觉传播为手段，将企业理念与行为转化为具体符号的识别系统，是 CI 中最直接、最外显的部分。它包括两个层面：①基本要素，如企业名称、企业标志（商标）、标准字、标准色、象征图案、企业标语口号、吉祥物等；②应用要素，如办公用品、产品包装、员工服装、建筑环境、交通工具、广告宣传、展览陈列等。",
+     "p": "通俗：VI 就是企业的“脸和穿搭”——logo、主色调、字体、吉祥物，以及印在名片、包装箱、外卖袋、工服上的那一整套。看到“雪王”和那个红色，你立刻知道是哪家奶茶店，这就是 VI 在起作用。判断技巧：凡是“看得见、印得出来”的符号，基本都是 VI；但 VI 只是最外层，不是 CI 的全部。",
+     "x": "选择题常问“下列属于 VI 基本要素/应用要素的是”；企业标志、标准色、标准字是基本要素，包装、工服、名片是应用要素，容易混。"
+    },
+    {
+     "n": "8.5",
+     "t": "CI 设计原则",
+     "f": "书面：CI 设计应遵循以下原则：①战略性原则，从组织长远发展和整体战略出发，不能只图一时好看；②统一性原则（一致性原则），MI、BI、VI 三者必须协调一致，各应用要素之间也要规范统一；③独特性原则（个性化原则），要区别于竞争对手，避免雷同；④简洁美观原则，符号应简洁明快、易于识别与记忆，兼具审美性；⑤稳定性与延展性原则，核心要素一经确定不宜频繁更换，同时要能适应不同媒介和场合的延展使用；⑥民族性与国际性相结合原则，体现文化特色又便于跨文化传播；⑦合法与道德原则，不得侵犯他人商标、著作权等合法权益，不得含有违法和不良内容；⑧可操作性原则，设计要便于制作、推广和管理（如形成 CI 手册）。",
+     "p": "通俗：好 CI 要“想得远、说一套做一套不打架、长得不像别人、看着简单好记、定了就别老改、能上得了任何场合、不抄别人也不违法、方便实际做出来”。反面教材：logo 搞得花里胡哨、图案复杂到印在笔上都糊成一团，这就违反了简洁性和可操作性。",
+     "x": "选择题常出“下列说法错误的是”，错误项多为“VI 设计越复杂越能体现企业内涵”“CI 只要好看就行，不必与理念一致”——违反简洁性和统一性。"
+    },
+    {
+     "n": "8.6",
+     "t": "CI 的导入时机与基本流程",
+     "f": "书面：导入时机主要有：①新企业成立或新公司组建；②企业合并、重组、改制；③企业更名或产品品牌更换；④企业经营方向、经营战略发生重大调整；⑤企业走向国际化、开拓海外市场；⑥新产品上市或进入新市场；⑦企业形象老化、知名度低或遭遇形象危机后重塑形象；⑧企业上市等重大发展节点。基本流程：①成立 CI 导入的组织机构（如 CI 委员会、CI 执行小组），确定目标与预算；②企业实态调研与形象诊断（内部访谈、外部调查、竞争者分析）；③CI 策划与形象定位，提炼并确定 MI；④设计开发 BI 与 VI，编制 CI 手册；⑤组织实施与内部动员、教育培训，并对外统一传播；⑥监督、评估与调整完善（CI 是长期工程，需要持续管理）。",
+     "p": "通俗：什么时候该换“新名片”？公司刚开张、刚合并改名、要走出国门、要重新做人（形象危机后），这些都是好时机；但千万别因为“这个月想冲销量”就临时把标志全换一遍，那不叫导入 CI，叫折腾。流程按“先建班子→再摸家底→然后定心（MI）→接着画脸（VI）和定规矩（BI）→再全员推、对外说→最后回头看效果”这个顺序记，顺序一般不能颠倒：没调研就设计，等于闭着眼化妆。",
+     "x": "选择题：问导入流程“第一步”或“最后一步”，第一步是成立组织机构/开展实态调研，最后是评估与调整；也常问哪个不属于适当时机（如“为某次促销临时更换标志”）。简答题常与三要素合并考。"
+    }
+   ],
+   "quiz": [
+    {
+     "tp": "single",
+     "src": "第8章 · 选择",
+     "q": "在 CI 系统的三个构成要素中，处于核心和灵魂地位、决定并统摄其他两个要素的是（　）。",
+     "o": [
+      "MI 理念识别",
+      "BI 行为识别",
+      "VI 视觉识别",
+      "AI 听觉识别"
+     ],
+     "a": "A",
+     "ex": "MI 是企业的经营理念和价值观，是“心”，BI 和 VI 都由它决定，所以它是核心与灵魂。BI 是行为、VI 是视觉，二者都是 MI 的外化，不是核心；AI 听觉识别在通用教材里不属于 CI 的三大要素，是编出来的干扰项。 对应知识点：8.2 MI 理念识别"
+    },
+    {
+     "tp": "single",
+     "src": "第8章 · 选择",
+     "q": "某企业规定员工统一着装、上岗前必须接受服务礼仪培训，并常年组织员工进社区开展公益活动。这些做法主要属于 CI 中的（　）。",
+     "o": [
+      "MI 理念识别",
+      "VI 视觉识别",
+      "CI 手册编制",
+      "BI 行为识别"
+     ],
+     "a": "D",
+     "ex": "培训、服务规范、公益活动都是企业“做出来的事”，属于行为层面的统一规范，即 BI。MI 是理念、是想法，不是具体活动；VI 只管看得见的符号（标志、标准色等）；CI 手册是记录规范的文件，不是行为本身。注意“统一着装”虽然看得见，但这里考的是着装所体现的行为规范，题干重心在培训与公益活动。 对应知识点：8.3 BI 行为识别"
+    },
+    {
+     "tp": "single",
+     "src": "第8章 · 选择",
+     "q": "关于 CI 设计原则，下列说法错误的是（　）。",
+     "o": [
+      "统一性原则要求 MI、BI、VI 三者协调一致",
+      "独特性原则要求企业形象区别于竞争对手，避免雷同",
+      "稳定性原则要求核心要素确定后不宜频繁更换",
+      "VI 设计越复杂花哨，越能体现企业的文化内涵"
+     ],
+     "a": "D",
+     "ex": "VI 讲究简洁明快、易识别易记忆，还要便于在不同载体上制作，复杂花哨反而记不住、印不清，违反简洁性和可操作性原则，所以 D 错。A 是统一性、B 是独特性、C 是稳定性，都是教材标准表述。记住一句话：logo 不是画得越满越有文化，而是越好认越值钱。 对应知识点：8.5 CI 设计原则"
+    },
+    {
+     "tp": "single",
+     "src": "第8章 · 选择",
+     "q": "下列情形中，最不适合作为企业导入 CI 的时机的是（　）。",
+     "o": [
+      "新公司成立或企业合并重组",
+      "为迎接某次节日促销，临时把所有标志和标准色全部更换一遍",
+      "企业更名或经营方向发生重大调整",
+      "企业形象老化或遭遇形象危机后需要重塑形象"
+     ],
+     "a": "B",
+     "ex": "导入 CI 是长期的、战略性的形象工程，成本高、周期长，不能为了短期促销就大改标志和标准色，这恰恰违反战略性原则和稳定性原则。新公司成立、合并重组、更名或战略调整、形象老化或危机后重塑，都是教材列出的典型导入时机。 对应知识点：8.6 CI 的导入时机与基本流程"
+    },
+    {
+     "tp": "single",
+     "src": "第8章 · 选择",
+     "q": "企业导入 CI 的一般流程中，第一步应当是（　）。",
+     "o": [
+      "成立 CI 组织机构并开展企业实态调研与形象诊断",
+      "编制 CI 手册并全面推广应用要素",
+      "对外大规模投放新标志广告",
+      "对导入效果进行评估并调整完善"
+     ],
+     "a": "A",
+     "ex": "流程是“建班子→摸家底→定理念→做设计→推实施→评效果”，所以第一步是成立组织机构加实态调研。B 属于中后期工作，C 是实施传播阶段，D 是最后一步。没调研就设计，等于闭着眼化妆，方向一定跑偏。 对应知识点：8.6 CI 的导入时机与基本流程"
+    },
+    {
+     "tp": "short",
+     "src": "第8章 · 简答",
+     "q": "什么是 CI？请说明 CI 系统的三个构成要素及其相互关系，并简述企业导入 CI 的基本流程。",
+     "a": "CI（企业识别）是企业通过统一设计和统一传播自身理念、行为与视觉符号，使公众形成一致、鲜明、区别于竞争对手的整体印象，从而塑造组织形象的战略体系，由 MI、BI、VI 三要素构成。MI 理念识别是核心与灵魂，包括经营理念、价值观、企业精神、宗旨和道德规范，决定并统摄其他两要素；BI 行为识别是在 MI 指导下企业内外行为活动的统一规范，对内如管理规范、员工教育培训、内部公关，对外如营销、公关与公益活动，是理念的动态外化；VI 视觉识别是以视觉符号传递企业信息的系统，基本要素有企业名称、标志、标准字、标准色、象征图案、标语口号、吉祥物，应用要素有办公用品、产品包装、员工服装、建筑环境、交通工具、广告宣传等，是理念的静态视觉化表达。三者相互支撑、必须统一，共同塑造组织形象。导入时机通常包括新企业成立、合并重组、更名或经营战略重大调整、走向国际市场、新产品上市、形象老化或遭遇形象危机后重塑形象等。基本流程为：成立 CI 组织机构→企业实态调研与形象诊断→CI 策划与形象定位、确定 MI→设计开发 BI 与 VI 并编制 CI 手册→组织实施、内部教育与对外传播→监督评估与调整完善。",
+     "ex": "答题步骤：1. 先给 CI 下定义：企业通过统一设计与统一传播理念、行为和视觉符号，塑造一致、鲜明、区别于竞争者的组织形象的战略体系。<br>2. 分述三要素：MI 理念识别（经营理念、价值观、企业精神、宗旨与道德规范）、BI 行为识别（对内管理规范与教育培训、对外营销公关公益活动）、VI 视觉识别（基本要素：名称、标志、标准字、标准色、象征图案、标语、吉祥物；应用要素：办公用品、包装、服装、环境、车辆、广告）。<br>3. 讲清关系：MI 是核心与灵魂，决定 BI 和 VI；BI 是 MI 的动态外化，VI 是 MI 的静态视觉化表达；三者相互支撑、必须统一，缺一不可，VI 只是最外显的一层，不能等同于 CI。<br>4. 答导入时机：新企业成立、合并重组、更名或战略调整、走向国际化、新产品上市、形象老化或危机后重塑、企业上市等。<br>5. 答导入流程：成立 CI 组织机构→实态调研与形象诊断→CI 策划与形象定位（确定 MI）→设计开发 BI 与 VI、编制 CI 手册→组织实施与内外传播→监督评估与调整完善。"
+    }
+   ]
+  }
+ ]
+});
+
+</script>
+<script>/* ==== data/data_renli.js ==== */
+// ===== 人力资源管理（杭电 · 许晓冰）=====
+// 数据来源：学习通绪论作业（19 题）+ 课件 + 站内整理；通俗讲解、易错与解析由 DeepSeek 按学习通资料整理，人工校验。
+DATA.push({
+ "id": "renli",
+ "name": "人力资源管理",
+ "short": "人力资源",
+ "teacher": "许晓冰",
+ "code": "课程ID 266735989",
+ "meta": "8 章 + 复习总览 · 51 个知识点 · 48 道即时判分题",
+ "tip": "这门课讲组织如何靠规划、招聘、培训、绩效、薪酬、员工关系六大模块，把人的能力变成企业竞争优势。 把19道绪论题背成地基，六个模块自然就立起来了。",
+ "resources": [
+  "2026 年课件：Introduction 1 / 2（HRM 绪论，共 3 个 pptx）",
+  "绪论作业 19 题（单选 5 / 多选 7 / 判断 5 / 简答 2，教师答案齐全）",
+  "第一章教材阅读（26—37 页读后感，教师批语：应读人力资源战略部分）",
+  "阅读论文作业（期末前提交）、小组作业数据及要求（文件夹）"
+ ],
+ "resNote": "章节树为空，复习包以绪论作业 19 题 + 课件目录 + 教材常规八章框架整理；已完成的两次作业原题与教师答案均已吸收进题库。",
+ "chapters": [
+  {
+   "title": "复习总览：怎么考、怎么背、怎么安排",
+   "pts": [
+    {
+     "n": "导学·1",
+     "t": "整门课一条线",
+     "f": "主线：这门课讲组织如何靠规划、招聘、培训、绩效、薪酬、员工关系六大模块，把人的能力变成企业竞争优势。<br><br>主线是一条逻辑链：先弄清“人是不是资源”（第1章概念地基），再定“要什么样的人”（战略规划、工作分析），最后落到“选、育、用、留”（招聘、培训、绩效、薪酬、员工关系）。考试以选择题+简答为主：选择题爱在“不属于”“阶段判断”“方法归类”上挖坑，简答集中在概念辨析与流程步骤。复习策略是先背熟绪论作业19题的概念，再按模块整理“定义—方法/步骤—优缺点或适用情境”三栏笔记，最后用默写简答和错题本验收。"
+    },
+    {
+     "n": "导学·2",
+     "t": "答题模板｜名词解释/概念题：三步定位法",
+     "f": "适用：选择题中的概念判断、简答题开头下定义时<br>　1. 先定性：一句话说清“是什么”，包括归属模块、提出者与年份（如“人力资源”由德鲁克1954年在《管理实践》中提出）<br>　2. 再拆内涵：用2—3个关键词组成定义，例如“劳动能力＋能被组织所用＋创造价值”<br>　3. 最后划边界：补一句与易混概念的区别（人力资源vs人力资本、人事管理vs人力资源管理），点出关键差异<br>示例：人力资源：指组织内外一定时期内人所拥有的、能被企业所用并能对价值创造做出贡献的教育、能力、技能、经验与体力等的总称。它强调可使用的劳动能力，而人力资本强调经投资形成的价值存量。"
+    },
+    {
+     "n": "导学·3",
+     "t": "答题模板｜对比类简答：维度分栏法",
+     "f": "适用：人事管理与人力资源管理的区别、内部招聘与外部招聘的比较、培训与开发、KPI与OKR的比较<br>　1. 开头一句话说明联系与总差异：“两者既有联系又有区别，核心差异在于……”<br>　2. 列出比较维度：理念、中心、层次、内容、开发方式、部门性质；按题目对象选4—6个，宁少勿滥<br>　3. 每个维度写成“前者……；后者……”的对照句，不能只写标题<br>　4. 结尾一句点出趋势或实践意义，如“从人事管理到人力资源管理，本质是把人从成本变为资本”<br>示例：人事管理与人力资源管理的区别：①理念：视员工为成本负担；视员工为第一资源。②中心：以事为中心；以人为中心。③层次：执行层；战略层。④内容：档案、考勤等事务；六大模块全流程。⑤开发：重使用轻开发；重视培训与开发。⑥部门性质：成本中心；效益部门。"
+    },
+    {
+     "n": "导学·4",
+     "t": "答题模板｜流程题：闭环＋每步一句话",
+     "f": "适用：人力资源规划步骤、招聘基本程序、培训需求分析与效果评估流程、绩效管理循环<br>　1. 先写闭环框架，用序号把4—6个环节一次列全，防止漏环节丢分<br>　2. 每个环节补一句“做什么＋产出什么”，如“考核：用KPI或平衡计分卡打分，产出考核结果”<br>　3. 在关键环节带入教材术语或模型：柯氏四级、供需平衡措施、绩效面谈、360度考核<br>　4. 结尾强调闭环：各环节首尾相接，缺一环则前面工作全部失效<br>示例：绩效管理循环：①计划：与员工共同确定目标与标准，产出绩效计划或指标卡；②辅导：日常沟通与资源支持，产出过程记录；③考核：用KPI、平衡计分卡或360度打分，产出考核结果；④反馈：绩效面谈、制定改进计划，产出的结果回流到下一轮计划。"
+    },
+    {
+     "n": "导学·5",
+     "t": "答题模板｜案例/情景题：定性—理论—对策三段式",
+     "f": "适用：判断考核误差类型、设计留人方案、处理劳动争议、分析薪酬不公平感<br>　1. 定性：一句话点明问题实质，并说明它属于哪个模块，如“这是绩效考评中的晕轮效应”<br>　2. 理论：调用1—2个教材概念解释成因，如晕轮效应、公平理论、双因素理论、冰山模型<br>　3. 对策：分3条给可操作措施，每条写成“做什么＋为什么”，尽量落到具体工具（绩效面谈、岗位评价、内部竞聘、员工沟通机制）<br>　4. 收尾：一句话回到战略层，说明该措施如何支撑企业战略、改善员工关系<br>示例：某员工因与主管关系好而获高分，团队士气低落。定性：绩效考评中的晕轮效应与人际偏差。理论：晕轮效应是以点带面评价，破坏了公平理论中的分配公平与程序公平。对策：①考核指标量化并公开标准，减少主观空间；②引入360度评价与考核者培训；③建立绩效面谈与申诉渠道。收尾：只有程序公平，绩效管理才能真正支撑企业战略落地。"
+    },
+    {
+     "n": "导学·6",
+     "t": "高频易错清单",
+     "f": "1. 六个模块背上，却说不出“为什么人力资源规划排第一”：把六个模块画成一条链：规划定需求→工作分析定标准→招聘选人→培训育人→绩效薪酬用人留人→员工关系稳人。每个模块都要能回答“上游输入是什么、下游输出给谁”，选择题的情景题和简答都靠这条链。<br><br>2. 易混概念成对丢分：人力资源vs人力资本（可使用的劳动能力 vs 投资形成的价值存量）、培训vs开发（当前岗位技能 vs 长期潜能）、人事管理vs人力资源管理（成本、事、执行层 vs 第一资源、人、战略层）、KPI vs OKR（考核指标 vs 目标牵引）。做一张对照表，每对只记一个区分点，考前10分钟过一遍。<br><br>3. 简答只写标题不展开，得分只有一半：如写“绩效管理四环节：计划、辅导、考核、反馈”就停笔，只能拿要点分。每个要点后必须跟一句解释或例子，句式统一为“做什么＋产出什么”；写不满时补一句“不这样做的后果”。<br><br>4. 选择题掉进“不属于”“阶段判断”两个坑：人力资源性质错选“独占性”、霍桑实验错归科学管理阶段、人力资本投资错选“购买设备”。办法：把学习通绪论19题的每个错误选项还原成正确表述，并标注“教材没提过这个词”，形成自己的排除清单。<br><br>5. 答题忘了“战略”这条暗线：老师批语特意强调人力资源战略，简答和案例结尾加一句与战略挂钩的话（如“薪酬战略需匹配成本领先或差异化战略”“招聘配置服务于战略人才需求”），往往就是拉分句。"
+    },
+    {
+     "n": "导学·7",
+     "t": "两周复习安排",
+     "f": "第1周：夯实概念地基<br>任务：精读第1章课件，把学习通19道绪论作业逐题重做并标注对应知识点；默写五张清单：人力资源性质5条、四大基础功能、六大模块、管理四大职能、人事管理与人力资源管理6维度对比；第2、3章各刷选择题15道，整理“人力资源规划步骤”和“工作分析常用方法适用情境”两张表<br>目标：绪论选择题做到零失分，能脱稿用6个维度说清人事管理与人力资源管理的区别。<br><br>第2周：攻下核心模块<br>任务：第4—6章各画一张“定义—方法/模型—优缺点或适用情境”三栏笔记，重点背甄选方法、柯氏四级、绩效管理循环、KPI与OKR、平衡计分卡四维度；每章刷选择题15道以上，错题按“知识点＋错因”记入错题本；限时12分钟写3篇简答：内外部招聘比较、培训需求分析＋效果评估流程、绩效管理循环，写完对照要点展开句<br>目标：核心章节选择题正确率80%以上，3类高频简答能脱稿写出要点加展开句。<br><br>第3周：综合冲刺<br>任务：第7、8章：背岗位评价方法、双因素理论与公平理论、期望理论、劳动合同管理与劳动争议处理流程，每章配套选择题10道；用四个答题模板套写5道案例或模拟题，练“定性—理论—对策”的完整表达；考前2天重做整本错题本，回看绪论19题与“人力资源战略”相关表述，默写全部简答要点清单<br>目标：六大模块串成一条主线，简答和案例能主动带上战略视角与模块联动。"
+    }
+   ],
+   "quiz": []
+  },
+  {
+   "title": "人力资源管理导论",
+   "pts": [
+    {
+     "n": "1.1",
+     "t": "人力资源与人力资本的概念",
+     "f": "书面：人力资源是一定时期内组织中的人所拥有的能够被组织所用、对价值创造有贡献的知识、技能、经验、体力等的总称；现代意义上的“人力资源”概念常考由彼得·德鲁克在1954年《管理实践》中提出，康芒斯、舒尔茨、哈比森是常被配套识记的相关人物。人力资本是体现在人身上的知识、技能、健康等存量，主要通过教育、培训、医疗保健和迁移等投资形成。",
+     "p": "通俗：人力资源就是“人身上能干活、能创造价值的本领”，人力资本更像“花学费、培训费存进人身上的本钱”；买设备是买机器，不是人力资本投资。",
+     "x": "选择题常考提出者、人力资本投资形式，易把购买设备混进投资形式。"
+    },
+    {
+     "n": "1.2",
+     "t": "人力资源的性质、数量构成与劳动者素质",
+     "f": "书面：人力资源具有能动性、时效性、增值性、可变性、社会性等性质，“独占性”不属于其性质。现实人力资源数量按学习通口径=适龄就业人口+未成年就业人口+老年就业人口，不包括失业人口。劳动者素质包括体能素质、智能素质和非智力素质。",
+     "p": "通俗：人有主观能动性，会学习会跳槽，放久了不用会贬值，也会受社会关系影响；算“现实能干活的人”时，把已经在岗的适龄、未成年和老年就业人口加起来，失业人口不在这个口径里。",
+     "x": "选择题常考“不属于人力资源性质”和现实人力资源数量口径，失业人口是高频干扰项。"
+    },
+    {
+     "n": "1.3",
+     "t": "人力资源管理的发展阶段",
+     "f": "书面：人力资源管理发展大体经历萌芽阶段、反省阶段（人际关系时代）、发展阶段和战略人力资源管理阶段。霍桑实验推动管理从“经济人”假设转向关注人的社会心理需求，属于反省阶段（人际关系时代）。战略人力资源管理强调人力资源管理与企业战略相匹配，把员工作为竞争优势来源。",
+     "p": "通俗：以前只把人当机器附件（萌芽），霍桑实验发现“人不是只认钱”，于是开始研究人际关系（反省），再往后培训、绩效、薪酬等模块成体系（发展），最后HR要跟公司战略一起走（战略）。",
+     "x": "选择题常把霍桑实验放到反省阶段，易误选萌芽或战略阶段。"
+    },
+    {
+     "n": "1.4",
+     "t": "人事管理与人力资源管理的区别",
+     "f": "书面：二者区别主要看：理念上，人事管理视员工为成本负担，人力资源管理视员工为第一资源；中心上，人事管理以事为中心，人力资源管理以人为中心；层次上，人事管理偏执行层，人力资源管理上升到战略层；内容上，人事管理偏档案、考勤等事务，人力资源管理覆盖规划、招聘、培训、绩效、薪酬、员工关系等全模块；开发方式上，人事管理重使用轻开发，人力资源管理重视培训开发；部门性质上，人事部门偏成本中心，人力资源部门强调效益部门。",
+     "p": "通俗：老式人事像“管考勤、存档案、算工资”的后勤，新式HR像“帮公司找人、育人、激励人、留住人”的业务伙伴。",
+     "x": "简答题高频题，选择题也可能考“理念、中心、层次、部门性质”的对应关系。"
+    },
+    {
+     "n": "1.5",
+     "t": "四大基础功能、基本职能与管理四大职能",
+     "f": "书面：人力资源管理四大基础功能是吸纳、维持、开发、激励，其中吸纳是基础，激励是核心。人力资源管理基本职能包括人力资源规划、职位分析与胜任素质模型、招聘与配置、培训与开发、绩效管理、薪酬福利管理、员工关系管理等。管理四大基本职能是计划、组织、领导、控制，不能与人力资源管理四大基础功能混淆。",
+     "p": "通俗：HR先要把人“招进来”（吸纳），再让人“留得住”（维持），还要让人“变得更强”（开发），最后让人“愿意干”（激励）；而计划、组织、领导、控制是所以管理者都要会的事，不是HR专属四功能。",
+     "x": "选择题常把“计划、组织、领导、控制”混入HR四大基础功能，也常考“吸纳是基础、激励是核心”。"
+    },
+    {
+     "n": "1.6",
+     "t": "六大模块与战略人力资源管理",
+     "f": "书面：人力资源管理六大模块通常包括人力资源规划、招聘与配置、培训与开发、绩效管理、薪酬福利管理、员工关系管理。战略人力资源管理要求把上述模块与组织战略相衔接，通过人力资源规划、人才队伍建设和制度设计支撑战略目标。",
+     "p": "通俗：六大模块就是HR的“六件套”：先规划要多少人，再招聘配置，接着培训开发，平时做绩效，发薪酬福利，最后处理员工关系；战略HR不是等业务缺人才急招，而是先看公司明年要干什么，提前把人备好。",
+     "x": "选择题常考六大模块名称，老师批语强调“人力资源战略”，要能和战略层、提前储备人才联系起来。"
+    }
+   ],
+   "quiz": [
+    {
+     "tp": "single",
+     "src": "第1章 · 选择",
+     "q": "现代意义上的“人力资源”概念通常被认为由谁在哪部著作中提出？",
+     "o": [
+      "约翰·康芒斯在20世纪初提出",
+      "彼得·德鲁克在1954年《管理实践》中提出",
+      "西奥多·舒尔茨在20世纪60年代提出",
+      "哈比森在20世纪70年代提出"
+     ],
+     "a": "B",
+     "ex": "德鲁克1954年《管理实践》是常考提出点。康芒斯、舒尔茨、哈比森是相关人物，但不能把“现代人力资源概念提出权”混给他们；舒尔茨主要与人力资本理论相关。 对应知识点：1.1 人力资源与人力资本概念"
+    },
+    {
+     "tp": "single",
+     "src": "第1章 · 选择",
+     "q": "下列哪一项不属于人力资源的性质？",
+     "o": [
+      "能动性",
+      "时效性",
+      "增值性",
+      "独占性"
+     ],
+     "a": "D",
+     "ex": "人力资源有能动性、时效性、增值性、可变性、社会性；“独占性”不是教材概括的性质。人不是设备，不能被某单位永久独占，会流动。 对应知识点：1.2 人力资源的性质"
+    },
+    {
+     "tp": "single",
+     "src": "第1章 · 选择",
+     "q": "霍桑实验所体现的“重视人际关系和社会心理需求”的管理思想，通常归入人力资源管理发展的哪一个阶段？",
+     "o": [
+      "萌芽阶段",
+      "发展阶段",
+      "反省阶段（人际关系时代）",
+      "战略人力资源管理阶段"
+     ],
+     "a": "C",
+     "ex": "霍桑实验发现工人不是只认钱，还有社会心理需要，推动人际关系研究，属于反省阶段；不是萌芽，也不是战略阶段。 对应知识点：1.3 人力资源管理的发展阶段"
+    },
+    {
+     "tp": "single",
+     "src": "第1章 · 选择",
+     "q": "按本章学习通口径，现实人力资源数量等于下列哪一组人口之和？",
+     "o": [
+      "适龄就业人口+未成年就业人口+老年就业人口",
+      "适龄就业人口+失业人口+老年就业人口",
+      "未成年就业人口+失业人口+老年就业人口",
+      "适龄就业人口+未成年就业人口+失业人口"
+     ],
+     "a": "A",
+     "ex": "老师作业口径强调现实人力资源数量由已在就业的适龄、未成年和老年就业人口构成，不含失业人口；失业人口属于有劳动能力但未就业，不要混入现实口径。 对应知识点：1.2 人力资源数量构成"
+    },
+    {
+     "tp": "single",
+     "src": "第1章 · 选择",
+     "q": "关于人力资源管理四大基础功能与六大模块，下列说法正确的是？",
+     "o": [
+      "四大基础功能是计划、组织、领导、控制",
+      "六大模块包括人力资源规划、招聘与配置、培训与开发、绩效管理、薪酬福利管理、员工关系管理",
+      "四大基础功能中，激励是基础，吸纳是核心",
+      "六大模块不包括员工关系管理，员工关系属于行政后勤"
+     ],
+     "a": "B",
+     "ex": "B就是六大模块的标准表述。A把管理四大基本职能当成HR四大基础功能；C说反了，吸纳是基础、激励是核心；D错，员工关系管理是六大模块之一。 对应知识点：1.5、1.6 功能与模块"
+    },
+    {
+     "tp": "short",
+     "src": "第1章 · 简答",
+     "q": "简述传统人事管理与现代人力资源管理的主要区别。",
+     "a": "①理念：人事管理视员工为成本负担，人力资源管理视员工为第一资源；②中心：人事管理以事为中心，人力资源管理以人为中心；③层次：人事管理偏执行层，人力资源管理上升到战略层；④内容：人事管理偏档案、考勤、工资等事务，人力资源管理覆盖规划、招聘、培训、绩效、薪酬、员工关系等模块；⑤开发方式：人事管理重使用轻开发，人力资源管理重视培训开发；⑥部门性质：人事部门偏成本中心，人力资源部门强调效益部门。",
+     "ex": "答题步骤：1. 先点明二者不是简单改名字，而是管理理念、中心、层次、内容、开发方式和部门性质不同。<br>2. 按“理念—中心—层次”回答：成本负担 vs 第一资源；以事为中心 vs 以人为中心；执行层 vs 战略层。<br>3. 再补“内容—开发—部门性质”：档案考勤等事务 vs 全模块；重使用轻开发 vs 重视培训开发；成本中心 vs 效益部门。<br>4. 最后用一句话收束：现代HRM把员工作为第一资源，强调战略匹配和开发激励。"
+    }
+   ]
+  },
+  {
+   "title": "人力资源战略与规划",
+   "pts": [
+    {
+     "n": "2.1",
+     "t": "人力资源战略与企业战略的关系",
+     "f": "书面：人力资源战略是企业为实现战略目标，对人力资源开发与管理所作的长远性、全局性谋划。它与企业战略是相互依存、动态匹配的关系：企业战略决定人力资源战略的方向和重点，人力资源战略支撑企业战略实施；同时，人力资源战略通过人才供给、组织能力和文化塑造反作用于企业战略，影响战略能否落地或调整。",
+     "p": "通俗：企业战略是“公司要去哪儿”，人力资源战略是“人怎么配、怎么练、怎么留，才能到那儿”。不是人力资源部自己写一份招聘计划就完了；公司要攻新市场，人力资源就要提前储备人才，人才不够还可能反过来让公司调整打法。",
+     "x": "选择题常考二者关系，简答题可要求说明支撑作用与反作用。"
+    },
+    {
+     "n": "2.2",
+     "t": "人力资源规划的含义与内容",
+     "f": "书面：人力资源规划是根据企业战略目标和内外部环境，预测未来人力资源需求与供给，制定供需平衡措施和相应政策的过程。内容一般包括人力资源总体规划（目标、原则、总政策）和业务计划（人员补充、培训开发、人员调配、晋升继任、薪酬激励、劳动关系等），并关注数量、质量、结构和层次。",
+     "p": "通俗：人力资源规划就是给公司做人力的“中长期账本”：未来要多少人、要什么样的人、现在有多少、缺口怎么补、多出来的人怎么办。比如开新店前先算需要几个店长、几个店员，是内部提拔还是外部招聘。",
+     "x": "选择题可考规划内容构成；简答题常与步骤结合考。"
+    },
+    {
+     "n": "2.3",
+     "t": "人力资源规划的步骤",
+     "f": "书面：人力资源规划一般包括：收集信息并分析内外环境；明确企业战略与人力资源规划目标；预测人力资源需求；预测人力资源供给；进行供需平衡并编制人力资源规划；实施规划并进行控制、评估与调整。",
+     "p": "通俗：先看清家底和外部行情，再定目标；然后算“需要多少人”和“能有多少人”，两边一对比，缺就补、多就减、结构不对就调；最后做成计划并跟踪，发现算错了就改。像办社团招新：先看社团目标和预算，再估需要几名干事、现有老成员多少，最后决定招几个人、怎么培养。",
+     "x": "简答题高频，注意步骤顺序和“控制评估”不能漏。"
+    },
+    {
+     "n": "2.4",
+     "t": "人力需求预测",
+     "f": "书面：人力需求预测是依据企业战略、业务量、技术变化和组织效率等因素，估计未来某一时期所需人力资源的数量、质量和结构。方法分定性（管理者经验判断、德尔菲法、头脑风暴等）和定量（趋势分析法、比率分析法、回归分析法、工作负荷法等）。",
+     "p": "通俗：需求预测就是算“未来活儿有多少，需要多少人干”。定性像老店长凭经验拍板、专家匿名几轮意见；定量像看过去销售额和人数的比例，或者按每人每天能接待多少顾客来算。比如奶茶店预计一天卖1000杯，每人每小时做50杯，就要倒推需要几个员工。",
+     "x": "选择题常考方法归类：德尔菲属定性，比率、趋势、回归属定量。"
+    },
+    {
+     "n": "2.5",
+     "t": "人力供给预测",
+     "f": "书面：人力供给预测包括内部供给预测和外部供给预测。内部供给预测常用技能清单、人员替换图、马尔可夫分析法等，评估现有员工晋升、调动、退休、离职后的可供人数；外部供给预测需分析劳动力市场、高校毕业生、竞争对手、政策法规和地区吸引力等因素。",
+     "p": "通俗：供给预测就是算“到时候手头能有多少人可用”。内部看现有员工谁能接班、谁要退休、谁可能离职；外部看招聘市场上好不好招人。像球队排阵容：先看替补席谁能顶上，再看转会市场能不能买到人。",
+     "x": "选择题常考技能清单、人员替换图属于内部供给预测。"
+    },
+    {
+     "n": "2.6",
+     "t": "供需平衡措施",
+     "f": "书面：供需平衡是根据需求预测与供给预测的比较结果采取措施。供不应求时，可外部招聘、内部晋升与调配、培训提高技能、加班或提高效率、返聘、外包等；供大于求时，可减少招聘、自然减员、缩短工时、工作分享、降薪、转岗培训、裁员等；结构性失衡时，应通过培训、岗位调整和职业发展实现人岗匹配。",
+     "p": "通俗：人不够就想办法“补人、提效、借人”；人多了就“少招、自然消化、转岗、最后才裁员”；不是简单一句“缺人就招，多就裁”，还要看结构对不对。比如公司老员工多但不会数字化，不能只裁人，也要培训转岗。",
+     "x": "选择题常考情景判断；简答题可考供大于求和供不应求的对策。"
+    }
+   ],
+   "quiz": [
+    {
+     "tp": "single",
+     "src": "第2章 · 选择",
+     "q": "关于人力资源战略与企业战略的关系，下列表述正确的是（ ）。",
+     "o": [
+      "人力资源战略完全独立于企业战略，可以自行决定方向",
+      "企业战略决定人力资源战略，人力资源战略只能被动执行",
+      "人力资源战略既要服从企业战略，又可通过人才供给反作用于企业战略",
+      "人力资源战略就是招聘计划，不涉及培训和留人"
+     ],
+     "a": "C",
+     "ex": "人力资源战略要支撑企业战略，但不是完全被动，它通过人才供给、组织能力等反作用于企业战略。A错在“完全独立”，B错在“只能被动”，D把人力资源战略缩成招聘计划，太窄。 对应知识点：2.1 人力资源战略与企业战略的关系"
+    },
+    {
+     "tp": "single",
+     "src": "第2章 · 选择",
+     "q": "在人力资源规划步骤中，紧接在人力资源需求预测和供给预测之后进行的是（ ）。",
+     "o": [
+      "进行供需平衡并编制人力资源规划",
+      "收集信息并分析内外环境",
+      "明确企业战略与人力资源规划目标",
+      "实施规划并进行控制、评估与调整"
+     ],
+     "a": "A",
+     "ex": "先预测需求和供给，再比较两边并做平衡、编计划；环境分析和定目标是前面的事，实施控制评估是后面的事。顺序不能乱。 对应知识点：2.3 人力资源规划的步骤"
+    },
+    {
+     "tp": "single",
+     "src": "第2章 · 选择",
+     "q": "下列方法中，属于人力资源需求定量预测方法的是（ ）。",
+     "o": [
+      "德尔菲法",
+      "管理者经验判断法",
+      "头脑风暴法",
+      "比率分析法"
+     ],
+     "a": "D",
+     "ex": "比率分析法用业务量与人员数量的比例关系来推算需求，属于定量方法。德尔菲法、经验判断、头脑风暴都靠人的判断，属于定性预测。 对应知识点：2.4 人力需求预测"
+    },
+    {
+     "tp": "single",
+     "src": "第2章 · 选择",
+     "q": "企业建立技能清单和人员替换图，主要用于（ ）。",
+     "o": [
+      "外部劳动力市场供给预测",
+      "内部人力资源供给预测",
+      "人力资源需求预测",
+      "薪酬水平市场调查"
+     ],
+     "a": "B",
+     "ex": "技能清单和人员替换图都是看企业内部现有员工会什么、谁能接谁的班，所以是内部供给预测。外部供给要看劳动力市场和毕业生情况；需求预测是算需要多少人；薪酬调查是薪酬管理的事。 对应知识点：2.5 人力供给预测"
+    },
+    {
+     "tp": "single",
+     "src": "第2章 · 选择",
+     "q": "某公司未来人员需求小于内部供给，出现供大于求。下列措施中较合适的是（ ）。",
+     "o": [
+      "大量进行外部招聘",
+      "让员工长期加班以消化人力",
+      "自然减员、减少招聘并组织转岗培训",
+      "提高招聘门槛并扩大编制"
+     ],
+     "a": "C",
+     "ex": "人多了就不该再大量招人或扩大编制，长期加班也不合理。自然减员、少招、转岗培训属于较温和的供大于求平衡措施；A、B、D都会让人力更多或成本更高。 对应知识点：2.6 供需平衡措施"
+    },
+    {
+     "tp": "short",
+     "src": "第2章 · 简答",
+     "q": "试述人力资源战略与企业战略的关系，并简述人力资源规划的主要步骤。",
+     "a": "关系要点：企业战略是方向，人力资源战略服从并支撑企业战略；人力资源战略不是被动执行，它通过人才储备、能力建设和文化塑造影响战略落地，二者应动态匹配。规划步骤要点：收集信息分析内外环境；明确企业战略与人力资源规划目标；预测人力资源需求；预测人力资源供给；进行供需平衡并编制人力资源规划；实施规划并进行控制、评估与调整。",
+     "ex": "答题步骤：1. 先界定人力资源战略：它是企业为实现战略目标，对人力资源开发与管理所作的长远性、全局性谋划。<br>2. 说明二者关系：企业战略决定人力资源战略的方向和重点；人力资源战略支撑企业战略实施，并通过人才供给和组织能力反作用于企业战略。<br>3. 概括人力资源规划内容：包括总体规划以及人员补充、培训开发、调配晋升、薪酬激励等业务计划。<br>4. 按顺序写出规划步骤：环境分析—明确战略与目标—需求预测—供给预测—供需平衡并编制规划—实施控制评估。<br>5. 收尾强调规划不是一次性的，要根据实施效果动态调整。"
+    }
+   ]
+  },
+  {
+   "title": "工作分析与胜任素质模型",
+   "pts": [
+    {
+     "n": "3.1",
+     "t": "工作分析的概念与作用",
+     "f": "书面：工作分析又称职位分析，是系统收集、整理和分析有关工作或职位的信息，明确该职位的工作任务、职责权限、工作关系、工作环境以及任职资格的过程，其成果通常表现为职位说明书。工作分析是人力资源管理的基础性工作，为人力资源规划、招聘配置、培训开发、绩效管理、薪酬福利和员工关系管理等提供依据。",
+     "p": "通俗：就是给一个岗位做“体检”和“画像”，弄清楚这个岗位到底干什么、需要什么人、怎么考核、值多少钱。比如奶茶店招店员，先要列清楚点单、制作、清洁分别谁负责，需要不需要健康证，这就是工作分析。",
+     "x": "选择题常考概念、作用或成果；简答题可问工作分析的作用。"
+    },
+    {
+     "n": "3.2",
+     "t": "工作分析的常用方法",
+     "f": "书面：观察法是由分析人员到工作现场观察并记录任职者的工作行为、动作、环境和时间等信息，适用于重复性较强、外显动作明显的岗位。访谈法是通过与任职者、主管等相关人员交谈获取职位信息，适用于各类岗位，尤其适合脑力劳动和管理岗位。问卷法是以结构化问卷收集任职者对工作内容、职责和任职资格等的描述，覆盖面广、便于量化，但受填写质量和理解偏差影响。工作日志法是由任职者按时间顺序记录一定时期内的工作活动，信息较详细，适用于周期性或临时性工作，但记录负担重且可能失真。",
+     "p": "通俗：观察法是“我就站旁边看你干”；访谈法是“我找你聊，问你每天干啥”；问卷法是“发张表你填”；日志法是“你自己每天写工作日记”。比如研究流水线工人用观察法，研究部门经理更多用访谈法。",
+     "x": "选择题常给情境让选方法；简答题可比较四种方法的适用情形和优缺点。"
+    },
+    {
+     "n": "3.3",
+     "t": "职位说明书",
+     "f": "书面：职位说明书是工作分析的重要成果，通常包括职位标识、职位概要、工作职责、工作权限、工作关系、绩效标准、工作条件以及任职资格等内容；任职资格主要说明从事该职位所需的知识、技能、经验、能力和其他条件。",
+     "p": "通俗：职位说明书就像岗位的“身份证+使用说明”，既写清楚这个岗位要干什么，也写清楚招什么人合适。比如招聘新媒体运营，说明书会写负责公众号选题和排版，要求会写文案、懂排版软件。",
+     "x": "选择题常考职位说明书的构成，尤其是任职资格与工作职责的区别；简答题可问职位说明书包括哪些内容。"
+    },
+    {
+     "n": "3.4",
+     "t": "胜任素质与冰山模型",
+     "f": "书面：胜任素质是指能够将高绩效者与一般绩效者区分开来的个体特征，通常包括知识、技能、社会角色、自我概念、特质和动机等。冰山模型把胜任素质分为水面以上和水面以下两部分：知识和技能位于水面以上，较易观察和培养；社会角色、自我概念、特质和动机位于水面以下，较难观察和改变，但对高绩效具有深层影响。",
+     "p": "通俗：冰山模型就是提醒我们，招聘不能只看证书、学历和会不会操作软件这些“水面上”的东西，还要看责任心、成就动机、抗压性这些“水面下”的东西。比如两个人都会用Excel，但一个人主动较真、遇到问题追到底，长期绩效可能更好。",
+     "x": "选择题常考水上/水下要素归类；简答题可问冰山模型内容及其对招聘选拔的启示。"
+    },
+    {
+     "n": "3.5",
+     "t": "洋葱模型与胜任素质模型的应用",
+     "f": "书面：洋葱模型通常被视为对冰山模型的修订，它由外层到内层层层包裹，最外层是知识和技能，中间层包括社会角色、自我概念、态度和价值观等，核心层是特质和动机；越往内层越难以观察、培养和改变。胜任素质模型是针对特定职位或职位族建立的胜任素质组合及行为标准，可用于招聘选拔、培训开发、绩效管理和继任计划等人力资源管理活动。",
+     "p": "通俗：洋葱模型像剥洋葱，外面一层是“我会什么”，往里是“我怎么看自己和别人”，最里面是“我是什么样的人、为什么愿意干”。企业建胜任素质模型，就是先把某个岗位真正需要的关键素质列出来，再用它来选人、育人和考核。",
+     "x": "选择题常考洋葱模型的层次顺序和与冰山模型的关系；简答题可问胜任素质模型在招聘或培训中的应用。"
+    }
+   ],
+   "quiz": [
+    {
+     "tp": "single",
+     "src": "第3章 · 选择",
+     "q": "下列关于工作分析的说法，正确的是（ ）。",
+     "o": [
+      "工作分析只服务于员工招聘，与其他人力资源管理职能无关",
+      "工作分析的核心任务是确定组织的战略目标",
+      "工作分析是系统收集职位信息、明确职责和任职资格的基础性活动",
+      "工作分析就是编写职位说明书，两者完全等同"
+     ],
+     "a": "C",
+     "ex": "C正确：工作分析是基础性活动，成果之一是职位说明书。A错，工作分析还为培训、绩效、薪酬等提供依据；B错，确定战略目标是战略管理的事；D错，职位说明书只是工作分析的成果之一，不是工作分析本身。 对应知识点：3.1 工作分析的概念与作用"
+    },
+    {
+     "tp": "single",
+     "src": "第3章 · 选择",
+     "q": "某连锁餐厅要客观了解后厨配菜员每天的操作步骤、动作和时间安排，最适宜采用的方法是（ ）。",
+     "o": [
+      "问卷法",
+      "工作日志法",
+      "访谈法",
+      "观察法"
+     ],
+     "a": "D",
+     "ex": "D正确：配菜员工作重复、动作外显，观察法能直接记录操作步骤和动作。A问卷法适合大范围收集但不够直观；B日志法由任职者自己记，可能漏记或失真；C访谈法适合了解经验和想法，但对动作细节不如现场观察直接。 对应知识点：3.2 工作分析方法"
+    },
+    {
+     "tp": "single",
+     "src": "第3章 · 选择",
+     "q": "职位说明书中的“任职资格”主要说明（ ）。",
+     "o": [
+      "岗位的工作职责和权限",
+      "从事该岗位所需的知识、技能、经验、能力等条件",
+      "岗位的绩效工资和奖金标准",
+      "组织未来的战略目标和经营计划"
+     ],
+     "a": "B",
+     "ex": "B正确：任职资格回答“什么样的人能干这个岗位”。A是工作职责和权限，不是任职资格；C属于薪酬制度；D属于战略规划。 对应知识点：3.3 职位说明书"
+    },
+    {
+     "tp": "single",
+     "src": "第3章 · 选择",
+     "q": "按照胜任素质冰山模型，下列属于水面以下、较难观察和培养的要素是（ ）。",
+     "o": [
+      "知识",
+      "技能",
+      "动机与特质",
+      "学历证书"
+     ],
+     "a": "C",
+     "ex": "C正确：冰山模型把动机、特质、自我概念、社会角色放在水下，较难观察和改变。A知识和B技能在水上，较易观察和培养；D学历证书只是知识技能的一种凭证，也在水上层。 对应知识点：3.4 冰山模型"
+    },
+    {
+     "tp": "single",
+     "src": "第3章 · 选择",
+     "q": "关于胜任素质洋葱模型，下列表述正确的是（ ）。",
+     "o": [
+      "从外层到内层，要素越来越难以观察和改变，核心层是动机和特质",
+      "最外层是动机和特质，最容易观察",
+      "洋葱模型只包括知识和技能两类素质",
+      "洋葱模型与冰山模型没有任何关系"
+     ],
+     "a": "A",
+     "ex": "A正确：洋葱模型由外到内层层深入，外层是知识技能，核心是动机特质，越往里越难改变。B把层次说反了；C把模型范围说窄了；D错，洋葱模型通常被视为对冰山模型的修订和发展。 对应知识点：3.5 洋葱模型"
+    },
+    {
+     "tp": "short",
+     "src": "第3章 · 简答",
+     "q": "简述工作分析的常用方法，并说明各自适用情形或优缺点。",
+     "a": "工作分析常用方法包括：①观察法，分析人员到现场观察记录工作行为、动作和环境，适用于重复性强、外显动作明显的岗位，难以观察脑力劳动；②访谈法，通过与任职者和主管交谈获取信息，适用于各类岗位，尤其管理岗位和脑力劳动，但需访谈技巧，避免主观；③问卷法，用结构化问卷收集信息，覆盖面广、成本较低、便于量化，但受填写质量和理解偏差影响；④工作日志法，由任职者按时间顺序记录工作活动，信息详细，适用于周期性或临时性工作，但记录负担重、可能失真。实际中常根据岗位特点综合使用。",
+     "ex": "答题步骤：1. 先点明工作分析是收集职位信息、明确职责和任职资格的基础性活动。<br>2. 观察法：说明定义、适用重复性外显动作岗位及局限。<br>3. 访谈法：说明定义、适用各类岗位尤其管理/脑力岗位及注意点。<br>4. 问卷法：说明定义、覆盖面广成本低及填写质量问题。<br>5. 工作日志法：说明定义、信息详细及记录负担和失真问题，最后强调综合选用。"
+    }
+   ]
+  },
+  {
+   "title": "员工招聘与配置",
+   "pts": [
+    {
+     "n": "4.1",
+     "t": "招聘与配置的含义及基本程序",
+     "f": "书面：员工招聘是组织根据人力资源规划和工作分析的要求，通过一定渠道吸引候选人，并对其进行科学甄选、录用和评估的过程；人员配置是把合适的人安排到合适岗位上，实现人岗匹配。招聘的基本程序一般包括招募、甄选、录用和评估。",
+     "p": "通俗：招聘像“找对象”：先弄清自己要什么样的人（工作分析），再发“征婚启事”（招募），见面筛选（甄选），确定关系（录用），最后复盘这次找得怎么样（评估）。",
+     "x": "选择题常考招聘程序的先后顺序；简答题可用“招募—甄选—录用—评估”作答题框架。"
+    },
+    {
+     "n": "4.2",
+     "t": "招聘渠道：内部招聘与外部招聘",
+     "f": "书面：内部招聘包括内部晋升、岗位轮换、内部竞聘、员工推荐等方式，优点是成本较低、员工熟悉组织、上手较快、风险较小，并能激励内部员工；缺点是来源有限、容易“近亲繁殖”、可能引发内部矛盾。外部招聘包括校园招聘、网络招聘、人才市场、猎头、广告等方式，优点是来源广、可带来新思想新方法、有助于树立组织形象、缓和内部竞争；缺点是成本较高、适应期较长、决策风险较大，并可能打击内部员工积极性。",
+     "p": "通俗：内部招聘像“公司内部提拔”，知根知底但容易圈子化；外部招聘像“空降兵”，能带来新打法但磨合慢、成本高。",
+     "x": "选择题常考内外部招聘优点和缺点的对应关系；简答题常考两者比较及如何选择。"
+    },
+    {
+     "n": "4.3",
+     "t": "甄选方法与测评中心",
+     "f": "书面：甄选方法主要包括简历筛选、笔试、面试、测评中心（又称评价中心技术）、背景调查和体检等。测评中心是多种情境模拟测评方法的组合，常用于评估管理潜能和胜任素质，包括无领导小组讨论、公文筐测验、角色扮演、管理游戏、演讲等。",
+     "p": "通俗：简历像“自我介绍广告”，笔试像“期末考试”，面试像“当面聊”，测评中心像“模拟上班一天”看真本事，比如让应聘主管的人现场处理一堆积压公文。",
+     "x": "选择题常考测评中心包括哪些方法、不包括哪些方法，以及不同甄选方法的适用场景。"
+    },
+    {
+     "n": "4.4",
+     "t": "面试类型与面试技巧",
+     "f": "书面：面试按结构化程度可分为结构化面试、半结构化面试和非结构化面试；按内容可分为行为面试、情景面试、压力面试等。行为面试基于“过去行为预测未来行为”，常用STAR法追问情境、任务、行动和结果；面试官应提前准备问题、多问行为事例、追问细节，并注意避免首因效应、晕轮效应等面试偏差。",
+     "p": "通俗：行为面试就是“别只说我会，举一个你真干过的例子”；STAR就是问清“当时什么情况、你负责什么、你怎么做、结果怎样”。",
+     "x": "选择题常考行为面试与情景面试的区别、结构化面试的特点和面试偏差；简答题可考面试技巧。"
+    },
+    {
+     "n": "4.5",
+     "t": "人岗匹配与人员配置",
+     "f": "书面：人岗匹配是指员工的知识、能力、性格、兴趣与岗位职责、任职资格及组织环境相适应。人员配置应遵循能级对应、群体相容、动态调整、效率优先等原则，既要考虑个人能否胜任岗位，也要考虑团队成员之间能否互补协作。",
+     "p": "通俗：不是找“最牛的人”，而是找“最适合这个岗位的人”；配团队像组队打游戏，个人强还要位置互补、性格合得来。",
+     "x": "选择题常考能级对应、群体相容、动态调整等原则的辨析；简答题可考人岗匹配和人员配置原则。"
+    }
+   ],
+   "quiz": [
+    {
+     "tp": "single",
+     "src": "第4章 · 选择",
+     "q": "某公司急需补充一名熟悉公司流程的项目主管，并希望借此激励内部员工，优先采用的招聘渠道应是（ ）。",
+     "o": [
+      "猎头招聘",
+      "内部招聘",
+      "校园招聘",
+      "网络招聘"
+     ],
+     "a": "B",
+     "ex": "题干强调“熟悉公司流程”和“激励内部员工”，这正是内部招聘的优点：知根知底、上手快、能激励员工。猎头、校园招聘、网络招聘都属于外部招聘，不能直接体现内部激励。 对应知识点：4.2 招聘渠道：内部招聘与外部招聘"
+    },
+    {
+     "tp": "single",
+     "src": "第4章 · 选择",
+     "q": "下列属于外部招聘缺点的是（ ）。",
+     "o": [
+      "来源广、选择余地大",
+      "可带来新思想新方法",
+      "可能打击内部员工积极性",
+      "有助于树立企业形象"
+     ],
+     "a": "C",
+     "ex": "外部招聘能扩大来源、带来新思想、树立形象，但缺点是成本较高、适应期长、决策风险大，还可能让内部员工觉得晋升无望而受打击。A、B、D都是外部招聘的优点。 对应知识点：4.2 招聘渠道：内部招聘与外部招聘"
+    },
+    {
+     "tp": "single",
+     "src": "第4章 · 选择",
+     "q": "下列不属于评价中心（测评中心）常用方法的是（ ）。",
+     "o": [
+      "无领导小组讨论",
+      "公文筐测验",
+      "角色扮演",
+      "背景调查"
+     ],
+     "a": "D",
+     "ex": "评价中心强调情境模拟，常见有无领导小组讨论、公文筐测验、角色扮演、管理游戏等。背景调查是核实候选人过往信息的甄选手段，不属于评价中心的情境模拟方法。 对应知识点：4.3 甄选方法与测评中心"
+    },
+    {
+     "tp": "single",
+     "src": "第4章 · 选择",
+     "q": "下列最符合行为面试典型提问方式的是（ ）。",
+     "o": [
+      "请举一个你过去说服同事接受你方案的例子",
+      "如果你遇到客户投诉会怎么处理",
+      "你如何看待加班",
+      "请介绍一下你的家庭情况"
+     ],
+     "a": "A",
+     "ex": "行为面试相信“过去行为预测未来行为”，所以会让候选人举过去真实经历的例子。B是假设情景，属于情景面试；C是态度类问题；D与岗位能力关系不大。 对应知识点：4.4 面试类型与面试技巧"
+    },
+    {
+     "tp": "single",
+     "src": "第4章 · 选择",
+     "q": "某部门配置人员时，既看员工能力是否胜任岗位，又看成员性格是否互补，这主要体现了人员配置的（ ）。",
+     "o": [
+      "能级对应原则",
+      "动态调整原则",
+      "群体相容原则",
+      "效率优先原则"
+     ],
+     "a": "C",
+     "ex": "群体相容原则强调团队成员之间要能互补协作，不能只看单个人能不能干。能级对应强调能力与岗位层级对应；动态调整强调根据变化调整人员；效率优先强调配置要讲效率。 对应知识点：4.5 人岗匹配与人员配置"
+    },
+    {
+     "tp": "short",
+     "src": "第4章 · 简答",
+     "q": "简述内部招聘与外部招聘的优缺点，并说明企业应如何选择招聘渠道。",
+     "a": "内部招聘：优点是成本较低、员工熟悉组织、上手较快、风险较小，并能激励内部员工；缺点是来源有限、容易近亲繁殖、可能引发内部矛盾。外部招聘：优点是来源广、可带来新思想新方法、有助于树立组织形象、缓和内部竞争；缺点是成本较高、适应期较长、决策风险较大，并可能打击内部员工积极性。选择时应综合考虑岗位层次与性质、招聘紧急程度、成本、内部人才储备、外部市场状况和组织战略文化；一般可采取内部晋升与外部引才相结合的方式，做到扬长避短。",
+     "ex": "答题步骤：1. 先点明招聘渠道分为内部招聘和外部招聘，两者各有优缺点。<br>2. 列内部招聘的优点：成本较低、熟悉组织、上手较快、风险较小、能激励内部员工；缺点：来源有限、容易近亲繁殖、可能引发内部矛盾。<br>3. 列外部招聘的优点：来源广、带来新思想新方法、树立组织形象、缓和内部竞争；缺点：成本较高、适应期较长、决策风险较大、可能打击内部员工积极性。<br>4. 说明选择依据：岗位层次与性质、招聘紧急程度、招聘成本、内部人才储备、外部劳动力市场状况、组织战略与文化等。<br>5. 最后得出结论：没有绝对好坏，应内部选拔与外部引才相结合，扬长避短。"
+    }
+   ]
+  },
+  {
+   "title": "培训与开发",
+   "pts": [
+    {
+     "n": "5.1",
+     "t": "培训与开发的内涵及区别",
+     "f": "书面：培训（Training）是指组织有计划地对员工进行知识、技能、态度等方面的培养和训练，使其胜任当前岗位工作的活动；开发（Development）是指组织着眼于未来发展，对员工潜能进行挖掘和培养，为其承担更复杂工作或更高层级职位做准备的活动。二者合称培训与开发，是人力资源管理“开发”职能的核心内容，也是人力资本投资的主要形式之一。",
+     "p": "通俗：培训像“补课”，把手上的活干好，比如新员工入职学报销流程、学客服话术；开发像“提前学”，为了以后能当主管、带团队而学管理。一个解决“现在会不会”，一个解决“将来行不行”。",
+     "x": "选择题常考二者区别：培训立足当前岗位、开发着眼未来发展；开发对象更多是管理者和骨干。"
+    },
+    {
+     "n": "5.2",
+     "t": "培训需求分析",
+     "f": "书面：培训需求分析是确定是否需要培训、谁需要培训、需要什么培训的过程，是培训流程的起点。通常分为三个层次：①组织分析——分析组织战略、目标、资源与内外部环境，确定组织中哪些部门、哪些业务领域需要培训；②任务分析——依据岗位说明书、工作规范与绩效标准，确定某一岗位应掌握的知识、技能和态度；③人员分析——比较员工实际绩效与岗位标准之间的差距，确定谁需要培训和需要何种培训。常用方法包括访谈法、问卷调查法、观察法、绩效分析法、关键事件法等。",
+     "p": "通俗：组织分析是老板层面的问题——“公司明年要转做线上业务，那电商部门得先学”；任务分析是岗位层面的问题——“这个岗位的说明书要求会做数据报表”；人员分析是个人层面的问题——“小张的报表做得不对，得给他补一课”。三层是从“哪里”到“什么”再到“谁”的漏斗。",
+     "x": "选择题给情境判断属于哪个层次；简答题常要求答出三层次及其内容。"
+    },
+    {
+     "n": "5.3",
+     "t": "培训计划与实施",
+     "f": "书面：培训计划是在需求分析基础上形成的行动方案，主要内容包括培训目标、培训对象、培训内容与课程、培训方式方法、培训师资、时间与地点、经费预算、考核与评估安排等。培训计划的制定要服从组织战略和人力资源规划，做到目标明确、对象准确、内容对口、成本可控。培训实施的基本流程为：培训需求分析→制定培训计划→组织实施→培训效果评估→反馈与改进，构成一个持续循环。",
+     "p": "通俗：就是写清楚“培训谁、培训什么、谁来教、什么时候在哪儿、花多少钱、怎么验收”。跟办一场活动一样，先定需求再定预算，然后执行，最后复盘，复盘结果又变成下一轮的需求。",
+     "x": "选择题可能问培训计划应服从什么（组织战略与人力资源规划）；简答题可作为流程题的一环。"
+    },
+    {
+     "n": "5.4",
+     "t": "培训方法及其适用情境",
+     "f": "书面：①讲授法——培训师系统讲解，适合知识性、理论性内容的大规模传授，效率高、成本低，但互动少、学员参与度低；②案例分析法——围绕真实或仿真案例组织学员讨论分析，培养其分析判断与决策能力，适合管理培训；③角色扮演法——设置模拟情境让学员扮演特定角色进行演练并事后反思，训练人际沟通、服务、销售、面试等技能，能促进换位思考；④行动学习法——围绕组织的真实问题组建团队，边干边学，在解决实际问题的过程中提升能力，成果可直接落地。此外还有研讨法、视听法、模拟训练、师带徒、工作轮换、网络培训等。",
+     "p": "通俗：讲授法像上课，老师讲你听；案例分析法像医生一起讨论病历，学员是评论者；角色扮演像演戏，学员是演员，演完还要复盘“刚才那句话为什么激怒了客户”；行动学习像真刀真枪做项目——分给你的就是公司真实待解决的问题，做完问题解决了、能力也长了。选方法的口诀是：学知识用讲授，练判断用案例，练人际用角色扮演，解难题用行动学习。",
+     "x": "选择题给情境问“属于哪种培训方法”，重点区分案例分析与角色扮演、角色扮演与行动学习。"
+    },
+    {
+     "n": "5.5",
+     "t": "培训效果评估：柯氏四级评估模型",
+     "f": "书面：柯氏四级评估模型由柯克帕特里克提出，把培训效果分为递进的四个层次：①反应层——评估学员对培训内容、讲师、组织的满意程度，通常在培训结束时用问卷测量；②学习层——评估学员对知识、技能的掌握程度，可用笔试、实操考核、模拟测试；③行为层——评估学员回到工作岗位后行为是否发生改变、是否应用了所学内容，一般在培训后一段时间由主管、同事或客户观察评价；④结果层——评估培训对组织绩效的贡献，如产量、质量、成本、客户满意度、离职率等指标。四个层次由浅入深，评估难度与成本逐级上升，越往上越能说明培训的真实价值。",
+     "p": "通俗：反应层是“你喜不喜欢这门课”；学习层是“考试考没考会”；行为层是“回去上班有没有真的照做”；结果层是“公司业绩有没有变好”。很多公司只发一张满意度问卷就说“培训效果很好”，这其实只做到了第一层，属于典型的“假评估”。",
+     "x": "选择题给情境判断属于哪一级；简答题常与培训需求分析合并考“培训闭环”。"
+    },
+    {
+     "n": "5.6",
+     "t": "职业生涯管理",
+     "f": "书面：职业生涯管理是指组织帮助员工认识自我、规划职业发展，并为其提供发展通道与支持的管理活动，包括职业发展通道设计、继任计划、培训与轮岗支持、职业咨询等，需要组织职业生涯管理与员工个人职业生涯管理相结合。职业锚由施恩提出，指个人在职业选择与发展中，依据自身才干、动机和价值观逐渐形成的、不愿放弃的职业自我观，常见类型有技术/职能型、管理型、自主独立型、安全稳定型、创造型、服务型等。职业生涯发展通常被划分为若干阶段（如成长、探索、建立、维持、衰退），不同阶段员工的需求和发展任务不同。",
+     "p": "通俗：职业锚就是“你最不肯放弃的那块锚”——有人宁可少拿钱也要做技术，有人非要做管理；掌握了员工的职业锚，组织才知道该给他设计技术通道还是管理通道，而不是所有人都往“当领导”一条路上挤。",
+     "x": "选择题常考职业锚的含义与提出者，或考职业生涯管理是组织与个人共同的责任。"
+    }
+   ],
+   "quiz": [
+    {
+     "tp": "single",
+     "src": "第5章 · 选择",
+     "q": "某公司制定年度培训计划前，先分析公司的战略目标、年度经营重点和可用培训资源，据此确定哪些部门和业务领域最需要培训。这一层次的培训需求分析属于？",
+     "o": [
+      "任务分析",
+      "人员分析",
+      "组织分析",
+      "成本收益分析"
+     ],
+     "a": "C",
+     "ex": "组织分析站在公司整体层面，看战略、目标、资源和环境，回答的是“哪里该培训”；任务分析盯的是岗位说明书和工作标准，回答“这活要会什么”；人员分析对比员工实际绩效与岗位标准，回答“谁该培训”。成本收益分析属于培训效果评估阶段要考虑的事，根本不是需求分析的层次，选它是把“分析”两个字想当然了。 对应知识点：5.2 培训需求分析的三个层次"
+    },
+    {
+     "tp": "single",
+     "src": "第5章 · 选择",
+     "q": "某企业在一期沟通技巧培训结束三个月后，由主管观察并记录受训员工在客户沟通中是否真正使用了所学技巧。这属于柯氏四级评估中的哪一级？",
+     "o": [
+      "反应层",
+      "学习层",
+      "结果层",
+      "行为层"
+     ],
+     "a": "D",
+     "ex": "关键词是“三个月后”和“主管观察有没有真的用”——看的是工作行为的改变，正是行为层。反应层只是培训结束时问学员喜不喜欢、满不满意；学习层是培训结束时考知识技能掌没掌握；结果层看的是客户投诉率、产量、成本、离职率这类组织绩效指标，题干里没有出现任何绩效数据，所以不能选结果层。 对应知识点：5.5 柯氏四级评估模型"
+    },
+    {
+     "tp": "single",
+     "src": "第5章 · 选择",
+     "q": "在新员工客户服务培训中，让学员分别扮演“愤怒的客户”和“客服人员”，在模拟情境中演练并事后反思自己的应对方式。这种培训方法属于？",
+     "o": [
+      "讲授法",
+      "角色扮演法",
+      "案例分析法",
+      "行动学习法"
+     ],
+     "a": "B",
+     "ex": "角色扮演的三个特征是“模拟情境 + 扮演角色 + 演练后反思”，重点是练人际互动技能。讲授法是培训师单向系统讲解，学员只是听众；案例分析法是学员围着一个真实事件讨论分析，学员是“评论者”而不是“演员”；行动学习是围绕企业真实待解决的问题组队边干边学，产出的是解决方案，不是演一遍。 对应知识点：5.4 培训方法的适用情境"
+    },
+    {
+     "tp": "single",
+     "src": "第5章 · 选择",
+     "q": "关于培训与开发的关系，下列说法正确的是？",
+     "o": [
+      "培训侧重当前岗位所需的知识技能，开发侧重面向未来发展的潜能挖掘",
+      "培训面向未来，开发面向当前岗位",
+      "二者内涵完全相同，只是不同教材的叫法不同",
+      "开发只针对新入职员工，培训只针对在职老员工"
+     ],
+     "a": "A",
+     "ex": "培训是“补课”，解决当前岗位会不会干的问题；开发是“提前学”，为承担更复杂工作或更高职位做准备，常与管理培训、继任计划挂钩。B 把两者说反了；C 错在二者在目标、对象、时间取向上都不同；D 也反了，新员工入职培训恰恰是最典型的“培训”。 对应知识点：5.1 培训与开发的内涵及区别"
+    },
+    {
+     "tp": "single",
+     "src": "第5章 · 选择",
+     "q": "员工在职业选择和发展中，依据自身才干、动机和价值观逐渐形成的、不愿放弃的职业自我观，被称为？",
+     "o": [
+      "职业路径",
+      "职业阶梯",
+      "职业锚",
+      "职业高原"
+     ],
+     "a": "C",
+     "ex": "职业锚的关键词是“不愿放弃”的自我认知——就像船抛下的锚，定了就不想动。职业路径是组织为员工设计的晋升路线；职业阶梯是层级化的晋升等级；职业高原指晋升停滞不前的状态，是个“状态”而不是“自我观”。四个词长得像，但只有职业锚回答的是“我最看重什么”。 对应知识点：5.6 职业生涯管理"
+    },
+    {
+     "tp": "short",
+     "src": "第5章 · 简答",
+     "q": "请说明培训需求分析的三个层次，并运用柯氏四级评估模型说明企业应当如何评估培训效果。",
+     "a": "①需求分析三层次：组织分析——分析组织战略、目标、资源与环境，确定组织中哪些部门、业务领域需要培训；任务分析——依据岗位说明书、工作规范与绩效标准，确定岗位所需的知识、技能和态度；人员分析——对比员工实际绩效与岗位标准，确定谁需要培训及培训内容。常用方法有访谈法、问卷法、观察法、绩效分析法、关键事件法。②柯氏四级评估：反应层评估学员对培训内容、师资和组织的满意程度，培训结束时用问卷测量；学习层评估知识技能的掌握程度，用笔试、实操或模拟考核；行为层评估学员回岗后行为是否改变、是否应用所学，培训后一段时间由主管、同事或客户观察评价；结果层评估培训对组织绩效的贡献，如产量、质量、成本、客户满意度、离职率等。四个层次递进，评估难度与成本逐级上升，应结合培训目标选择适当层次，不能只停留在反应层。",
+     "ex": "答题步骤：1. 先总起一句：培训需求分析是培训流程的起点，回答“要不要培训、培训谁、培训什么”；效果评估是流程的终点，回答“培训到底有没有用”，二者构成培训闭环。<br>2. 分层展开需求分析的三个层次：组织分析（战略、目标、资源、环境，确定“哪里要培训”）、任务分析（岗位说明书和工作标准，确定“这活要会什么”）、人员分析（实际绩效与标准的差距，确定“谁要培训”），各配一句常用方法如访谈、问卷、观察、绩效分析。<br>3. 依次说明柯氏四级：反应层（满意度问卷）、学习层（笔试、实操考核）、行为层（培训后由主管、同事、客户观察其行为是否改变）、结果层（产量、质量、成本、客户满意度、离职率等组织绩效指标）。<br>4. 指出递进关系：四层由浅入深，评估难度和成本逐级上升，越往上越能证明培训的真实价值。<br>5. 收尾谈衔接：评估指标应依据需求分析确定的培训目标来设计，做到“培训前定什么目标，培训后就评什么”，并把评估结果反馈到下一轮需求分析中。"
+    }
+   ]
+  },
+  {
+   "title": "绩效管理",
+   "pts": [
+    {
+     "n": "6.1",
+     "t": "绩效与绩效管理的概念",
+     "f": "书面：绩效是指员工或组织在一定时期内的工作结果、工作行为和工作能力的综合表现，一般包括结果绩效（完成了什么）、行为绩效（怎么做的）和能力绩效（具备什么本事）。绩效管理是管理者与员工共同参与的、围绕组织战略目标持续进行的循环过程，包括绩效计划、绩效辅导、绩效考核、绩效反馈与结果应用等环节，目的在于持续提升员工和组织绩效。绩效考核只是绩效管理中的一个环节，不等于绩效管理。",
+     "p": "通俗：绩效不是只看“卖了多少钱”这一个结果，还要看你是怎么卖的（有没有坑客户）、你有没有那个本事。绩效管理也不是年底填张表打个分——那是绩效考核；绩效管理是全年一直在转的一个圈：定目标、盯着干、打分数、谈改进。就像健身：年初定减10斤（计划），教练平时盯你饮食（辅导），月底称体重（考核），坐下来复盘为啥没瘦（反馈），四步都做才叫健身管理，只称体重那叫“称重”。",
+     "x": "选择题常考“绩效管理不等于绩效考核”“绩效管理的最终目的在开发与改进，而非单纯打分发钱”。"
+    },
+    {
+     "n": "6.2",
+     "t": "绩效管理循环：计划、辅导、考核、反馈",
+     "f": "书面：绩效管理是一个PDCA式的循环，包括四个基本环节：①绩效计划——依据组织战略目标分解部门与个人目标，确定考核指标、标准、权重和考核周期，与员工沟通并达成共识（可签订绩效合约），这是循环的起点；②绩效辅导（绩效实施与管理）——管理者在考核期内持续观察、记录、沟通与指导，及时纠偏、提供资源支持，这一阶段时间跨度最长；③绩效考核（绩效评价）——按照事先确定的标准和权重，对员工绩效进行评定；④绩效反馈与结果应用——通过绩效面谈把结果反馈给员工，共同分析原因、制定改进计划，并把结果应用于薪酬分配、培训开发、晋升调配等人事决策。",
+     "p": "通俗：年初定KPI、签“军令状”（计划）；平时主管是不是帮你解决问题、你跑偏了他有没有拉一把（辅导）；年底打分（考核）；打完分找你坐下来聊，说清哪好哪差、明年怎么改（反馈）。很多公司只做了第1步和第3步，中间不辅导、最后不反馈，员工一年到头不知道领导怎么看他，那就不叫绩效管理，叫“年底算总账”。",
+     "x": "简答题高频：“简述绩效管理循环的四个环节及主要内容”。选择题常问“绩效管理循环的起点/首要环节是绩效计划”。"
+    },
+    {
+     "n": "6.3",
+     "t": "KPI与OKR",
+     "f": "书面：KPI（Key Performance Indicator，关键绩效指标）依据“二八原理”，从组织战略目标层层分解出少数关键、可量化的指标，指标应遵循SMART原则（具体、可衡量、可达到、相关、有时限），考核结果通常与薪酬奖金挂钩。OKR（Objectives and Key Results，目标与关键结果）由定性、有挑战性的目标（O）和若干可衡量的关键结果（KR）构成，强调公开透明、上下左右对齐，鼓励设定“跳一跳才够得着”的目标，一般不直接与薪酬挂钩，主要用于牵引方向和激发挑战。",
+     "p": "通俗：KPI像考试大纲——规定你必须达到的及格线，考多少分直接决定奖学金，所以大家会“保指标”。OKR像贴在墙上的学期愿望清单——“我要把英语口语练到能聊十分钟”，关键结果写成“每周和外教聊2次、期末口语测试80分”，大家都知道你在干什么，完不成也不扣钱，重点在“敢不敢定高目标”。一句话记：KPI是“必须达成的考核线”，OKR是“想挑战的方向标”。",
+     "x": "选择题辨析二者：是否与薪酬直接挂钩、是否强调挑战性目标、是否公开透明。"
+    },
+    {
+     "n": "6.4",
+     "t": "平衡计分卡与360度考核",
+     "f": "书面：平衡计分卡（BSC）由卡普兰和诺顿提出，从财务、客户、内部业务流程、学习与成长四个维度把组织战略转化为可衡量的指标体系，兼顾财务指标与非财务指标、短期业绩与长期能力、结果指标与驱动因素，实现“平衡”。360度考核（全方位反馈法）由与被考核者有工作关系的多个主体——上级、同事、下属、客户以及员工本人——共同进行评价，信息更全面、更客观，但成本较高，且可能出现人情打分、合谋、报复等问题，通常更多用于员工开发与反馈，而非直接决定薪酬。",
+     "p": "通俗：平衡计分卡像体检套餐——不能只看体重（财务），还得看血压、血脂、睡眠和运动习惯（客户、流程、学习成长），四项一起看才知道你是真健康还是硬撑。360度就像“大众点评”：老板、同事、下属、客户、你自己都来打分，光老板一个人说你好不算好；但缺点也像点评网站——可能有人刷好评，也可能有人恶意差评，所以多用来帮你改进，而不是直接拿来扣工资。",
+     "x": "选择题常考平衡计分卡四个维度（财务、客户、内部业务流程、学习与成长）以及360度的评价主体和适用场景。"
+    },
+    {
+     "n": "6.5",
+     "t": "考核误差与绩效面谈",
+     "f": "书面：常见考核误差包括：晕轮效应（以某一突出特征以偏概全，一好百好）、趋中效应（把所有人打成分数居中的“老好人分”）、宽大化与严格化倾向、近期效应（只依据考核期临近时的表现）、首因效应、对比效应与刻板印象。绩效面谈应做到：事先准备充分（收集工作事实与数据）、营造平等双向的沟通氛围、先让员工自评、以事实为依据对事不对人、既肯定成绩也指出不足、共同商定下一周期改进计划并形成书面记录。",
+     "p": "通俗：晕轮效应就是“他字写得好，人肯定靠谱”，于是沟通、责任心一律打高分；近期效应就是“你上个月迟到两次，前11个月等于白干”。面谈最忌讳两件事：一是主管一言堂念分数，员工只能点头；二是空口说“你态度不行”，却拿不出具体事例。正确姿势是：先听员工自己说，再拿事实讲，“这个月三次客户投诉没在24小时内回复，我们看看怎么改”。",
+     "x": "情景选择题常给一段小故事，让你判断属于哪种误差；面谈原则也常以“下列做法恰当/不恰当的是”形式出现。"
+    }
+   ],
+   "quiz": [
+    {
+     "tp": "single",
+     "src": "第6章 · 选择",
+     "q": "在绩效管理循环中，作为整个循环起点、为后续各环节提供依据的是（　）。",
+     "o": [
+      "绩效辅导",
+      "绩效计划",
+      "绩效考核",
+      "绩效反馈面谈"
+     ],
+     "a": "B",
+     "ex": "绩效计划环节要分解目标、确定指标标准与权重、和员工达成共识，后面辅导盯的是这个计划、考核打的是这个计划的完成度、面谈谈的还是这个计划，所以它是起点。辅导是时间跨度最长的环节，考核只是其中一环，反馈是收尾并开启下一轮，都不能当起点。 对应知识点：6.2 绩效管理循环"
+    },
+    {
+     "tp": "single",
+     "src": "第6章 · 选择",
+     "q": "关于KPI与OKR的区别，下列说法正确的是（　）。",
+     "o": [
+      "KPI和OKR都必须与员工奖金直接挂钩，否则起不到激励作用",
+      "KPI鼓励设定远超能力的高挑战目标，OKR则要求指标必须严格符合SMART原则",
+      "KPI侧重衡量必须达成的关键结果指标并与考核薪酬挂钩，OKR侧重设置有挑战性的目标、强调公开对齐，通常不直接与薪酬挂钩",
+      "OKR是平衡计分卡的另一种叫法，二者内涵完全相同"
+     ],
+     "a": "C",
+     "ex": "KPI是从战略分解出来的关键可量化指标，讲究SMART、必须达标、常与薪酬挂钩；OKR由有挑战性的目标加可衡量的关键结果构成，强调公开透明和上下对齐，一般不直接挂钩薪酬，所以C对、A错。B把两者的特点调了个个儿。D混淆了两种完全不同的工具，平衡计分卡是四维度的战略绩效框架。 对应知识点：6.3 KPI与OKR"
+    },
+    {
+     "tp": "single",
+     "src": "第6章 · 选择",
+     "q": "下列不属于平衡计分卡四个维度的是（　）。",
+     "o": [
+      "客户维度",
+      "学习与成长维度",
+      "内部业务流程维度",
+      "竞争对手维度"
+     ],
+     "a": "D",
+     "ex": "平衡计分卡的四个维度是财务、客户、内部业务流程、学习与成长，竞争对手不在其中——BSC关注的是自身战略的平衡，不是盯着对手打分。A、B、C都是标准维度，属于学生容易选错但其实是“对的”选项。 对应知识点：6.4 平衡计分卡"
+    },
+    {
+     "tp": "single",
+     "src": "第6章 · 选择",
+     "q": "主管因为小李外语口语特别好，就在沟通能力、责任心、团队协作等各项指标上都给他打了高分。这种考核误差属于（　）。",
+     "o": [
+      "晕轮效应",
+      "趋中效应",
+      "宽大化倾向",
+      "近期效应"
+     ],
+     "a": "A",
+     "ex": "晕轮效应就是“一好百好”，用一个突出特征以偏概全推到所有维度上，正是题干说的情形。趋中效应是把所有人打成分数居中的“老好人分”；宽大化倾向是普遍往高里打；近期效应是只看考核期临近时的表现。三者都不符合“由外语好推到各项都好”这个逻辑。 对应知识点：6.5 考核误差"
+    },
+    {
+     "tp": "single",
+     "src": "第6章 · 选择",
+     "q": "关于360度考核法，下列说法正确的是（　）。",
+     "o": [
+      "它只由直接上级一人评价，成本最低也最客观",
+      "它的评价主体包括上级、同事、下属、客户和员工本人，信息更全面，多用于员工开发与反馈",
+      "它的结果必须直接用于决定薪酬等级，不能用于培训需求分析",
+      "它不需要员工本人参与，以避免自我评价偏高"
+     ],
+     "a": "B",
+     "ex": "360度的“360”就是全方位：上级、同事、下属、客户、自己都来评价，信息全面，但因为可能有人情分、合谋或报复，通常更多用于开发和反馈，所以B对、C错。A说的是传统上级考核，不是360度。D也错，自我评价恰恰是360度的重要一环。 对应知识点：6.4 360度考核"
+    },
+    {
+     "tp": "short",
+     "src": "第6章 · 简答",
+     "q": "请简述绩效管理循环包括哪四个环节，并说明每个环节的主要工作，同时说明绩效管理与绩效考核的区别。",
+     "a": "①绩效计划：依据组织战略分解部门和个人目标，确定考核指标、标准、权重与周期，与员工沟通达成共识，是循环起点。②绩效辅导（实施与管理）：考核期内持续观察、记录、沟通与指导，及时纠偏并提供资源支持，时间跨度最长。③绩效考核：按事先确定的标准和权重对员工绩效进行评定。④绩效反馈与结果应用：通过面谈反馈结果、共同分析原因并制定改进计划，将结果用于薪酬分配、培训开发、晋升调配等人事决策，同时开启下一轮循环。区别：绩效管理是包括上述四环节的完整循环系统，重在持续改进与员工开发；绩效考核只是其中的一个环节，重在评价打分，二者不能等同。",
+     "ex": "答题步骤：1. 先亮出总框架：绩效管理是一个持续循环的过程（可提PDCA），由绩效计划、绩效辅导、绩效考核、绩效反馈与结果应用四个环节构成。<br>2. 逐条展开每个环节的核心工作：计划（分解目标、定指标标准权重、沟通共识），辅导（持续观察记录、沟通指导、纠偏与资源支持），考核（按标准与权重评定绩效），反馈（面谈反馈、制定改进计划、结果应用）。<br>3. 点明各环节的地位：计划是起点，辅导时间跨度最长也最易被忽视，考核只是其中一环而非全部，反馈是闭环并衔接下一周期。<br>4. 最后答区别：绩效管理是完整的系统过程，目的是开发与提升；绩效考核只是其中一个环节，侧重评价与打分。"
+    }
+   ]
+  },
+  {
+   "title": "薪酬福利管理",
+   "pts": [
+    {
+     "n": "7.1",
+     "t": "薪酬的构成与功能",
+     "f": "书面：薪酬是员工因向组织提供劳动而获得的各种形式的经济性报酬与非经济性心理满足的总和。总薪酬一般包括直接经济薪酬（基本工资、绩效工资、奖金、津贴补贴、股权等）、间接经济薪酬（法定福利和企业福利，如社会保险、住房公积金、企业年金、带薪休假、补充保险等）和非经济薪酬（工作本身、工作环境、组织特征带来的成就感、发展机会、认可等）。薪酬具有补偿功能、激励功能、调节功能、凝聚功能和信号功能；对员工有经济保障和心理激励作用，对企业有吸引、留住人才、控制成本和支撑战略的作用。",
+     "p": "通俗：薪酬不只是“每月打到卡里的工资”，而是“钱+福利+工作带来的好处”。基本工资保底，奖金是干得好多拿，五险一金和年假是福利，工作有成就感、能晋升也算薪酬的一部分。工资让你安心生活，奖金让你有奔头，福利让你有归属感，薪酬水平还会引导人去热门行业。",
+     "x": "选择题常考“属于间接经济薪酬或非经济薪酬的是”；简答可问薪酬构成与功能。"
+    },
+    {
+     "n": "7.2",
+     "t": "薪酬体系设计：岗位评价、薪酬调查与薪酬结构",
+     "f": "书面：薪酬体系设计一般遵循战略导向和公平性、竞争性、激励性、经济性、合法性等原则。核心步骤包括：岗位评价确定岗位相对价值，解决内部公平；薪酬调查获取同地区同行业类似岗位薪酬水平，解决外部竞争性；在此基础上设计薪酬结构，包括薪酬等级、薪酬区间（下限、中位值、上限）、带宽和相邻等级重叠度，并结合绩效、能力确定个人薪酬。岗位评价以“岗位”为对象，常用排序法、分类法、因素比较法、要素计点法；薪酬调查关注市场薪酬水平、结构和福利；薪酬结构要兼顾内部公平与外部竞争。",
+     "p": "通俗：设计工资不能拍脑袋。先给岗位“称重”（岗位评价），比如程序员、前台、财务谁责任大、技能要求高；再去外面打听同行给多少钱（薪酬调查）；最后把岗位分成几档，每档定一个工资范围（薪酬结构），让新人老人、不同绩效的人都能放进去。岗位评价评的是“岗位”，不是评某个人。",
+     "x": "简答高频“薪酬体系设计步骤”；选择考岗位评价对象、薪酬调查目的、薪酬结构组成。"
+    },
+    {
+     "n": "7.3",
+     "t": "马斯洛需要层次理论与双因素理论",
+     "f": "书面：马斯洛需要层次理论把人的需要由低到高分为生理需要、安全需要、社交需要、尊重需要和自我实现需要，低层次需要相对满足后，高层次需要成为激励重点。赫茨伯格双因素理论区分保健因素和激励因素：保健因素多与工作环境和工作条件有关，如公司政策、管理监督、工资、人际关系、工作条件、职业安全，处理不好会引起不满，处理好了只能消除不满，不能产生满意；激励因素多与工作内容有关，如成就、认可、工作本身、责任、晋升、成长，能带来满意和内在激励。薪酬管理中，基本工资、法定福利偏保健，绩效奖金、晋升、发展机会、股权激励偏激励。",
+     "p": "通俗：马斯洛像爬楼梯：先吃饱安全，再交朋友、要面子，最后想实现梦想。给员工发工资主要解决前两层，想让人真来劲，还得给认可、成长和挑战。赫茨伯格说：工资、工位、制度是“保健因素”，没有会骂娘，有了也不会因此爱上公司；成就、表扬、晋升才是“激励因素”，能让人主动干。",
+     "x": "选择高频考“属于激励因素或保健因素的是”；简答可问如何用双因素理论设计薪酬。"
+    },
+    {
+     "n": "7.4",
+     "t": "期望理论与公平理论",
+     "f": "书面：弗鲁姆期望理论认为激励力取决于效价和期望值，即激励力=效价×期望值；扩展模型还包括工具性，即员工要相信“努力能带来绩效、绩效能带来奖励、奖励对自己有价值”。亚当斯公平理论认为员工会把自身投入产出比与他人或过去比较，若感知不公平，会通过减少投入、要求加薪、改变参照对象、离职等方式恢复公平；薪酬管理要关注分配公平、程序公平和互动公平。",
+     "p": "通俗：期望理论说，奖金再诱人，如果员工觉得“我再努力也完不成”或者“完成了也拿不到”，就不会有劲。所以目标要够得着，奖励要兑现。公平理论说，人不怕拿得少，就怕比较起来不公平；同岗同事干得少拿得多，谁都会心里不平衡，可能摸鱼、要求加薪或跳槽。",
+     "k": [
+      "公式：激励力 M = V × E（效价×期望值）"
+     ],
+     "x": "选择考“激励力=效价×期望值”、不公平反应；简答可问公平理论对薪酬管理的启示。"
+    },
+    {
+     "n": "7.5",
+     "t": "福利管理",
+     "f": "书面：福利是薪酬中非直接现金支付的部分，包括法定福利和企业福利。法定福利如社会保险、住房公积金、法定节假日、带薪年休假、产假等；企业福利如补充医疗保险、企业年金、住房补贴、交通餐补、弹性福利、员工援助计划等。福利具有保障基本生活、增强归属感、吸引留住人才、合规和塑造雇主品牌等功能，但也存在刚性增长、激励性较弱的问题，因此可设计弹性福利满足员工差异化需求。",
+     "p": "通俗：福利就是“工资之外公司还管你啥”。五险一金、年假是法定必须给；免费班车、体检、节日礼包、补充保险是公司额外给的。福利让人有安全感，但发多了容易变成“理所当然”，所以现在流行“自助餐式福利”，让员工自己挑。",
+     "x": "选择考法定福利与企业福利区分、弹性福利优点；简答可问福利功能与设计原则。"
+    },
+    {
+     "n": "7.6",
+     "t": "股权激励",
+     "f": "书面：股权激励是企业以股票、股票期权、限制性股票、员工持股计划、虚拟股票等形式，让核心员工分享企业长期价值增值的长期激励机制。它把员工利益与企业长期绩效绑定，常用于高管、核心技术人员和关键人才。设计时需明确激励对象、授予数量、行权价格、等待期或锁定期、业绩条件、退出机制等，注意股权稀释、市场波动和道德风险。中国上市公司实施股权激励还要遵守证券监管相关规定。",
+     "p": "通俗：股权激励就是给核心员工发“公司股票”或“未来按约定价买股票的权利”。公司越值钱，他越赚，所以愿意长期好好干。它不是年终奖那种一次性现金，而是“金手铐”，把你和公司绑在一起。给谁、给多少、什么条件能卖，都要提前写清楚。",
+     "x": "选择考股权激励特点、形式、适用对象；简答可与长期激励结合。"
+    }
+   ],
+   "quiz": [
+    {
+     "tp": "single",
+     "src": "第7章 · 选择",
+     "q": "下列各项中，属于间接经济薪酬的是（ ）。",
+     "o": [
+      "基本工资",
+      "绩效奖金",
+      "岗位津贴",
+      "企业年金"
+     ],
+     "a": "D",
+     "ex": "企业年金属于企业福利，是间接经济薪酬；基本工资、绩效奖金、岗位津贴都是直接打到工资里的经济报酬。很多同学一看到“钱”就以为都是直接薪酬，其实福利是“不直接发现金但同样有经济价值”的部分。 对应知识点：7.1 薪酬构成"
+    },
+    {
+     "tp": "single",
+     "src": "第7章 · 选择",
+     "q": "岗位评价主要评价的是（ ）。",
+     "o": [
+      "岗位的相对价值",
+      "任职者的工作能力",
+      "外部市场薪酬水平",
+      "员工的绩效考核结果"
+     ],
+     "a": "A",
+     "ex": "岗位评价评的是“岗位”这个坑，不是坑里的人，所以看岗位责任、技能要求、劳动强度等相对价值；任职者能力是胜任素质或任职资格，外部水平靠薪酬调查，绩效结果是绩效管理。把岗位评价当成“评人”是最常见的错。 对应知识点：7.2 岗位评价"
+    },
+    {
+     "tp": "single",
+     "src": "第7章 · 选择",
+     "q": "根据赫茨伯格双因素理论，下列属于激励因素的是（ ）。",
+     "o": [
+      "公司政策与管理方式",
+      "工资水平",
+      "工作本身带来的成就感",
+      "工作环境与条件"
+     ],
+     "a": "C",
+     "ex": "激励因素跟工作内容有关，比如成就、认可、责任、晋升、成长；公司政策、工资、工作条件属于保健因素，缺了会不满，但有了也不一定产生满意。工资常被误选为激励因素，其实基本工资主要是保健因素，绩效奖金才带激励性。 对应知识点：7.3 双因素理论"
+    },
+    {
+     "tp": "single",
+     "src": "第7章 · 选择",
+     "q": "员工发现自己和同岗位同事干得差不多甚至更多，但拿得更少，最可能采取的反应是（ ）。",
+     "o": [
+      "主动提高努力程度",
+      "降低投入或要求加薪",
+      "认为绝对公平",
+      "只关注自己的绝对报酬"
+     ],
+     "a": "B",
+     "ex": "亚当斯公平理论认为，员工会横向比较投入产出比，感到不公平时会想办法恢复公平，比如减少投入（摸鱼）、要求加薪、换参照对象或离职。A方向反了；公平理论恰恰强调相对比较，不只是看自己拿多少。 对应知识点：7.4 公平理论"
+    },
+    {
+     "tp": "single",
+     "src": "第7章 · 选择",
+     "q": "关于股权激励，下列说法正确的是（ ）。",
+     "o": [
+      "属于短期现金奖励，当月就能兑现",
+      "只适用于一线操作员工",
+      "不需要设置业绩条件",
+      "通过让核心员工持股或获得期权，实现长期利益绑定"
+     ],
+     "a": "D",
+     "ex": "股权激励是长期激励，把核心员工和公司长期价值绑在一起，通常有等待期、业绩条件；它主要面向高管、核心技术人员等关键人才，不是一线普适的短期奖金。A、B、C都说反了。 对应知识点：7.6 股权激励"
+    },
+    {
+     "tp": "short",
+     "src": "第7章 · 简答",
+     "q": "请说明企业设计薪酬体系的基本流程，并指出如何兼顾内部公平与外部竞争性。",
+     "a": "可背要点：①明确战略与原则；②岗位评价定内部价值；③薪酬调查定外部水平；④设计等级、区间、重叠度形成薪酬结构；⑤实施沟通与动态调整。内部公平靠岗位评价，外部竞争靠薪酬调查，个人公平靠绩效能力定薪和沟通。",
+     "ex": "答题步骤：1. 明确薪酬战略与原则：与企业战略、岗位特点匹配，确定公平性、竞争性、激励性、经济性、合法性等原则。<br>2. 开展岗位评价：以岗位为对象，评价岗位相对价值，形成岗位等级，解决内部公平。<br>3. 进行薪酬调查：收集同地区同行业类似岗位薪酬水平与结构，确定薪酬定位，解决外部竞争性。<br>4. 设计薪酬结构：确定薪酬等级、薪酬区间（下限、中位值、上限）、带宽和重叠度，结合绩效能力定薪。<br>5. 实施、沟通与动态调整：配套绩效和福利，做好解释沟通，定期根据市场和企业变化调整。"
+    }
+   ]
+  },
+  {
+   "title": "员工关系管理",
+   "pts": [
+    {
+     "n": "8.1",
+     "t": "劳动合同管理",
+     "f": "书面：劳动合同是劳动者与用人单位确立劳动关系、明确双方权利和义务的协议。建立劳动关系应订立书面劳动合同，已建立劳动关系未同时订立的，应自用工之日起一个月内订立。劳动合同分为固定期限、无固定期限和以完成一定工作任务为期限三类，必备条款包括合同期限、工作内容和工作地点、工作时间和休息休假、劳动报酬、社会保险、劳动保护劳动条件和职业危害防护等。试用期与合同期限挂钩：三个月以上不满一年的不得超过一个月，一年以上不满三年的不得超过二个月，三年以上固定期限和无固定期限的不得超过六个月；同一单位与同一劳动者只能约定一次试用期。",
+     "p": "通俗：入职别只口头说好，一个月内要把合同签了，合同像“工作说明书+保障单”，把岗位、工资、工时、社保写清楚；试用期不是随便定，合同越长试用期才可能越长，同一家公司不能反复让你“再试用一次”。",
+     "x": "选择题常考试用期期限、书面合同订立时间、必备条款；简答可考劳动合同管理要点。"
+    },
+    {
+     "n": "8.2",
+     "t": "员工沟通与参与",
+     "f": "书面：员工沟通是组织内信息传递、理解与反馈的过程，包括自上而下、自下而上和横向沟通，正式沟通与非正式沟通。员工参与是让员工通过一定渠道参与组织决策和管理，常见形式有职工代表大会、工会、厂务公开、意见箱、座谈会、满意度调查、建议制度等。有效沟通与参与有利于提高员工满意度和组织承诺、减少误解和冲突、促进创新。",
+     "p": "通俗：沟通不是领导单向发通知，而是员工说了有人听、听了有反馈；参与就是公司做决定前，给员工一个说话和提建议的渠道，比如开座谈会、设意见箱、做满意度调查。",
+     "x": "选择题常问哪种做法属于员工沟通与参与；简答可考沟通与参与的作用/措施。"
+    },
+    {
+     "n": "8.3",
+     "t": "劳动争议处理",
+     "f": "书面：劳动争议是劳动关系双方因劳动权利义务发生分歧而引起的争议。处理应遵循合法、公正、及时、着重调解等原则，主要途径为协商、调解、仲裁、诉讼。一般情形下，劳动争议仲裁是诉讼的前置程序；申请仲裁的时效期间一般为一年，从当事人知道或者应当知道其权利被侵害之日起计算，拖欠劳动报酬争议在劳动关系存续期间有特别规定。",
+     "p": "通俗：员工和公司因为工资、加班费、解除合同等谈不拢，先协商，再找调解，调解不成去劳动仲裁，对仲裁结果不服一般才能到法院起诉；别拖着，权利被侵害一般要在一年的时效内主张。",
+     "x": "选择题常考处理顺序、仲裁前置、仲裁时效；简答可考劳动争议处理原则和途径。"
+    },
+    {
+     "n": "8.4",
+     "t": "企业文化与员工关怀",
+     "f": "书面：企业文化是组织在长期经营发展中形成的共同价值观、行为规范、精神风貌和物质载体的总和，通常包括精神层、制度层、行为层和物质层，其中精神层是核心。企业文化具有导向、凝聚、激励、约束和辐射等功能。员工关怀是组织关注员工身心健康、工作生活平衡、职业发展和困难帮扶等的一系列措施，如体检、心理援助、弹性工作、困难补助和关怀活动。",
+     "p": "通俗：文化不是墙上贴的标语，而是大家遇到事情时默认怎么干、什么被奖励；关怀也不是只发蛋糕，而是员工累不累、有没有心理压力、家里有困难时公司有没有实际支持。",
+     "x": "选择题常考企业文化的核心层次和功能；简答可考企业文化建设或员工关怀措施。"
+    },
+    {
+     "n": "8.5",
+     "t": "离职管理与留人策略",
+     "f": "书面：离职管理是对员工离职原因分析、离职面谈、工作交接、手续办理和离职后关系维护等进行的管理。离职可分为自愿离职与非自愿离职。留人策略应从薪酬福利、职业发展、培训开发、工作设计、文化氛围、领导关系、认可激励和工作生活平衡等方面综合施策，核心是提高员工满意度和组织承诺，降低关键人才的非正常流失。",
+     "p": "通俗：员工要走，HR不能只办手续，要问清为什么走、工作怎么交接、以后还能不能合作；想留住人，不能只在人家提离职时临时加钱，更要平时把晋升通道、培训、待遇和氛围做好。",
+     "x": "选择题常考留人措施和离职面谈作用；简答可考如何降低员工流失率/做好离职管理。"
+    }
+   ],
+   "quiz": [
+    {
+     "tp": "single",
+     "src": "第8章 · 选择",
+     "q": "根据劳动合同管理的一般规定，下列试用期约定符合要求的是（ ）。",
+     "o": [
+      "合同期限2年，约定试用期3个月",
+      "合同期限6个月，约定试用期2个月",
+      "只订立试用期合同，期限3个月",
+      "合同期限3年，约定试用期6个月"
+     ],
+     "a": "D",
+     "ex": "合同期限3年属于三年以上固定期限，试用期不得超过6个月，D符合。A中2年属于一年以上不满三年，试用期不得超过2个月，3个月超了；B中6个月属于三个月以上不满一年，试用期不得超过1个月，2个月超了；C只约定试用期的，试用期不成立，该期限视为劳动合同期限。 对应知识点：8.1 劳动合同管理（试用期）"
+    },
+    {
+     "tp": "single",
+     "src": "第8章 · 选择",
+     "q": "某企业设立意见箱、召开职工代表大会、定期做员工满意度调查，这些做法主要体现哪项员工关系管理内容？",
+     "o": [
+      "薪酬福利管理",
+      "员工沟通与参与",
+      "工作分析与胜任素质模型",
+      "劳动争议仲裁"
+     ],
+     "a": "B",
+     "ex": "意见箱、职工代表大会、满意度调查都是让员工表达意见和参与管理的渠道，属于员工沟通与参与。薪酬福利管理主要管工资奖金福利；工作分析管岗位职责；劳动争议仲裁是争议处理途径。 对应知识点：8.2 员工沟通与参与"
+    },
+    {
+     "tp": "single",
+     "src": "第8章 · 选择",
+     "q": "关于劳动争议处理，下列说法正确的是（ ）。",
+     "o": [
+      "劳动争议可以直接向法院起诉，不必经过仲裁",
+      "劳动争议只能通过协商解决",
+      "一般情形下，劳动争议仲裁是诉讼的前置程序",
+      "劳动争议申请仲裁没有时效限制"
+     ],
+     "a": "C",
+     "ex": "一般情形下要先申请劳动仲裁，对仲裁结果不服才能到法院起诉，所以C对、A错。劳动争议可以通过协商、调解、仲裁、诉讼多种途径处理，不是只能协商，B错。仲裁一般有一年时效，不是没有时效，D错。 对应知识点：8.3 劳动争议处理"
+    },
+    {
+     "tp": "single",
+     "src": "第8章 · 选择",
+     "q": "企业文化的层次中，处于核心地位的是（ ）。",
+     "o": [
+      "精神层",
+      "制度层",
+      "行为层",
+      "物质层"
+     ],
+     "a": "A",
+     "ex": "精神层是价值观、使命愿景等，是企业文化的核心；制度层、行为层、物质层是外层表现。可以理解成：心里怎么想（精神）决定制度怎么定、大家怎么做、墙上怎么呈现。 对应知识点：8.4 企业文化与员工关怀"
+    },
+    {
+     "tp": "single",
+     "src": "第8章 · 选择",
+     "q": "为降低核心员工的主动离职率，下列做法最合理的是（ ）。",
+     "o": [
+      "只在员工提出离职时临时加薪挽留",
+      "减少培训投入，防止员工能力提升后跳槽",
+      "对所有离职员工设置高额违约金",
+      "建立清晰的职业发展通道和内部晋升机制"
+     ],
+     "a": "D",
+     "ex": "D从长期发展需要出发，能提高满意度和组织承诺，是根本性留人措施。A临时加薪治标不治本；B因噎废食，培训不足也会降低留任意愿；C高额违约金并非普遍合法有效，不能作为留人根本手段。 对应知识点：8.5 离职管理与留人策略"
+    },
+    {
+     "tp": "short",
+     "src": "第8章 · 简答",
+     "q": "试述员工关系管理的主要内容，并结合实际说明企业应如何构建和谐员工关系。",
+     "a": "员工关系管理主要包括：一是劳动合同管理，依法订立、履行、变更、解除和终止劳动合同，规范试用期和规章制度；二是员工沟通与参与，建立自上而下、自下而上和横向沟通渠道，通过职工代表大会、意见箱、座谈会、满意度调查等让员工参与；三是劳动争议处理，坚持合法、公正、及时、着重调解，按协商、调解、仲裁、诉讼途径处理并注意时效；四是企业文化与员工关怀，培育共同价值观，关注员工身心健康、工作生活平衡和困难帮扶；五是离职管理与留人策略，做好离职原因分析、离职面谈、工作交接，并通过薪酬福利、职业发展、培训、工作设计和文化氛围综合留人。构建和谐员工关系应坚持合法合规和以人为本，预防为主、及时沟通，完善制度和沟通机制，关心员工发展，降低非正常流失。",
+     "ex": "答题步骤：1. 先界定：员工关系管理是围绕劳动关系和员工组织感受开展的管理活动。<br>2. 再列内容：劳动合同管理、员工沟通与参与、劳动争议处理、企业文化与员工关怀、离职管理与留人策略。<br>3. 提出原则/目标：合法合规、公平公正、及时沟通、预防为主、以人为本。<br>4. 给措施：规范合同与制度、畅通沟通参与渠道、建立争议预防调解机制、建设文化和关怀体系、做好离职面谈和留人。<br>5. 收尾：用满意度、流失率、争议数量等指标持续改进。"
+    }
+   ]
+  }
+ ]
+});
+
+</script>
+<script>/* ==== data/data_placeholders.js ==== */
+// ===== 其余 4 门课程的占位：老师尚未在平台建内容 =====
+DATA.push(
+  {
+    id:"python", name:"Python语言程序设计", short:"Python", teacher:"周洁",
+    meta:"学习通已有课程 · 0 章节 / 0 作业 / 0 资料", pending:true,
+    tip:"这门课在学习通里能进，但老师还没建任何章节、作业和资料，没有可整理的内容。等老师上传课件或布置作业后，抓下来就能按同一模板补全。",
+    chapters:[]
+  },
+  {
+    id:"caiwu", name:"财务管理", short:"财务管理", teacher:"待确认",
+    meta:"当前学习通账号课程列表中未找到", pending:true,
+    tip:"杨冰筱账号的在修课程里没有这门课（可能挂在另一个账号/班级，或尚未开课）。确认选课入口后再抓取。",
+    chapters:[]
+  },
+  {
+    id:"shichang", name:"市场营销", short:"市场营销", teacher:"待确认",
+    meta:"当前学习通账号课程列表中未找到", pending:true,
+    tip:"杨冰筱账号的在修课程里没有这门课（可能挂在另一个账号/班级，或尚未开课）。确认选课入口后再抓取。",
+    chapters:[]
+  },
+  {
+    id:"qiye", name:"企业战略", short:"企业战略", teacher:"待确认",
+    meta:"学习通已有课程 · 0 章节 / 0 作业 / 0 资料", pending:true,
+    tip:"课程入口存在，但章节、作业、资料全为空，老师尚未建设内容。等平台上有材料后再补。",
+    chapters:[]
+  }
+);
+
+</script>
+<!-- DATA:END -->
+
+<script>
+'use strict';
+(function(){
+  var $ = function(s, el){ return (el || document).querySelector(s); };
+  var $$ = function(s, el){ return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+
+  /* ---- text safety: keep our mini markup, escape stray < > ---- */
+  function safeHTML(s){
+    if(s == null) return '';
+    s = String(s);
+    var keep = [];
+    s = s.replace(/<(\/?)(br|b|strong|i|em|u|span|sub|sup)((?:\s[^<>]*)?)>/gi, function(m){
+      keep.push(m); return '\x01' + (keep.length - 1) + '\x01';
+    });
+    s = s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return s.replace(/\x01(\d+)\x01/g, function(_, i){ return keep[+i]; });
+  }
+  function escHTML(s){
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function stripLead(s, pref){
+    s = String(s == null ? '' : s);
+    if(s.indexOf(pref) === 0) return s.slice(pref.length).replace(/^\s+/, '');
+    if(s.indexOf(pref.replace('：', ':')) === 0) return s.slice(pref.length).replace(/^\s+/, '');
+    return s;
+  }
+
+  var PALETTE = ['#2f6b5f','#3b6ea5','#a2762f','#a05a6b','#b0663a','#6b5a9e','#4a7c46','#355c7d'];
+
+  function mergeCourses(raw){
+    var list = [], map = {};
+    (raw || []).forEach(function(item){
+      if(!item || !item.id) return;
+      if(item.merge && map[item.merge]){
+        var t = map[item.merge];
+        if(item.chapters) t.chapters = (t.chapters || []).concat(item.chapters);
+        Object.keys(item).forEach(function(k){
+          if(['id','merge','chapters'].indexOf(k) < 0 && t[k] == null) t[k] = item[k];
+        });
+        map[item.id] = t;
+        return;
+      }
+      if(map[item.id]){
+        if(item.chapters) map[item.id].chapters = (map[item.id].chapters || []).concat(item.chapters);
+        return;
+      }
+      map[item.id] = item; list.push(item);
+    });
+    list.forEach(function(c, i){
+      c.chapters = c.chapters || [];
+      c.ptsCount = c.chapters.reduce(function(n, ch){ return n + ((ch.pts || []).length); }, 0);
+      c.quizCount = c.chapters.reduce(function(n, ch){ return n + ((ch.quiz || []).length); }, 0);
+      c.color = c.color || PALETTE[i % PALETTE.length];
+      c.short = c.short || c.name;
+    });
+    return list;
+  }
+
+  var courses = mergeCourses(window.DATA || []);
+  var byId = {};
+  courses.forEach(function(c){ byId[c.id] = c; });
+
+  var state = { cur: courses.length ? courses[0].id : null, q: '', answers: {} };
+  var searchEl = $('#search');
+  var observer = null;
+
+  function keyOf(cid, ci, qi){ return cid + ':' + ci + ':' + qi; }
+  function quizOf(cid, ci, qi){
+    var c = byId[cid];
+    return c && c.chapters[ci] && (c.chapters[ci].quiz || [])[qi];
+  }
+  function statsOf(c){
+    var total = 0, answered = 0, correct = 0;
+    c.chapters.forEach(function(ch, ci){
+      (ch.quiz || []).forEach(function(q, qi){
+        var tp = q.tp || (q.o ? 'single' : 'short');
+        if(tp === 'short') return;
+        total++;
+        var st = state.answers[keyOf(c.id, ci, qi)];
+        if(st && st.done){ answered++; if(st.ok) correct++; }
+      });
+    });
+    return { total: total, answered: answered, correct: correct, pct: total ? Math.round(answered / total * 100) : 0 };
+  }
+
+  /* ---------- render ---------- */
+  function renderTabs(){
+    var bar = $('#coursebar');
+    bar.innerHTML = courses.map(function(c){
+      var s = statsOf(c);
+      return '<button class="ctab' + (c.id === state.cur ? ' on' : '') + '" data-cid="' + escHTML(c.id) + '" style="--c:' + c.color + '">'
+        + '<span class="dot"></span><span class="nm">' + escHTML(c.short) + '</span>'
+        + '<span class="cnt">' + (c.chapters.length ? (s.answered + '/' + s.total) : '待录入') + '</span>'
+        + '</button>';
+    }).join('');
+  }
+
+  function renderSide(c){
+    var s = statsOf(c);
+    var nav = c.chapters.length
+      ? c.chapters.map(function(ch, ci){
+          return '<button class="nav-item" data-target="ch-' + ci + '">'
+            + '<span class="n">' + String(ci + 1).padStart(2, '0') + '</span>'
+            + '<span class="t">' + safeHTML(ch.title) + '</span>'
+            + '</button>';
+        }).join('')
+      : '<p class="nav-empty">课程内容录入后显示章节</p>';
+    $('#side').innerHTML =
+      '<div class="prog card">'
+      + '<div class="ring" style="background:conic-gradient(var(--c) ' + s.pct + '%,#e9e3d7 0)"><div class="ring-in"><b>' + s.pct + '%</b><span>自测</span></div></div>'
+      + '<div class="prog-tx"><b>' + s.answered + '/' + s.total + '</b><span>已做 · 正确 ' + s.correct + '</span></div>'
+      + '</div>'
+      + '<div class="nav card"><div class="nav-h"><span>章节目录</span><span>' + c.chapters.length + '</span></div>'
+      + '<div class="nav-list">' + nav + '</div></div>';
+  }
+
+  function heroHTML(c){
+    var teacher = c.teacher && c.teacher !== '待补' ? '<span class="chip">教师 · ' + escHTML(c.teacher) + '</span>' : '';
+    var code = c.code ? '<span class="chip">' + escHTML(c.code) + '</span>' : '';
+    var meta = c.meta ? '<span class="chip">' + escHTML(c.meta) + '</span>' : '';
+    var pending = c.pending ? '<span class="chip pending">待录入</span>' : '';
+    var tip = c.tip ? '<div class="tipbox"><span class="lab">老师套路</span><p>' + safeHTML(c.tip) + '</p></div>' : '';
+    var res = '';
+    if(c.resources && c.resources.length){
+      res = '<details class="resbox"><summary>资料清单 · ' + c.resources.length + ' 项（来自学习通资料区）</summary><ul>'
+        + c.resources.map(function(r){ return '<li>' + safeHTML(r) + '</li>'; }).join('')
+        + '</ul>' + (c.resNote ? '<p class="note">' + safeHTML(c.resNote) + '</p>' : '') + '</details>';
+    }
+    return '<section class="hero card">'
+      + '<p class="kicker">' + (c.pending ? 'COURSE · 待接入' : 'COURSE · 复习') + '</p>'
+      + '<h1>' + safeHTML(c.name) + '</h1>'
+      + '<div class="chips">' + teacher + code + meta + pending + '</div>'
+      + tip + res
+      + '<div class="hero-stats">'
+      + '<div class="stat"><b>' + c.chapters.length + '</b><span>章节</span></div>'
+      + '<div class="stat"><b>' + c.ptsCount + '</b><span>知识点</span></div>'
+      + '<div class="stat"><b>' + c.quizCount + '</b><span>自测题</span></div>'
+      + '<div class="stat"><b class="heroPct">' + statsOf(c).pct + '%</b><span>完成度</span></div>'
+      + '</div></section>';
+  }
+
+  function emptyHTML(c){
+    var name = c.name ? safeHTML(c.name) : '这门课';
+    return '<section class="empty card">'
+      + '<div class="empty-top"><span class="badge">待录入</span><span class="badge">模板已支持</span></div>'
+      + '<h2>' + name + ' 的资料还没接进来</h2>'
+      + '<p>抓取学习通里的章节树、作业原题和资料清单后，按下面的格式补一段数据，这个页面会自动长出和「概率论」一样的知识卡与刷题区。</p>'
+      + '<ul class="feat">'
+      + '<li><b>章节框架</b>按老师目录逐节整理</li>'
+      + '<li><b>双解知识卡</b>书面表达 + 人话讲解</li>'
+      + '<li><b>作业原题</b>点选项即判分，就地出解析</li>'
+      + '<li><b>必背 / 易错</b>每节拎出考点和坑</li>'
+      + '<li><b>资料清单</b>老师上传的课件与习题</li>'
+      + '<li><b>搜索</b>全课程知识点与题目秒查</li>'
+      + '</ul>'
+      + '<details class="schema"><summary>数据格式示例（一个章节块）</summary><pre>'
+      + '{ id:"python", name:"Python语言程序设计", teacher:"周洁",\n'
+      + '  chapters:[{\n'
+      + '    title:"第1章 Python基础",\n'
+      + '    pts:[{ t:"知识点标题",\n'
+      + '           f:"书面表达（可含 &lt;br&gt; 与公式）",\n'
+      + '           p:"说人话讲解",\n'
+      + '           k:["必背点"],\n'
+      + '           d:["易错点"] }],\n'
+      + '    quiz:[{ tp:"single", src:"作业1-1",\n'
+      + '            q:"题干", o:["A项","B项","C项","D项"],\n'
+      + '            a:"A", ex:"解析" }]\n'
+      + '  }] }\n'
+      + '</pre></details>'
+      + '</section>';
+  }
+
+  function renderPoint(p, ci, pi){
+    var kd = '';
+    if((p.k && p.k.length) || (p.d && p.d.length)){
+      kd = '<div class="grid">';
+      if(p.k && p.k.length){
+        kd += '<div class="box key"><span class="lab">必背</span><ul>' + p.k.map(function(x){ return '<li>' + safeHTML(x) + '</li>'; }).join('') + '</ul></div>';
+      }
+      if(p.d && p.d.length){
+        kd += '<div class="box trap"><span class="lab">易错</span><ul>' + p.d.map(function(x){ return '<li>' + safeHTML(x) + '</li>'; }).join('') + '</ul></div>';
+      }
+      kd += '</div>';
+    }
+    var pn = p.n || ((ci + 1) + '.' + (pi + 1));
+    return '<article class="pt">'
+      + '<h3><span class="pn">' + safeHTML(pn) + '</span>' + safeHTML(p.t) + '</h3>'
+      + '<div class="blk formal"><span class="lab">书面</span><div class="tx">' + safeHTML(stripLead(p.f || '', '书面：')) + '</div></div>'
+      + (p.p ? '<div class="blk plain"><span class="lab">说人话</span><div class="tx">' + safeHTML(stripLead(p.p, '通俗：')) + '</div></div>' : '')
+      + (p.x ? '<div class="blk exam"><span class="lab">考点</span><div class="tx">' + safeHTML(p.x) + '</div></div>' : '')
+      + kd + '</article>';
+  }
+
+  function renderQ(q, cid, ci, qi){
+    var tp = q.tp || (q.o ? 'single' : 'short');
+    var src = q.src ? '<span class="src">' + safeHTML(q.src) + '</span>' : '';
+    if(tp === 'short'){
+      return '<div class="q short" data-cid="' + escHTML(cid) + '" data-ci="' + ci + '" data-qi="' + qi + '">'
+        + '<div class="q-meta"><span class="badge">简答</span>' + src + '</div>'
+        + '<div class="q-text">' + safeHTML(q.q) + '</div>'
+        + '<div class="ans"><span class="lab">参考答案</span>' + safeHTML(q.a) + '</div>'
+        + (q.ex ? '<div class="explain"><span class="lab">解析</span>' + safeHTML(q.ex) + '</div>' : '')
+        + '</div>';
+    }
+    var opts = (q.o || []).map(function(o, i){
+      var L = 'ABCDEFG'[i];
+      return '<button class="opt' + (tp === 'multi' ? ' multi' : '') + '" data-l="' + L + '"><i>' + L + '</i><span>' + safeHTML(o) + '</span></button>';
+    }).join('');
+    return '<div class="q" data-cid="' + escHTML(cid) + '" data-ci="' + ci + '" data-qi="' + qi + '" data-tp="' + tp + '">'
+      + '<div class="q-meta"><span class="badge">' + (tp === 'multi' ? '多选' : '单选') + '</span>' + src + '<span class="qres"></span></div>'
+      + '<div class="q-text">' + safeHTML(q.q) + '</div>'
+      + '<div class="opts">' + opts + '</div>'
+      + '<div class="explain" hidden><span class="lab">解析</span><span class="tx">' + safeHTML(q.ex || '') + '</span></div>'
+      + '</div>';
+  }
+
+  function renderContent(c){
+    var html = heroHTML(c);
+    html += '<div class="filterbar" id="filterbar" hidden></div>';
+    if(!c.chapters.length){ html += emptyHTML(c); }
+    c.chapters.forEach(function(ch, ci){
+      var pts = ch.pts || [], quiz = ch.quiz || [];
+      html += '<section class="chapter" id="ch-' + ci + '" data-ci="' + ci + '">'
+        + '<div class="ch-head"><span class="ch-num">' + String(ci + 1).padStart(2, '0') + '</span>'
+        + '<div class="ch-title"><h2>' + safeHTML(ch.title) + '</h2><p>' + pts.length + ' 个知识点'
+        + (quiz.length ? (' · ' + quiz.length + ' 道自测') : '') + '</p></div></div>'
+        + pts.map(function(p, pi){ return renderPoint(p, ci, pi); }).join('')
+        + (quiz.length ? ('<div class="quiz"><div class="quiz-h"><span class="zt">随堂自测</span><span class="qh-sub">点选项即判分，就地看解析</span></div>'
+          + quiz.map(function(q, qi){ return renderQ(q, c.id, ci, qi); }).join('') + '</div>') : '')
+        + '</section>';
+    });
+    $('#content').innerHTML = html;
+    $$('.q[data-tp]').forEach(paintQ);
+  }
+
+  function renderTopStat(c){
+    var s = statsOf(c);
+    $('#topStat').textContent = c.chapters.length ? (s.answered + '/' + s.total) : '待录入';
+    $('#topSub').textContent = c.chapters.length ? ('正确 ' + s.correct + ' · ' + s.pct + '%') : '自测进度';
+  }
+
+  function renderCourse(){
+    var c = byId[state.cur];
+    if(!c) return;
+    document.getElementById('app').style.setProperty('--c', c.color);
+    document.title = c.name + ' · 期末复习';
+    renderTabs();
+    renderSide(c);
+    renderContent(c);
+    renderTopStat(c);
+    applyFilter();
+    observeChapters();
+  }
+
+  /* ---------- quiz judging ---------- */
+  function paintQ(qEl){
+    var cid = qEl.dataset.cid, ci = +qEl.dataset.ci, qi = +qEl.dataset.qi;
+    var q = quizOf(cid, ci, qi);
+    if(!q) return;
+    var ans = String(q.a || '').trim();
+    var st = state.answers[keyOf(cid, ci, qi)];
+    if(!st) return;
+    var res = $('.qres', qEl);
+    $$('.opt', qEl).forEach(function(btn){
+      var L = btn.dataset.l;
+      btn.classList.toggle('sel', !st.done && st.sel.indexOf(L) >= 0);
+      if(st.done){
+        if(ans.indexOf(L) >= 0) btn.classList.add('right');
+        if(st.sel.indexOf(L) >= 0 && ans.indexOf(L) < 0) btn.classList.add('wrong');
+      }
+    });
+    if(st.done){
+      qEl.setAttribute('data-done', '1');
+      if(res){
+        res.className = 'qres ' + (st.ok ? 'ok' : 'bad');
+        res.textContent = st.ok ? '答对' : ('答错 · 答案 ' + ans);
+      }
+      var ex = $('.explain', qEl);
+      if(ex) ex.hidden = false;
+    } else if(res){
+      res.className = 'qres';
+      res.textContent = st.sel.length ? ('已选 ' + st.sel.length + '/' + ans.length) : '';
+    }
+  }
+
+  function judgeMulti(st, ans){
+    var A = String(ans || '').split('');
+    if(st.sel.some(function(L){ return A.indexOf(L) < 0; })){ st.done = true; st.ok = false; return; }
+    if(A.every(function(L){ return st.sel.indexOf(L) >= 0; })){ st.done = true; st.ok = true; }
+  }
+
+  function updateProgressUI(){
+    var c = byId[state.cur];
+    var s = statsOf(c);
+    $$('.ctab').forEach(function(t){
+      var cc = byId[t.dataset.cid], ss = statsOf(cc), cnt = $('.cnt', t);
+      if(cnt) cnt.textContent = cc.chapters.length ? (ss.answered + '/' + ss.total) : '待录入';
+    });
+    var ring = $('.ring');
+    if(ring) ring.style.background = 'conic-gradient(var(--c) ' + s.pct + '%,#e9e3d7 0)';
+    var rb = $('.ring-in b'); if(rb) rb.textContent = s.pct + '%';
+    var pb = $('.prog-tx b'); if(pb) pb.textContent = s.answered + '/' + s.total;
+    var ps = $('.prog-tx span'); if(ps) ps.textContent = '已做 · 正确 ' + s.correct;
+    var hp = $('.heroPct'); if(hp) hp.textContent = s.pct + '%';
+    renderTopStat(c);
+  }
+
+  /* ---------- search ---------- */
+  function applyFilter(){
+    var q = state.q.toLowerCase();
+    var bar = $('#filterbar');
+    if(!bar) return;
+    if(!q){
+      $$('#content .pt, #content .q, #content .chapter, #content .quiz').forEach(function(el){ el.classList.remove('hide'); });
+      bar.hidden = true; bar.textContent = '';
+      return;
+    }
+    var mp = 0, mq = 0;
+    $$('#content .pt').forEach(function(el){
+      var hit = el.textContent.toLowerCase().indexOf(q) >= 0;
+      el.classList.toggle('hide', !hit); if(hit) mp++;
+    });
+    $$('#content .q').forEach(function(el){
+      var hit = el.textContent.toLowerCase().indexOf(q) >= 0;
+      el.classList.toggle('hide', !hit); if(hit) mq++;
+    });
+    $$('#content .chapter').forEach(function(ch){
+      var any = ch.querySelector('.pt:not(.hide), .q:not(.hide)');
+      ch.classList.toggle('hide', !any);
+    });
+    $$('#content .quiz').forEach(function(z){
+      var any = z.querySelector('.q:not(.hide)');
+      z.classList.toggle('hide', !any);
+    });
+    bar.hidden = false;
+    bar.textContent = (mp || mq) ? ('「' + state.q + '」：' + mp + ' 个知识点 · ' + mq + ' 道题') : ('没有找到「' + state.q + '」');
+  }
+
+  /* ---------- nav observer ---------- */
+  function observeChapters(){
+    if(observer) observer.disconnect();
+    if(!('IntersectionObserver' in window)) return;
+    observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        var ci = en.target.dataset.ci;
+        $$('.nav-item').forEach(function(n){ n.classList.toggle('on', n.dataset.target === 'ch-' + ci); });
+      });
+    }, { rootMargin: '-120px 0px -70% 0px' });
+    $$('.chapter').forEach(function(ch){ observer.observe(ch); });
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function(e){
+    var opt = e.target.closest('.opt');
+    if(opt){
+      var qEl = opt.closest('.q');
+      if(!qEl || !qEl.dataset.tp) return;
+      var cid = qEl.dataset.cid, ci = +qEl.dataset.ci, qi = +qEl.dataset.qi;
+      var q = quizOf(cid, ci, qi); if(!q) return;
+      var key = keyOf(cid, ci, qi);
+      var st = state.answers[key] || { sel: [], done: false, ok: false };
+      if(st.done) return;
+      var L = opt.dataset.l;
+      if(qEl.dataset.tp === 'multi'){
+        var i = st.sel.indexOf(L);
+        if(i >= 0) st.sel.splice(i, 1); else st.sel.push(L);
+        judgeMulti(st, q.a);
+      } else {
+        st.sel = [L]; st.done = true; st.ok = (L === String(q.a).trim());
+      }
+      state.answers[key] = st;
+      paintQ(qEl);
+      updateProgressUI();
+      return;
+    }
+
+    var tab = e.target.closest('.ctab');
+    if(tab && tab.dataset.cid !== state.cur){
+      state.cur = tab.dataset.cid;
+      state.q = ''; searchEl.value = '';
+      renderCourse();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    var nav = e.target.closest('.nav-item');
+    if(nav){
+      var target = document.getElementById(nav.dataset.target);
+      if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  searchEl.addEventListener('input', function(){
+    state.q = searchEl.value.trim();
+    applyFilter();
+  });
+
+  document.addEventListener('keydown', function(e){
+    var tag = (document.activeElement && document.activeElement.tagName) || '';
+    if(e.key === '/' && !/INPUT|TEXTAREA/.test(tag)){
+      e.preventDefault(); searchEl.focus();
+    }
+    if(e.key === 'Escape' && document.activeElement === searchEl){
+      searchEl.value = ''; state.q = ''; applyFilter(); searchEl.blur();
+    }
+  });
+
+  if(courses.length) renderCourse();
+  else $('#content').innerHTML = '<section class="empty card"><h2>还没有课程数据</h2><p>在 data 目录添加课程 js 后刷新即可。</p></section>';
+})();
+</script>
+</body>
+</html>
