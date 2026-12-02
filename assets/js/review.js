@@ -180,8 +180,8 @@
     var totalPoints = (PACK.chapters || []).reduce(function (a, c) { return a + (c.points || []).length; }, 0);
     var totalFormulas = (PACK.formulas || []).length || (PACK.chapters || []).reduce(function (a, c) { return a + (c.formulas || []).length; }, 0);
     var stat4, stat4Label;
-    if (vaultStats.mcq) { stat4 = '+ ' + vaultStats.mcq; stat4Label = '学习通原题（已归档）'; }
-    else if (vaultStats.materials) { stat4 = vaultStats.materials + ' 项'; stat4Label = '课程资料（已归档）'; }
+    if (vaultStats.mcq) { stat4 = '+ ' + vaultStats.mcq; stat4Label = '学习通原题'; }
+    else if (vaultStats.materials) { stat4 = vaultStats.materials + ' 项'; stat4Label = '课程资料'; }
     else if (totalFormulas) { stat4 = num(totalFormulas); stat4Label = '公式卡片'; }
     else { stat4 = num(totalPoints); stat4Label = '知识点'; }
     var html =
@@ -402,8 +402,8 @@
       '<div class="rv-card"><h2>🗓️ 三周复习安排</h2><div class="plan-list">' + plan + '</div>' +
         '<div class="guide-last">' + esc(g.lastWords || '') + '</div></div>' +
       (vaultRealCount().q || vaultRealCount().mats
-        ? '<div class="rv-card rv-muted">📌 该课老师在学习通发布的内容：<b>' + vaultLabel() + '</b>，已归档但未公开（不再提供解密）。复习请以公开练习与任课教师要求为准。</div>'
-        : '<div class="rv-card rv-muted">📌 本课程公开区由站内课程资料与学习通章节大纲整理；题目为同考点练习，不含老师原始测验。该课老师在平台未上传可归档的资料。复习时以任课教师要求为准。</div>');
+        ? '<div class="rv-card rv-muted">📌 本课另有学习通原题 <b>' + vaultLabel() + '</b>，见上方刷题区。</div>'
+        : '<div class="rv-card rv-muted">📌 本课程公开区由站内课程资料与学习通章节大纲整理；题目为同考点练习，不含老师原始测验。该课老师在平台未上传额外资料。复习时以任课教师要求为准。</div>');
     renderMath(panel);
   }
 
@@ -901,7 +901,7 @@
         var parts = [];
         if (realQ(m)) parts.push(realQ(m) + ' 道原题');
         if (realMats(m)) parts.push(realMats(m) + ' 项资料');
-        tag = '<span class="hub-tag vault">📦 已归档 ' + parts.join(' + ') + '</span>';
+        tag = '<span class="hub-tag vault">' + parts.join(' + ') + '</span>';
       } else {
         tag = '<span class="hub-tag plain">无老师资料</span>';
       }
@@ -924,10 +924,10 @@
           '<h1 class="review-title">复习中心</h1>' +
           '<span class="review-badge">🧀 全站 ' + slugs.length + ' 门</span>' +
         '</div>' +
-        '<p class="review-sub">每门课都配复习指导、知识点整合、分章刷题和大题模板。任课老师在学习通发布过的原始作业与资料，标注为「📦 已归档」并写明题量与资料数；老师在平台未上传资料的课程标为「无老师资料」。所有加密区已下线，不再需要密码。</p>' +
+        '<p class="review-sub">每门课都配复习指导、知识点整合、分章刷题和大题模板。课程卡片上直接标出可用题量与章节数；老师在平台未上传资料的课程标为「无老师资料」。</p>' +
         '<div class="review-stats">' +
           '<div class="rv-stat"><b>' + slugs.length + '</b><span>门课程复习包</span></div>' +
-          '<div class="rv-stat"><b>' + vaultCourses + '</b><span>门有老师归档资料</span></div>' +
+          '<div class="rv-stat"><b>' + vaultCourses + '</b><span>门含学习通原题</span></div>' +
           '<div class="rv-stat"><b>' + vaultQs + '</b><span>道学习通原题</span></div>' +
           '<div class="rv-stat"><b>' + mats + '</b><span>项课程资料</span></div>' +
         '</div>' +

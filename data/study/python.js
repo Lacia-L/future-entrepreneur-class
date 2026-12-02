@@ -1,4 +1,4 @@
-/* Python计算思维与程序设计实践（一） 复习包 · 自动生成，勿手改。源：site/data/courses.js */
+/* Python计算思维与程序设计实践（一） 复习包自动生成，勿手改。源：site/data/courses.js */
 window.STUDY_PACKS = window.STUDY_PACKS || {};
 window.STUDY_PACKS["python"] = {
  "meta": {
@@ -9,7 +9,7 @@ window.STUDY_PACKS["python"] = {
   "classname": "",
   "updated": "2026-11-27",
   "source": "学习通课程 + 站内课程资料",
-  "desc": "6 章 · 29 个知识点 · 19 道公开练习 · 20 道大题/简答",
+  "desc": "6 章29 个知识点19 道公开练习20 道大题/简答",
   "hasVault": true,
   "vaultStats": {
    "mcq": 0,
@@ -25,42 +25,42 @@ window.STUDY_PACKS["python"] = {
     "chapter": 1,
     "title": "Python 入门与基础语法",
     "level": "核心",
-    "why": "本章知识清单：解释器与运行方式 · 动态类型与基本数据类型 · 运算符（// % **）· 缩进规则 · 分支与循环。以下 3 选择 + 2 填空 + 2 大题覆盖全部知识点。",
+    "why": "本章知识清单：解释器与运行方式动态类型与基本数据类型运算符（// % **）缩进规则分支与循环。以下 3 选择 + 2 填空 + 2 大题覆盖全部知识点。",
     "exam": "选择 3、填空 2、应用 2"
    },
    {
     "chapter": 2,
     "title": "字符串与常用数据结构",
     "level": "核心",
-    "why": "本章知识清单：字符串方法与 f-string · 列表 list · 元组 tuple · 字典 dict · 集合 set。以下 4 选择 + 2 填空 + 2 大题覆盖全部知识点。",
+    "why": "本章知识清单：字符串方法与 f-string列表 list元组 tuple字典 dict集合 set。以下 4 选择 + 2 填空 + 2 大题覆盖全部知识点。",
     "exam": "选择 4、填空 2、应用 2"
    },
    {
     "chapter": 3,
     "title": "函数与模块",
     "level": "核心",
-    "why": "本章知识清单：函数定义与调用 · 默认参数/关键字参数 · return 与 None · 作用域 · 模块导入。以下 3 选择 + 1 填空 + 2 大题覆盖全部知识点。",
+    "why": "本章知识清单：函数定义与调用默认参数/关键字参数return 与 None作用域模块导入。以下 3 选择 + 1 填空 + 2 大题覆盖全部知识点。",
     "exam": "选择 3、填空 1、应用 2"
    },
    {
     "chapter": 4,
     "title": "文件操作与异常处理",
     "level": "核心",
-    "why": "本章知识清单：open 读写模式 · with 语句 · 中文编码 utf-8 · try-except · finally。以下 3 选择 + 1 填空 + 2 大题覆盖全部知识点。",
+    "why": "本章知识清单：open 读写模式with 语句中文编码 utf-8try-exceptfinally。以下 3 选择 + 1 填空 + 2 大题覆盖全部知识点。",
     "exam": "选择 3、填空 1、应用 2"
    },
    {
     "chapter": 5,
     "title": "数据分析入门",
     "level": "核心",
-    "why": "本章知识清单：numpy 数组 · pandas DataFrame · read_csv 读表 · groupby 分组汇总 · matplotlib 绘图。以下 3 选择 + 1 填空…",
+    "why": "本章知识清单：numpy 数组pandas DataFrameread_csv 读表groupby 分组汇总matplotlib 绘图。以下 3 选择 + 1 填空…",
     "exam": "选择 3、填空 1、应用 2"
    },
    {
     "chapter": 6,
     "title": "面向对象与综合应用",
     "level": "核心",
-    "why": "本章知识清单：类与对象 · __init__ 与 self · 方法 method · 综合项目（成绩统计脚本）。以下 3 选择 + 1 填空 + 2 大题覆盖全部知识点。",
+    "why": "本章知识清单：类与对象__init__ 与 self方法 method综合项目（成绩统计脚本）。以下 3 选择 + 1 填空 + 2 大题覆盖全部知识点。",
     "exam": "选择 3、填空 1、应用 2"
    }
   ],
@@ -89,15 +89,15 @@ window.STUDY_PACKS["python"] = {
   ],
   "pitfalls": [
    {
-    "title": "运算符 · 易错提醒",
+    "title": "运算符易错提醒",
     "body": "// 是整除：只取整数部分、小数直接扔掉，7//2 = 3（注意不是四舍五入成 4）。"
    },
    {
-    "title": "字符串方法 · 易错提醒",
+    "title": "字符串方法易错提醒",
     "body": "注意：len 数的是可见字符，不含任何引号。"
    },
    {
-    "title": "pandas DataFrame · 易错提醒",
+    "title": "pandas DataFrame易错提醒",
     "body": "用统一缩写方便抄代码、看别人的教程。"
    },
    {
@@ -107,7 +107,7 @@ window.STUDY_PACKS["python"] = {
   ],
   "plan": [
    {
-    "phase": "第 1-2 天 · 建框架",
+    "phase": "第 1-2 天建框架",
     "tasks": [
      "过第 1-3 章知识地图，重点看术语和公式卡",
      "每章用 3 句话复述：讲什么、核心结论/公式、怎么考"
@@ -115,7 +115,7 @@ window.STUDY_PACKS["python"] = {
     "goal": "合上书能说出每章 3 个关键词"
    },
    {
-    "phase": "第 3-5 天 · 刷题找漏",
+    "phase": "第 3-5 天刷题找漏",
     "tasks": [
      "按章刷完全部 19 道公开练习，错题自动进错题本",
      "错题当天二刷，回知识点页补对应段落"
@@ -123,7 +123,7 @@ window.STUDY_PACKS["python"] = {
     "goal": "正确率稳定在 80% 以上"
    },
    {
-    "phase": "考前 1-2 天 · 收口",
+    "phase": "考前 1-2 天收口",
     "tasks": [
      "简答专项过 20 题，只看步骤顺序与关键词",
      "默写每章公式卡 / 核心结论",
@@ -138,7 +138,7 @@ window.STUDY_PACKS["python"] = {
   {
    "index": 1,
    "title": "Python 入门与基础语法",
-   "summary": "本章知识清单：解释器与运行方式 · 动态类型与基本数据类型 · 运算符（// % **）· 缩进规则 · 分支与循环。以下 3 选择 + 2 填空 + 2 大题覆盖全部知识点。",
+   "summary": "本章知识清单：解释器与运行方式动态类型与基本数据类型运算符（// % **）缩进规则分支与循环。以下 3 选择 + 2 填空 + 2 大题覆盖全部知识点。",
    "points": [
     {
      "code": "1.1",
@@ -342,7 +342,7 @@ window.STUDY_PACKS["python"] = {
      "options": [],
      "answer": "输出 <code>55</code>。",
      "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>这是“累加器”套路：s 先清 0，for 让 i 从 1 走到 10（range(1,11) 含头不含尾，正好 1~10），每轮 s += i：s = 1+2+…+10 = 55。<b>经管类比：10 个月销售额逐月累加得全年总额。</b></p>",
-     "kp": "📎 知识点：for 循环 · 累加器",
+     "kp": "📎 知识点：for 循环累加器",
      "_chapter": 1
     },
     {
@@ -357,7 +357,7 @@ window.STUDY_PACKS["python"] = {
      "options": [],
      "answer": "<div class=\"md\"><pre><code>score = int(input(\"请输入成绩：\"))\nif score &gt;= 90:\n    print(\"优\")\nelif score &gt;= 60:\n    print(\"及格\")\nelse:\n    print(\"不及格\")</code></pre></div>",
      "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>三个要点：<b>① input 拿到的是字符串，必须 int() 转成数字才能比较；② 分支用 if-elif-else，条件从大到小写——先判 ≥90，剩下的再判 ≥60，顺序反了会把 95 误判成“及格”；③ 注意 if/elif/else 末尾的冒号和下方缩进。</b>测试：输入 95 → 优；输入 72 → 及格；输入 55 → 不及格。</p>",
-     "kp": "📎 知识点：if-elif-else 多分支 · input 类型转换",
+     "kp": "📎 知识点：if-elif-else 多分支input 类型转换",
      "_chapter": 1
     }
    ]
@@ -365,7 +365,7 @@ window.STUDY_PACKS["python"] = {
   {
    "index": 2,
    "title": "字符串与常用数据结构",
-   "summary": "本章知识清单：字符串方法与 f-string · 列表 list · 元组 tuple · 字典 dict · 集合 set。以下 4 选择 + 2 填空 + 2 大题覆盖全部知识点。",
+   "summary": "本章知识清单：字符串方法与 f-string列表 list元组 tuple字典 dict集合 set。以下 4 选择 + 2 填空 + 2 大题覆盖全部知识点。",
    "points": [
     {
      "code": "2.1",
@@ -595,7 +595,7 @@ window.STUDY_PACKS["python"] = {
      "options": [],
      "answer": "输出 <code>2500</code>。",
      "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>sales.values() 取出所有值：1200、800、500；循环累加 total = 1200+800+500 = 2500。<b>经管类比：三种水果销售额加总得当日总营业额。</b>更简洁的写法其实是 sum(sales.values())。</p>",
-     "kp": "📎 知识点：遍历字典 values() · 累加",
+     "kp": "📎 知识点：遍历字典 values()累加",
      "_chapter": 2
     },
     {
@@ -610,7 +610,7 @@ window.STUDY_PACKS["python"] = {
      "options": [],
      "answer": "<div class=\"md\"><pre><code>scores = [88, 92, 75, 95, 60]\nprint(\"最高分：\", max(scores))\nprint(\"最低分：\", min(scores))\navg = sum(scores) / len(scores)\nprint(\"平均分：\", round(avg, 1))</code></pre></div>",
      "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>Python 内置三个帮手：<b>max() 找最大、min() 找最小、sum() 求和、len() 数个数</b>，不用写循环擂台赛。平均分 = 总分 ÷ 人数 = 410/5 = 82.0；round(x, 1) 保留 1 位小数。输出：最高分 95、最低分 60、平均分 82.0。</p>",
-     "kp": "📎 知识点：列表统计 max/min/sum/len · round",
+     "kp": "📎 知识点：列表统计 max/min/sum/lenround",
      "_chapter": 2
     }
    ]
@@ -618,7 +618,7 @@ window.STUDY_PACKS["python"] = {
   {
    "index": 3,
    "title": "函数与模块",
-   "summary": "本章知识清单：函数定义与调用 · 默认参数/关键字参数 · return 与 None · 作用域 · 模块导入。以下 3 选择 + 1 填空 + 2 大题覆盖全部知识点。",
+   "summary": "本章知识清单：函数定义与调用默认参数/关键字参数return 与 None作用域模块导入。以下 3 选择 + 1 填空 + 2 大题覆盖全部知识点。",
    "points": [
     {
      "code": "3.1",
@@ -793,7 +793,7 @@ window.STUDY_PACKS["python"] = {
      "options": [],
      "answer": "sqrt",
      "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>import math 后，math.sqrt(9) = 3.0；math.pi 是圆周率；math.floor(3.7) = 3。也可以 from math import sqrt，之后直接 sqrt(9)。</p>",
-     "kp": "📎 知识点：import math · sqrt",
+     "kp": "📎 知识点：import mathsqrt",
      "_chapter": 3
     },
     {
@@ -831,7 +831,7 @@ window.STUDY_PACKS["python"] = {
   {
    "index": 4,
    "title": "文件操作与异常处理",
-   "summary": "本章知识清单：open 读写模式 · with 语句 · 中文编码 utf-8 · try-except · finally。以下 3 选择 + 1 填空 + 2 大题覆盖全部知识点。",
+   "summary": "本章知识清单：open 读写模式with 语句中文编码 utf-8try-exceptfinally。以下 3 选择 + 1 填空 + 2 大题覆盖全部知识点。",
    "points": [
     {
      "code": "4.1",
@@ -1032,7 +1032,7 @@ window.STUDY_PACKS["python"] = {
      "options": [],
      "answer": "<div class=\"md\"><pre><code>try:\n    n = float(input(\"请输入数字：\"))\n    print(\"倒数：\", 1 / n)\nexcept ValueError:\n    print(\"请输入数字！\")\nexcept ZeroDivisionError:\n    print(\"不能除以 0！\")\nfinally:\n    print(\"计算结束\")</code></pre></div>",
      "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>两类典型异常：<b>float(\"abc\") 抛 ValueError</b>（不是数字）；<b>1/0 抛 ZeroDivisionError</b>。try 里放两句危险操作，except 分别接住，finally 保证“计算结束”一定打印。测试：输入 abc → 提示请输入数字；输入 0 → 提示不能除以 0；输入 4 → 输出倒数 0.25。</p>",
-     "kp": "📎 知识点：多分支异常捕获 · finally 收尾",
+     "kp": "📎 知识点：多分支异常捕获finally 收尾",
      "_chapter": 4
     }
    ]
@@ -1040,7 +1040,7 @@ window.STUDY_PACKS["python"] = {
   {
    "index": 5,
    "title": "数据分析入门",
-   "summary": "本章知识清单：numpy 数组 · pandas DataFrame · read_csv 读表 · groupby 分组汇总 · matplotlib 绘图。以下 3 选择 + 1 填空 + 2 大题覆盖全部知识点。",
+   "summary": "本章知识清单：numpy 数组pandas DataFrameread_csv 读表groupby 分组汇总matplotlib 绘图。以下 3 选择 + 1 填空 + 2 大题覆盖全部知识点。",
    "points": [
     {
      "code": "5.1",
@@ -1219,7 +1219,7 @@ window.STUDY_PACKS["python"] = {
      "options": [],
      "answer": "① 读入 sales.csv 成表格；② 打印前 5 行检查数据；③ 求全部销售额总计；④ 按门店分组汇总各店销售额（相当于 Excel 数据透视表）。",
      "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>这是一个标准的“月报分析四步走”：<b>读表 → 瞄一眼（head）→ 算总账（sum）→ 分组比店（groupby）</b>。groupby 就是“先分班、再算每班总分”——一行代码替代手动分表透视。</p>",
-     "kp": "📎 知识点：pandas 读表 · 汇总 · groupby",
+     "kp": "📎 知识点：pandas 读表汇总groupby",
      "_chapter": 5
     },
     {
@@ -1234,7 +1234,7 @@ window.STUDY_PACKS["python"] = {
      "options": [],
      "answer": "<div class=\"md\"><pre><code>import matplotlib.pyplot as plt\nmonths = [\"1月\", \"2月\", \"3月\"]\nrevenue = [12, 15, 18]\nplt.plot(months, revenue)\nplt.title(\"月度销售额趋势（万元）\")\nplt.savefig(\"trend.png\")</code></pre></div>",
      "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>三步：plt.plot(x 轴, y 轴) 画线 → plt.title() 加标题 → plt.savefig() 存成 png。<b>“数据是菜，图表是摆盘”</b>——这张折线图适合放进月度经营分析报告、给老板看增长趋势；给老板讲占比则把 plot 换成 plt.bar 柱状图。</p>",
-     "kp": "📎 知识点：matplotlib 折线图 · 经管可视化",
+     "kp": "📎 知识点：matplotlib 折线图经管可视化",
      "_chapter": 5
     }
    ]
@@ -1242,7 +1242,7 @@ window.STUDY_PACKS["python"] = {
   {
    "index": 6,
    "title": "面向对象与综合应用",
-   "summary": "本章知识清单：类与对象 · __init__ 与 self · 方法 method · 综合项目（成绩统计脚本）。以下 3 选择 + 1 填空 + 2 大题覆盖全部知识点。",
+   "summary": "本章知识清单：类与对象__init__ 与 self方法 method综合项目（成绩统计脚本）。以下 3 选择 + 1 填空 + 2 大题覆盖全部知识点。",
    "points": [
     {
      "code": "6.1",
@@ -1421,7 +1421,7 @@ window.STUDY_PACKS["python"] = {
      "options": [],
      "answer": "输出 <code>张三 及格</code>。",
      "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>Student(\"张三\", 85) 造出对象 s，__init__ 装好 name=张三、score=85；s.name 取出“张三”；调 s.grade() 时 self 就是 s 自己，85 ≥ 60 返回“及格”。<b>方法就是“对象自己的功能”——车自己会报状态。</b></p>",
-     "kp": "📎 知识点：类定义 · 属性访问 · 方法调用",
+     "kp": "📎 知识点：类定义属性访问方法调用",
      "_chapter": 6
     },
     {
@@ -1792,7 +1792,7 @@ window.STUDY_PACKS["python"] = {
    {
     "id": "s1",
     "chapter": 1,
-    "title": "填空 · 缩进规则",
+    "title": "填空缩进规则",
     "prompt": "Python 用 （　）（习惯 4 个空格）来划分代码块，而不是花括号 {}。",
     "steps": [
      "空格答案：缩进",
@@ -1807,7 +1807,7 @@ window.STUDY_PACKS["python"] = {
    {
     "id": "s2",
     "chapter": 1,
-    "title": "填空 · 分支与循环",
+    "title": "填空分支与循环",
     "prompt": "range(1, 5) 产生的整数序列是 （　）（含头不含尾）。",
     "steps": [
      "空格答案：1, 2, 3, 4",
@@ -1822,7 +1822,7 @@ window.STUDY_PACKS["python"] = {
    {
     "id": "s3",
     "chapter": 1,
-    "title": "应用 · 程序阅读",
+    "title": "应用程序阅读",
     "prompt": "阅读下面程序，写出输出结果： s = 0 for i in range(1, 11): s = s + i print(s)",
     "steps": [
      "输出 55"
@@ -1837,7 +1837,7 @@ window.STUDY_PACKS["python"] = {
    {
     "id": "s4",
     "chapter": 1,
-    "title": "应用 · 编程",
+    "title": "应用编程",
     "prompt": "编写程序：从键盘输入一个百分制成绩 score（整数），按规则输出等级：≥90 输出“优”，60~89 输出“及格”，<60 输出“不及格”。",
     "steps": [
      "score = int(input(\"请输入成绩：\"))",
@@ -1860,7 +1860,7 @@ window.STUDY_PACKS["python"] = {
    {
     "id": "s5",
     "chapter": 2,
-    "title": "填空 · f-string格式化",
+    "title": "填空f-string格式化",
     "prompt": "已知 name = \"城东店\"，f\"{name}本月销售额为12000元\" 的结果是 （　）。",
     "steps": [
      "空格答案：城东店本月销售额为12000元",
@@ -1875,7 +1875,7 @@ window.STUDY_PACKS["python"] = {
    {
     "id": "s6",
     "chapter": 2,
-    "title": "填空 · 集合set",
+    "title": "填空集合set",
     "prompt": "把列表 [\"张三\",\"李四\",\"张三\",\"王五\",\"张三\"] 去重，一句写法是 list(（　）(名单))。",
     "steps": [
      "空格答案：set",
@@ -1892,7 +1892,7 @@ window.STUDY_PACKS["python"] = {
    {
     "id": "s7",
     "chapter": 2,
-    "title": "应用 · 程序阅读",
+    "title": "应用程序阅读",
     "prompt": "阅读程序，写出输出： sales = {\"苹果\": 1200, \"香蕉\": 800, \"橙子\": 500} total = 0 for v in sales.values(): total = total + v print(total)",
     "steps": [
      "输出 2500"
@@ -1907,7 +1907,7 @@ window.STUDY_PACKS["python"] = {
    {
     "id": "s8",
     "chapter": 2,
-    "title": "应用 · 编程",
+    "title": "应用编程",
     "prompt": "编写程序：列表 scores = [88, 92, 75, 95, 60]，求最高分、最低分和平均分（保留 1 位小数）。",
     "steps": [
      "scores = [88, 92, 75, 95, 60]",
@@ -1926,7 +1926,7 @@ window.STUDY_PACKS["python"] = {
    {
     "id": "s9",
     "chapter": 3,
-    "title": "填空 · 模块导入",
+    "title": "填空模块导入",
     "prompt": "导入数学模块后，计算 √9 写成 math.（　）(9)，结果为 3.0。",
     "steps": [
      "空格答案：sqrt",
@@ -1941,7 +1941,7 @@ window.STUDY_PACKS["python"] = {
    {
     "id": "s10",
     "chapter": 3,
-    "title": "应用 · 程序阅读",
+    "title": "应用程序阅读",
     "prompt": "阅读程序，写出输出： def average(a, b): return (a + b) / 2 r = average(80, 90) print(r)",
     "steps": [
      "输出 85.0"
@@ -1958,7 +1958,7 @@ window.STUDY_PACKS["python"] = {
    {
     "id": "s11",
     "chapter": 3,
-    "title": "应用 · 简答",
+    "title": "应用简答",
     "prompt": "阅读程序并回答问题： x = 1 def f(): x = 10 print(x) f() print(x) (1) 两行 print 分别输出什么？(2) 为什么两次 x 的值不一样？",
     "steps": [
      "(1) 先输出 10，再输出 1",
@@ -1976,7 +1976,7 @@ window.STUDY_PACKS["python"] = {
    {
     "id": "s12",
     "chapter": 4,
-    "title": "填空 · finally",
+    "title": "填空finally",
     "prompt": "try-except 结构中，无论是否出错都必定执行的收尾块是 （　）。",
     "steps": [
      "空格答案：finally",
@@ -1991,7 +1991,7 @@ window.STUDY_PACKS["python"] = {
    {
     "id": "s13",
     "chapter": 4,
-    "title": "应用 · 程序阅读",
+    "title": "应用程序阅读",
     "prompt": "阅读下面代码，说明每一行的作用及最终结果： with open(\"out.txt\", \"w\", encoding=\"utf-8\") as f: f.write(\"总计：12000 元\\n\") with open(\"out.txt\", \"r\", encoding=\"utf-8\") as f: print(f.read())",
     "steps": [
      "先以写入模式打开 out.txt 写入一行“总计：12000 元”并自动关闭",
@@ -2009,7 +2009,7 @@ window.STUDY_PACKS["python"] = {
    {
     "id": "s14",
     "chapter": 4,
-    "title": "应用 · 编程",
+    "title": "应用编程",
     "prompt": "编写程序：请用户输入一个数字，计算它的倒数（1/n）并输出；若用户输入的不是数字或输入 0，程序不崩溃，分别提示“请输入数字！”和“不能除以 0！”，最后打印“计算结束”。",
     "steps": [
      "try:",
@@ -2033,7 +2033,7 @@ window.STUDY_PACKS["python"] = {
    {
     "id": "s15",
     "chapter": 5,
-    "title": "填空 · numpy数组",
+    "title": "填空numpy数组",
     "prompt": "已知 import numpy as np，np.array([1,2,3]).mean() 的结果是 （　）。",
     "steps": [
      "空格答案：2.0",
@@ -2048,7 +2048,7 @@ window.STUDY_PACKS["python"] = {
    {
     "id": "s16",
     "chapter": 5,
-    "title": "应用 · 程序阅读",
+    "title": "应用程序阅读",
     "prompt": "阅读程序，说出这段经管分析脚本做了哪几件事： import pandas as pd df = pd.read_csv(\"sales.csv\") print(df.head()) print(df[\"销售额\"].sum()) print(df.groupby(\"门店\")[\"销售额\"].sum())",
     "steps": [
      "① 读入 sales.csv 成表格",
@@ -2066,7 +2066,7 @@ window.STUDY_PACKS["python"] = {
    {
     "id": "s17",
     "chapter": 5,
-    "title": "应用 · 简答",
+    "title": "应用简答",
     "prompt": "公司 1~3 月销售额分别为 12、15、18（万元）。请写出：(1) 用 matplotlib 画折线图展示趋势的关键代码；(2) 一句话说明这张图适合放进什么经管场景。",
     "steps": [
      "import matplotlib.pyplot as plt",
@@ -2086,7 +2086,7 @@ window.STUDY_PACKS["python"] = {
    {
     "id": "s18",
     "chapter": 6,
-    "title": "填空 · __init__与self",
+    "title": "填空__init__与self",
     "prompt": "创建对象的写法：s = （　）（类名加括号传参）。",
     "steps": [
      "空格答案：Student(\"张三\", 85)",
@@ -2101,7 +2101,7 @@ window.STUDY_PACKS["python"] = {
    {
     "id": "s19",
     "chapter": 6,
-    "title": "应用 · 程序阅读",
+    "title": "应用程序阅读",
     "prompt": "阅读程序，写出输出： class Student: def __init__(self, name, score): self.name = name self.score = score def grade(self): if self.score >= 60: return \"及格\" return \"不及格\" s = Student(\"张三\", 85) print(s.name, s.grade())",
     "steps": [
      "输出 张三 及格"
@@ -2116,7 +2116,7 @@ window.STUDY_PACKS["python"] = {
    {
     "id": "s20",
     "chapter": 6,
-    "title": "应用 · 编程",
+    "title": "应用编程",
     "prompt": "综合编程：定义一个 Book 类，属性为书名 name 和价格 price；方法 show() 返回形如“《活着》：39.5 元”的字符串。然后造两本书并打印。",
     "steps": [
      "class Book:",
@@ -2137,5 +2137,5 @@ window.STUDY_PACKS["python"] = {
    }
   ]
  },
- "footer": "公开区为站内课程资料整理的同考点练习；老师原始测验与资料在加密资料库。"
+ "footer": "公开区为站内课程资料整理的同考点练习；老师原始测验与资料在。"
 };

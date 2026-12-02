@@ -1,4 +1,4 @@
-/* JAVA语言程序设计 复习包 · 自动生成，勿手改。源：site/data/courses.js */
+/* JAVA语言程序设计 复习包自动生成，勿手改。源：site/data/courses.js */
 window.STUDY_PACKS = window.STUDY_PACKS || {};
 window.STUDY_PACKS["java"] = {
  "meta": {
@@ -9,7 +9,7 @@ window.STUDY_PACKS["java"] = {
   "classname": "",
   "updated": "2026-11-27",
   "source": "学习通课程 + 站内课程资料",
-  "desc": "6 章 · 28 个知识点 · 19 道公开练习 · 18 道大题/简答 · 8 项课程资料（加密）",
+  "desc": "6 章28 个知识点19 道公开练习18 道大题/简答8 项课程资料（加密）",
   "hasVault": true,
   "vaultStats": {
    "mcq": 0,
@@ -25,42 +25,42 @@ window.STUDY_PACKS["java"] = {
     "chapter": 1,
     "title": "Java 语言入门与基础语法",
     "level": "核心",
-    "why": "本章知识清单：JDK/JRE/JVM · main 方法入口 · 8 种基本数据类型 · 数组与下标。以下 3 选择 + 1 填空 + 1 程序阅读题 + 1 编程题覆盖全部知识点。",
+    "why": "本章知识清单：JDK/JRE/JVMmain 方法入口8 种基本数据类型数组与下标。以下 3 选择 + 1 填空 + 1 程序阅读题 + 1 编程题覆盖全部知识点。",
     "exam": "选择 3、填空 1、应用 2"
    },
    {
     "chapter": 2,
     "title": "面向对象基础",
     "level": "核心",
-    "why": "本章知识清单：类与对象 · 构造方法 · 封装 private · this 引用 · static。以下 3 选择 + 1 填空 + 1 程序阅读题 + 1 简答题覆盖全部知识点。",
+    "why": "本章知识清单：类与对象构造方法封装 privatethis 引用static。以下 3 选择 + 1 填空 + 1 程序阅读题 + 1 简答题覆盖全部知识点。",
     "exam": "选择 3、填空 1、应用 1、简答 1"
    },
    {
     "chapter": 3,
     "title": "继承、多态与接口",
     "level": "核心",
-    "why": "本章知识清单：继承 extends · 方法重写 · 多态向上转型 · 抽象类 · 接口 implements。以下 3 选择 + 1 填空 + 1 程序阅读题 + 1 简答题覆盖全部知识点。",
+    "why": "本章知识清单：继承 extends方法重写多态向上转型抽象类接口 implements。以下 3 选择 + 1 填空 + 1 程序阅读题 + 1 简答题覆盖全部知识点。",
     "exam": "选择 3、填空 1、应用 1、简答 1"
    },
    {
     "chapter": 4,
     "title": "异常处理与常用类",
     "level": "核心",
-    "why": "本章知识清单：异常体系（Exception）· try-catch-finally · String 不可变 · StringBuilder · 包装类。以下 3 选择 + 1 填空 + …",
+    "why": "本章知识清单：异常体系（Exception）try-catch-finallyString 不可变StringBuilder包装类。以下 3 选择 + 1 填空 + …",
     "exam": "选择 3、填空 1、应用 1、简答 1"
    },
    {
     "chapter": 5,
     "title": "集合框架",
     "level": "核心",
-    "why": "本章知识清单：ArrayList（List）· HashSet（Set）· HashMap（Map）· 泛型 · 遍历。以下 4 选择 + 1 填空 + 1 程序阅读题 + 1 编程题覆盖…",
+    "why": "本章知识清单：ArrayList（List）HashSet（Set）HashMap（Map）泛型遍历。以下 4 选择 + 1 填空 + 1 程序阅读题 + 1 编程题覆盖…",
     "exam": "选择 4、填空 1、应用 2"
    },
    {
     "chapter": 6,
     "title": "多线程与输入输出",
     "level": "核心",
-    "why": "本章知识清单：Thread/Runnable 两种实现 · start() 与 run() 区别 · synchronized 同步 · File 与字节流/字符流。本章为选修拔高内容，简…",
+    "why": "本章知识清单：Thread/Runnable 两种实现start() 与 run() 区别synchronized 同步File 与字节流/字符流。本章为选修拔高内容，简…",
     "exam": "选择 3、填空 1、简答 2"
    }
   ],
@@ -89,15 +89,15 @@ window.STUDY_PACKS["java"] = {
   ],
   "pitfalls": [
    {
-    "title": "封装 · 易错提醒",
+    "title": "封装易错提醒",
     "body": "继承 extends、多态父类引用指向子类对象，别混。"
    },
    {
-    "title": "继承 · 易错提醒",
+    "title": "继承易错提醒",
     "body": "extends 继承父类，implements 实现接口——两个关键字千万别混。"
    },
    {
-    "title": "异常体系 · 易错提醒",
+    "title": "异常体系易错提醒",
     "body": "注意题干“程序异常类”：Exception 是程序错误异常的父类，可以 try-catch；"
    },
    {
@@ -107,7 +107,7 @@ window.STUDY_PACKS["java"] = {
   ],
   "plan": [
    {
-    "phase": "第 1-2 天 · 建框架",
+    "phase": "第 1-2 天建框架",
     "tasks": [
      "过第 1-3 章知识地图，重点看术语和公式卡",
      "每章用 3 句话复述：讲什么、核心结论/公式、怎么考"
@@ -115,7 +115,7 @@ window.STUDY_PACKS["java"] = {
     "goal": "合上书能说出每章 3 个关键词"
    },
    {
-    "phase": "第 3-5 天 · 刷题找漏",
+    "phase": "第 3-5 天刷题找漏",
     "tasks": [
      "按章刷完全部 19 道公开练习，错题自动进错题本",
      "错题当天二刷，回知识点页补对应段落"
@@ -123,7 +123,7 @@ window.STUDY_PACKS["java"] = {
     "goal": "正确率稳定在 80% 以上"
    },
    {
-    "phase": "考前 1-2 天 · 收口",
+    "phase": "考前 1-2 天收口",
     "tasks": [
      "简答专项过 18 题，只看步骤顺序与关键词",
      "默写每章公式卡 / 核心结论",
@@ -138,7 +138,7 @@ window.STUDY_PACKS["java"] = {
   {
    "index": 1,
    "title": "Java 语言入门与基础语法",
-   "summary": "本章知识清单：JDK/JRE/JVM · main 方法入口 · 8 种基本数据类型 · 数组与下标。以下 3 选择 + 1 填空 + 1 程序阅读题 + 1 编程题覆盖全部知识点。",
+   "summary": "本章知识清单：JDK/JRE/JVMmain 方法入口8 种基本数据类型数组与下标。以下 3 选择 + 1 填空 + 1 程序阅读题 + 1 编程题覆盖全部知识点。",
    "points": [
     {
      "code": "1.1",
@@ -246,7 +246,7 @@ window.STUDY_PACKS["java"] = {
      ],
      "answer": "<b>B</b>",
      "explain": "<span class=\"ans-label\">详细解析</span>\n                <p><b>javac</b> 是编译器，把 .java 源代码编译成 .class 字节码文件；编译成功后再用 <b>java HelloWorld</b>（不带 .class）运行。记忆：先“javac 翻译”，再“java 运行”。</p>",
-     "kp": "📎 知识点：JDK · 编译与运行命令",
+     "kp": "📎 知识点：JDK编译与运行命令",
      "_chapter": 1
     },
     {
@@ -313,7 +313,7 @@ window.STUDY_PACKS["java"] = {
      "options": [],
      "answer": "输出 <code>150</code>。",
      "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>循环把 a[0]~a[4] 逐个累加：10+20+30+40+50 = 150。<b>累加器套路：s 先清 0，循环条件 i &lt; a.length（不是 &lt;=，否则越界）。</b>经管类比：5 个门店销售额存入数组，循环累加得总额。</p>",
-     "kp": "📎 知识点：数组遍历 · 累加器",
+     "kp": "📎 知识点：数组遍历累加器",
      "_chapter": 1
     },
     {
@@ -328,7 +328,7 @@ window.STUDY_PACKS["java"] = {
      "options": [],
      "answer": "<div class=\"md\"><pre><code>public class Avg {\n    public static void main(String[] args) {\n        int[] scores = {85, 92, 78, 90, 66};\n        int sum = 0;\n        for (int i = 0; i &lt; scores.length; i++) {\n            sum = sum + scores[i];\n        }\n        System.out.println(sum / scores.length);\n    }\n}</code></pre></div>",
      "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>三步：<b>①累加器 sum 清 0；②for 循环把每个成绩加进 sum（总和 411）；③总和除以个数 5 得 82（整数除法截断）。</b>注意数组长度用 scores.length，不是写死 5——换数据不用改代码。</p>",
-     "kp": "📎 知识点：数组遍历求和 · 编程题",
+     "kp": "📎 知识点：数组遍历求和编程题",
      "_chapter": 1
     }
    ]
@@ -336,7 +336,7 @@ window.STUDY_PACKS["java"] = {
   {
    "index": 2,
    "title": "面向对象基础",
-   "summary": "本章知识清单：类与对象 · 构造方法 · 封装 private · this 引用 · static。以下 3 选择 + 1 填空 + 1 程序阅读题 + 1 简答题覆盖全部知识点。",
+   "summary": "本章知识清单：类与对象构造方法封装 privatethis 引用static。以下 3 选择 + 1 填空 + 1 程序阅读题 + 1 简答题覆盖全部知识点。",
    "points": [
     {
      "code": "2.1",
@@ -540,7 +540,7 @@ window.STUDY_PACKS["java"] = {
   {
    "index": 3,
    "title": "继承、多态与接口",
-   "summary": "本章知识清单：继承 extends · 方法重写 · 多态向上转型 · 抽象类 · 接口 implements。以下 3 选择 + 1 填空 + 1 程序阅读题 + 1 简答题覆盖全部知识点。",
+   "summary": "本章知识清单：继承 extends方法重写多态向上转型抽象类接口 implements。以下 3 选择 + 1 填空 + 1 程序阅读题 + 1 简答题覆盖全部知识点。",
    "points": [
     {
      "code": "3.1",
@@ -707,7 +707,7 @@ window.STUDY_PACKS["java"] = {
      "options": [],
      "answer": "向上转型",
      "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>把子类对象“当父类看”叫向上转型——自动完成、安全。调用重写方法时，实际执行的是子类版本，这就是多态：同一句 p.sayHi()，学生叫、老师叫各不相同。</p>",
-     "kp": "📎 知识点：多态 · 向上转型",
+     "kp": "📎 知识点：多态向上转型",
      "_chapter": 3
     },
     {
@@ -722,7 +722,7 @@ window.STUDY_PACKS["java"] = {
      "options": [],
      "answer": "输出 <code>学生你好</code>。",
      "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>虽然 p 的类型是 Person（父类），但<b>实际 new 的是 Student 对象</b>，调用重写方法 sayHi() 时执行子类版本——这就是多态。“父类的牌子，子类的活”。</p>",
-     "kp": "📎 知识点：多态 · 重写方法动态绑定",
+     "kp": "📎 知识点：多态重写方法动态绑定",
      "_chapter": 3
     },
     {
@@ -744,7 +744,7 @@ window.STUDY_PACKS["java"] = {
   {
    "index": 4,
    "title": "异常处理与常用类",
-   "summary": "本章知识清单：异常体系（Exception）· try-catch-finally · String 不可变 · StringBuilder · 包装类。以下 3 选择 + 1 填空 + 1 程序阅读题 + 1 简答题覆盖全部知识点。",
+   "summary": "本章知识清单：异常体系（Exception）try-catch-finallyString 不可变StringBuilder包装类。以下 3 选择 + 1 填空 + 1 程序阅读题 + 1 简答题覆盖全部知识点。",
    "points": [
     {
      "code": "4.1",
@@ -948,7 +948,7 @@ window.STUDY_PACKS["java"] = {
   {
    "index": 5,
    "title": "集合框架",
-   "summary": "本章知识清单：ArrayList（List）· HashSet（Set）· HashMap（Map）· 泛型 · 遍历。以下 4 选择 + 1 填空 + 1 程序阅读题 + 1 编程题覆盖全部知识点。",
+   "summary": "本章知识清单：ArrayList（List）HashSet（Set）HashMap（Map）泛型遍历。以下 4 选择 + 1 填空 + 1 程序阅读题 + 1 编程题覆盖全部知识点。",
    "points": [
     {
      "code": "5.1",
@@ -1149,7 +1149,7 @@ window.STUDY_PACKS["java"] = {
      "options": [],
      "answer": "输出 <code>8</code>。",
      "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>Map 的<b>键不重复</b>：第二次 put(\"苹果\", 8) 会把原来的 5 覆盖掉。最后 get(\"苹果\") 得 8。<b>经管类比：同一商品销量重复录入，后录的覆盖先前的。</b></p>",
-     "kp": "📎 知识点：HashMap 键唯一 · put 覆盖",
+     "kp": "📎 知识点：HashMap 键唯一put 覆盖",
      "_chapter": 5
     },
     {
@@ -1165,7 +1165,7 @@ window.STUDY_PACKS["java"] = {
      "options": [],
      "answer": "<div class=\"md\"><pre><code>import java.util.ArrayList;\npublic class Sales {\n    public static void main(String[] args) {\n        ArrayList&lt;Integer&gt; list = new ArrayList&lt;&gt;();\n        list.add(12);\n        list.add(30);\n        list.add(8);\n        list.add(25);\n        list.add(18);\n        int sum = 0;\n        for (int x : list) {\n            sum = sum + x;\n        }\n        System.out.println(sum);\n    }\n}</code></pre></div>",
      "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>三步：<b>①用 add 把 5 个销量装进 ArrayList&lt;Integer&gt;（装数字要用包装类 Integer）；②for-each 遍历累加 sum（总和 93）；③输出。</b>集合长度用 size()，取元素用 get(i) 或 for-each。</p>",
-     "kp": "📎 知识点：ArrayList 遍历求和 · 编程题",
+     "kp": "📎 知识点：ArrayList 遍历求和编程题",
      "_chapter": 5
     }
    ]
@@ -1173,7 +1173,7 @@ window.STUDY_PACKS["java"] = {
   {
    "index": 6,
    "title": "多线程与输入输出",
-   "summary": "本章知识清单：Thread/Runnable 两种实现 · start() 与 run() 区别 · synchronized 同步 · File 与字节流/字符流。本章为选修拔高内容，简答题为主，不设编程大题（考试中多线程编程综合题偏少）。",
+   "summary": "本章知识清单：Thread/Runnable 两种实现start() 与 run() 区别synchronized 同步File 与字节流/字符流。本章为选修拔高内容，简答题为主，不设编程大题（考试中多线程编程综合题偏少）。",
    "points": [
     {
      "code": "6.1",
@@ -1376,7 +1376,7 @@ window.STUDY_PACKS["java"] = {
     ],
     "answer": "A",
     "explain": "javac 是编译器，把 .java 源代码编译成 .class 字节码文件；编译成功后再用 java HelloWorld（不带 .class）运行。记忆：先“javac 翻译”，再“java 运行”。",
-    "tip": "对应知识点：JDK · 编译与运行命令"
+    "tip": "对应知识点：JDK编译与运行命令"
    },
    {
     "id": "q1-2",
@@ -1707,7 +1707,7 @@ window.STUDY_PACKS["java"] = {
    {
     "id": "s1",
     "chapter": 1,
-    "title": "填空 · 数组下标",
+    "title": "填空数组下标",
     "prompt": "定义 int[] a = new int[5]; 后，数组下标的合法范围是 0 到 （　），a.length 的值是 5。",
     "steps": [
      "空格答案：4",
@@ -1722,7 +1722,7 @@ window.STUDY_PACKS["java"] = {
    {
     "id": "s2",
     "chapter": 1,
-    "title": "应用 · 程序阅读",
+    "title": "应用程序阅读",
     "prompt": "阅读程序，写出输出结果： int[] a = {10, 20, 30, 40, 50}; int s = 0; for (int i = 0; i < a.length; i++) { s = s + a[i]; } System.out.println(s);",
     "steps": [
      "输出 150"
@@ -1737,7 +1737,7 @@ window.STUDY_PACKS["java"] = {
    {
     "id": "s3",
     "chapter": 1,
-    "title": "应用 · 编程",
+    "title": "应用编程",
     "prompt": "编写程序：定义一个含 5 个成绩的数组 {85, 92, 78, 90, 66}，遍历求平均分并输出（结果保留整数即可）。",
     "steps": [
      "public class Avg {",
@@ -1761,7 +1761,7 @@ window.STUDY_PACKS["java"] = {
    {
     "id": "s4",
     "chapter": 2,
-    "title": "填空 · static",
+    "title": "填空static",
     "prompt": "被 （　） 修饰的成员属于类本身，被所有对象共享，可用“类名.成员”直接访问。",
     "steps": [
      "空格答案：static",
@@ -1776,7 +1776,7 @@ window.STUDY_PACKS["java"] = {
    {
     "id": "s5",
     "chapter": 2,
-    "title": "应用 · 程序阅读",
+    "title": "应用程序阅读",
     "prompt": "阅读程序，写出输出： class Student { String name; public Student(String n) { name = n; } void sayHi() { System.out.println(\"我叫\" + name); } } public class Test { public static void main(String[] args) { Student s = new Student(\"贾天福\"); s.sayHi(); } }",
     "steps": [
      "输出 我叫贾天福"
@@ -1791,7 +1791,7 @@ window.STUDY_PACKS["java"] = {
    {
     "id": "s6",
     "chapter": 2,
-    "title": "简答 · this引用",
+    "title": "简答this引用",
     "prompt": "为什么 setAge 方法里常写成 this.age = age;？请说明 this 的含义。",
     "steps": [
      "this 代表“当前对象自己”",
@@ -1806,7 +1806,7 @@ window.STUDY_PACKS["java"] = {
    {
     "id": "s7",
     "chapter": 3,
-    "title": "填空 · 多态",
+    "title": "填空多态",
     "prompt": "Person p = new Student(); 这种“父类引用指向子类对象”的写法称为多态中的 （　）。",
     "steps": [
      "空格答案：向上转型",
@@ -1821,7 +1821,7 @@ window.STUDY_PACKS["java"] = {
    {
     "id": "s8",
     "chapter": 3,
-    "title": "应用 · 程序阅读",
+    "title": "应用程序阅读",
     "prompt": "阅读程序，写出输出： class Person { void sayHi() { System.out.println(\"Hi\"); } } class Student extends Person { void sayHi() { System.out.println(\"学生你好\"); } } public class Test { public static void main(String[] args) { Person p = new Student(); p.sayHi(); } }",
     "steps": [
      "输出 学生你好"
@@ -1836,7 +1836,7 @@ window.STUDY_PACKS["java"] = {
    {
     "id": "s9",
     "chapter": 3,
-    "title": "简答 · 抽象类",
+    "title": "简答抽象类",
     "prompt": "抽象类和普通类有什么区别？抽象类能 new 对象吗？",
     "steps": [
      "抽象类用 abstract 修饰，可以含只有签名没有实现的抽象方法",
@@ -1851,7 +1851,7 @@ window.STUDY_PACKS["java"] = {
    {
     "id": "s10",
     "chapter": 4,
-    "title": "填空 · 包装类",
+    "title": "填空包装类",
     "prompt": "把字符串 \"123\" 转成 int ，使用 Integer 的静态方法 （　）（Integer.parseInt(\"123\")）。",
     "steps": [
      "空格答案：parseInt",
@@ -1866,7 +1866,7 @@ window.STUDY_PACKS["java"] = {
    {
     "id": "s11",
     "chapter": 4,
-    "title": "应用 · 程序阅读",
+    "title": "应用程序阅读",
     "prompt": "阅读程序，写出输出： try { int a = 10 / 0; System.out.println(\"计算成功\"); } catch (ArithmeticException e) { System.out.println(\"捕获到异常\"); } finally { System.out.println(\"收尾\"); }",
     "steps": [
      "依次输出 捕获到异常 和 收尾（“计算成功”不输出）"
@@ -1881,7 +1881,7 @@ window.STUDY_PACKS["java"] = {
    {
     "id": "s12",
     "chapter": 4,
-    "title": "简答 · StringBuilder",
+    "title": "简答StringBuilder",
     "prompt": "循环拼接 1 万次字符串，为什么推荐用 StringBuilder 而不是 String 的 “+”？",
     "steps": [
      "String 不可变，每次 “+” 都新建一个对象",
@@ -1896,7 +1896,7 @@ window.STUDY_PACKS["java"] = {
    {
     "id": "s13",
     "chapter": 5,
-    "title": "填空 · 遍历",
+    "title": "填空遍历",
     "prompt": "遍历 ArrayList<String> list 中每个元素，常用增强 for 循环写法：for (String s : （　）) {...}。",
     "steps": [
      "空格答案：list",
@@ -1911,7 +1911,7 @@ window.STUDY_PACKS["java"] = {
    {
     "id": "s14",
     "chapter": 5,
-    "title": "应用 · 程序阅读",
+    "title": "应用程序阅读",
     "prompt": "阅读程序，写出输出： HashMap<String, Integer> map = new HashMap<>(); map.put(\"苹果\", 5); map.put(\"香蕉\", 3); map.put(\"苹果\", 8); System.out.println(map.get(\"苹果\"));",
     "steps": [
      "输出 8。"
@@ -1926,7 +1926,7 @@ window.STUDY_PACKS["java"] = {
    {
     "id": "s15",
     "chapter": 5,
-    "title": "应用 · 编程",
+    "title": "应用编程",
     "prompt": "用 ArrayList 存入 5 个门店销售额 {12, 30, 8, 25, 18}，遍历求总销售额并输出。",
     "steps": [
      "import java.util.ArrayList",
@@ -1949,7 +1949,7 @@ window.STUDY_PACKS["java"] = {
    {
     "id": "s16",
     "chapter": 6,
-    "title": "填空 · File与流",
+    "title": "填空File与流",
     "prompt": "按字节读写文件常用 FileInputStream（读）和 （　）（写）；按字符读文本文件用 FileReader。",
     "steps": [
      "空格答案：FileOutputStream",
@@ -1964,7 +1964,7 @@ window.STUDY_PACKS["java"] = {
    {
     "id": "s17",
     "chapter": 6,
-    "title": "简答 · Thread与Runnable",
+    "title": "简答Thread与Runnable",
     "prompt": "写出创建线程的两种方式，并说明为什么“实现 Runnable 接口”通常更推荐。",
     "steps": [
      "①继承 Thread 类重写 run()",
@@ -1979,7 +1979,7 @@ window.STUDY_PACKS["java"] = {
    {
     "id": "s18",
     "chapter": 6,
-    "title": "简答 · synchronized",
+    "title": "简答synchronized",
     "prompt": "两个线程同时执行 count++，为什么会出现结果比预期小？加 synchronized 为什么就能解决？",
     "steps": [
      "count++ 不是原子操作，分“读→改→写”三步，两线程可能同时读到旧值，各自加 1 后写回，丢失一次更新",
@@ -1993,5 +1993,5 @@ window.STUDY_PACKS["java"] = {
    }
   ]
  },
- "footer": "公开区为站内课程资料整理的同考点练习；老师原始测验与资料在加密资料库。"
+ "footer": "公开区为站内课程资料整理的同考点练习；老师原始测验与资料在。"
 };
