@@ -154,6 +154,8 @@
   /* ---------- 头部与页签 ---------- */
   /* 资料库真实内容量判定：只有确实存在原题或资料时，才展示「资料库」入口。
      这是为了防止空壳课程挂着加密徽章，点进去什么都没有。 */
+  /* 资料库已关闭：原先加密存放的学习通原题与课程资料不再提供解密入口，
+     课程页直接以徽标显示该课曾归档的题量与资料数，避免"输密码进去发现是空的"。 */
   function vaultRealCount() {
     var v = (PACK.meta && PACK.meta.vaultStats) || {};
     return {
@@ -162,8 +164,7 @@
     };
   }
   function hasRealVault() {
-    var n = vaultRealCount();
-    return !!(PACK.meta && PACK.meta.hasVault) && (n.q > 0 || n.mats > 0);
+    return false;   /* 入口下线 */
   }
   function vaultLabel() {
     var n = vaultRealCount();
@@ -179,8 +180,8 @@
     var totalPoints = (PACK.chapters || []).reduce(function (a, c) { return a + (c.points || []).length; }, 0);
     var totalFormulas = (PACK.formulas || []).length || (PACK.chapters || []).reduce(function (a, c) { return a + (c.formulas || []).length; }, 0);
     var stat4, stat4Label;
-    if (vaultStats.mcq) { stat4 = '+ ' + vaultStats.mcq; stat4Label = '学习通原题（加密）'; }
-    else if (vaultStats.materials) { stat4 = vaultStats.materials + ' 项'; stat4Label = '课程资料（加密）'; }
+    if (vaultStats.mcq) { stat4 = '+ ' + vaultStats.mcq; stat4Label = '学习通原题（已归档）'; }
+    else if (vaultStats.materials) { stat4 = vaultStats.materials + ' 项'; stat4Label = '课程资料（已归档）'; }
     else if (totalFormulas) { stat4 = num(totalFormulas); stat4Label = '公式卡片'; }
     else { stat4 = num(totalPoints); stat4Label = '知识点'; }
     var html =
@@ -400,9 +401,9 @@
       '<div class="rv-card"><h2>⚠️ 最容易踩的 ' + (g.pitfalls || []).length + ' 个坑</h2><div class="pitfall-grid">' + pitfalls + '</div></div>' +
       '<div class="rv-card"><h2>🗓️ 三周复习安排</h2><div class="plan-list">' + plan + '</div>' +
         '<div class="guide-last">' + esc(g.lastWords || '') + '</div></div>' +
-      (hasRealVault()
-        ? '<div class="rv-card rv-muted">📌 本课资料库实有内容：<b>' + vaultLabel() + '</b>，已加密存放，需密码解锁。</div>'
-        : '<div class="rv-card rv-muted">📌 本课程公开区由站内课程资料与学习通章节大纲整理；题目为同考点练习，不含老师原始测验。该课老师在平台未上传可归档的资料，因此不设资料库。复习时以任课教师要求为准。</div>');
+      (vaultRealCount().q || vaultRealCount().mats
+        ? '<div class="rv-card rv-muted">📌 该课老师在学习通发布的内容：<b>' + vaultLabel() + '</b>，已归档但未公开（不再提供解密）。复习请以公开练习与任课教师要求为准。</div>'
+        : '<div class="rv-card rv-muted">📌 本课程公开区由站内课程资料与学习通章节大纲整理；题目为同考点练习，不含老师原始测验。该课老师在平台未上传可归档的资料。复习时以任课教师要求为准。</div>');
     renderMath(panel);
   }
 
@@ -900,7 +901,7 @@
         var parts = [];
         if (realQ(m)) parts.push(realQ(m) + ' 道原题');
         if (realMats(m)) parts.push(realMats(m) + ' 项资料');
-        tag = '<span class="hub-tag vault">🔐 ' + parts.join(' + ') + '</span>';
+        tag = '<span class="hub-tag vault">📦 已归档 ' + parts.join(' + ') + '</span>';
       } else {
         tag = '<span class="hub-tag plain">无老师资料</span>';
       }
@@ -923,10 +924,10 @@
           '<h1 class="review-title">复习中心</h1>' +
           '<span class="review-badge">🧀 全站 ' + slugs.length + ' 门</span>' +
         '</div>' +
-        '<p class="review-sub">每门课都配复习指导、知识点整合、分章刷题和大题模板。任课老师在学习通发布的原始作业与课程资料，<b>实有内容</b>的课程才提供「🔐 资料库」并标明题量与资料数；老师在平台未上传资料的课程不设加密区。解密在本机浏览器完成，内容不上传。</p>' +
+        '<p class="review-sub">每门课都配复习指导、知识点整合、分章刷题和大题模板。任课老师在学习通发布过的原始作业与资料，标注为「📦 已归档」并写明题量与资料数；老师在平台未上传资料的课程标为「无老师资料」。所有加密区已下线，不再需要密码。</p>' +
         '<div class="review-stats">' +
           '<div class="rv-stat"><b>' + slugs.length + '</b><span>门课程复习包</span></div>' +
-          '<div class="rv-stat"><b>' + vaultCourses + '</b><span>门有真实资料库</span></div>' +
+          '<div class="rv-stat"><b>' + vaultCourses + '</b><span>门有老师归档资料</span></div>' +
           '<div class="rv-stat"><b>' + vaultQs + '</b><span>道学习通原题</span></div>' +
           '<div class="rv-stat"><b>' + mats + '</b><span>项课程资料</span></div>' +
         '</div>' +
