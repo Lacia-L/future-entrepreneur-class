@@ -93,8 +93,10 @@
   var searchInput = document.getElementById('searchInput');
 
   var CATS = [['jingguan', '经管核心'], ['shuli', '数理编程'], ['chuangye', '创业特色'],
-              ['sizheng', '思政通识'], ['chengzhang', '成长通识'], ['tongyong', '通用参考']];
+              ['sizheng', '思政通识'], ['chengzhang', '成长通识'], ['tongyong', '通用参考'],
+              ['cfa', 'CFA 专题']];
   function catSlug(name) {
+    if (name === 'CFA 专题') return 'cfa';
     for (var i = 0; i < CATS.length; i++) if (CATS[i][1] === name) return CATS[i][0];
     return 'all';
   }
@@ -120,14 +122,17 @@
       var metas = (c.meta || []).slice(0, 3).map(function (m) { return '<span>' + m + '</span>'; }).join('');
       var num = (c.nMod ? '<span class="card-num">' + c.nMod + ' 章</span>' : '') +
                 (c.nQ ? '<span class="card-num">' + c.nQ + ' 题</span>' : '');
-      return '<a class="course-card" href="#course/' + c.id + '" data-cat="' + catSlug(c.category) + '">' +
+      /* external 字段的课程没有独立课程页，直接进复习中心 */
+      var href = c.external ? c.external : '#course/' + c.id;
+      var goText = c.external ? '进入复习 →' : '进入课程 →';
+      return '<a class="course-card" href="' + href + '" data-cat="' + catSlug(c.category) + '">' +
         '<span class="card-emoji" aria-hidden="true">' + c.emoji + '</span>' +
         '<h3 class="card-title">' + c.name + '</h3>' +
         '<p class="card-desc">' + c.desc + '</p>' +
         '<div class="card-meta">' + metas + '</div>' +
         (num ? '<div class="card-nums">' + num + '</div>' : '') +
         (window.STUDY_INDEX && window.STUDY_INDEX[c.id] ? '<span class="card-review-tag">🧀 复习中心已上线</span>' : '') +
-        '<span class="card-go">进入课程 →</span></a>';
+        '<span class="card-go">' + goText + '</span></a>';
     }).join('');
     bindFilters();
   }
