@@ -152,6 +152,27 @@
   }
 
   /* ---------- 头部与页签 ---------- */
+  /* 资料库真实内容量判定：只有确实存在原题或资料时，才展示「资料库」入口。
+     这是为了防止空壳课程挂着加密徽章，点进去什么都没有。 */
+  function vaultRealCount() {
+    var v = (PACK.meta && PACK.meta.vaultStats) || {};
+    return {
+      q: (v.mcq || 0) + (v.short || 0),
+      mats: v.materials || 0
+    };
+  }
+  function hasRealVault() {
+    var n = vaultRealCount();
+    return !!(PACK.meta && PACK.meta.hasVault) && (n.q > 0 || n.mats > 0);
+  }
+  function vaultLabel() {
+    var n = vaultRealCount();
+    var parts = [];
+    if (n.q) parts.push(n.q + ' 道原题');
+    if (n.mats) parts.push(n.mats + ' 项资料');
+    return parts.join(' + ');
+  }
+
   function renderShell() {
     var stats = mcqStats();
     var vaultStats = (PACK.meta && PACK.meta.vaultStats) || {};
@@ -182,7 +203,7 @@
         tabBtn('guide', '📋 复习指导') +
         tabBtn('knowledge', '📚 知识点') +
         tabBtn('practice', '✏️ 刷题') +
-        ((PACK.meta && PACK.meta.hasVault) ? tabBtn('vault', '🔐 资料库') : '') +
+        (hasRealVault() ? tabBtn('vault', '🔐 资料库') : '') +
       '</nav>' +
       '<div class="rv-panel" data-panel="guide"></div>' +
       '<div class="rv-panel" data-panel="knowledge"></div>' +
@@ -379,11 +400,9 @@
       '<div class="rv-card"><h2>⚠️ 最容易踩的 ' + (g.pitfalls || []).length + ' 个坑</h2><div class="pitfall-grid">' + pitfalls + '</div></div>' +
       '<div class="rv-card"><h2>🗓️ 三周复习安排</h2><div class="plan-list">' + plan + '</div>' +
         '<div class="guide-last">' + esc(g.lastWords || '') + '</div></div>' +
-      ((PACK.meta && PACK.meta.hasVault)
-        ? ((vaultStats.mcq || vaultStats.short)
-          ? '<div class="rv-card rv-muted">📌 学习通原题与老师资料共 ' + (vaultStats.mcq || 0) + ' 道客观题、' + (vaultStats.short || 0) + ' 道主观题（含填空/简答/分录），已加密放在「🔐 资料库」，密码见交付说明。</div>'
-          : '<div class="rv-card rv-muted">📌 老师在学习通发布的课程资料已加密放在「🔐 资料库」，密码见交付说明。</div>')
-        : '<div class="rv-card rv-muted">📌 本课程公开区由站内课程资料与学习通章节大纲整理；题目为同考点练习，不含老师原始测验。复习时以任课教师要求为准。</div>');
+      (hasRealVault()
+        ? '<div class="rv-card rv-muted">📌 本课资料库实有内容：<b>' + vaultLabel() + '</b>，已加密存放，需密码解锁。</div>'
+        : '<div class="rv-card rv-muted">📌 本课程公开区由站内课程资料与学习通章节大纲整理；题目为同考点练习，不含老师原始测验。该课老师在平台未上传可归档的资料，因此不设资料库。复习时以任课教师要求为准。</div>');
     renderMath(panel);
   }
 
@@ -730,7 +749,9 @@
         '<div class="vault-form"><input id="vaultPwd" type="password" placeholder="输入资料库密码" autocomplete="current-password">' +
         '<button type="button" class="btn" data-vault-unlock>解锁</button></div>' +
         '<div class="vault-msg" id="vaultMsg">' + (subtle ? '' : '当前环境不支持 WebCrypto，请通过 http(s) 打开本页。') + '</div>' +
-        '<div class="vault-note">AES-256-GCM · PBKDF2-SHA256 20 万次 · 密码只在本机内存中使用<br>默认密码见交付说明，可在 tools 脚本里改成自己的密码后重新加密。</div>' +
+        '<div class="vault-note">AES-256-GCM · PBKDF2-SHA256 20 万次 · 密码只在本机内存中使用，不上传<br>' +
+          '密码提示：<b>本站域名里的班级名</b>（小写字母，不含空格）。' +
+          '若提示无效，说明该课资料库已更新，请以站主说明为准。</div>' +
       '</div>';
       var input = document.getElementById('vaultPwd');
       if (input) input.addEventListener('keydown', function (e) { if (e.key === 'Enter') unlockVault(); });
@@ -861,13 +882,30 @@
   function renderHub() {
     var idx = window.STUDY_INDEX || {};
     var slugs = Object.keys(idx);
-    var vaultCourses = slugs.filter(function (s) { return idx[s].hasVault; }).length;
-    var vaultQs = slugs.reduce(function (a, s) { return a + (idx[s].vault_q || idx[s].vault_mcq || 0); }, 0);
-    var mats = slugs.reduce(function (a, s) { return a + (idx[s].vault_mats || 0); }, 0);
+    /* 真实内容量：只有原题或资料确实存在，才算「有资料库」 */
+    function realQ(m) { return (m.vault_q || m.vault_mcq || 0); }
+    function realMats(m) { return m.vault_mats || 0; }
+    function isReal(m) { return !!m.hasVault && (realQ(m) > 0 || realMats(m) > 0); }
+    var vaultCourses = slugs.filter(function (s) { return isReal(idx[s] || {}); }).length;
+    var vaultQs = slugs.reduce(function (a, s) { return a + realQ(idx[s] || {}); }, 0);
+    var mats = slugs.reduce(function (a, s) { return a + realMats(idx[s] || {}); }, 0);
+    var emptyCount = slugs.filter(function (s) {
+      var m = idx[s] || {};
+      return !realQ(m) && !realMats(m);
+    }).length;
     var cards = slugs.map(function (s) {
       var m = idx[s] || {};
-      var tag = m.hasVault ? '<span class="hub-tag vault">🔐 资料库</span>' : '';
+      var tag = '';
+      if (isReal(m)) {
+        var parts = [];
+        if (realQ(m)) parts.push(realQ(m) + ' 道原题');
+        if (realMats(m)) parts.push(realMats(m) + ' 项资料');
+        tag = '<span class="hub-tag vault">🔐 ' + parts.join(' + ') + '</span>';
+      } else {
+        tag = '<span class="hub-tag plain">无老师资料</span>';
+      }
       return '<a class="hub-card" href="review.html?course=' + encodeURIComponent(s) + '"' +
+        ' data-rich="' + (isReal(m) ? '1' : '0') + '"' +
         ' data-search="' + esc((m.name || '') + ' ' + (m.teacher || '') + ' ' + s) + '">' +
         '<span class="hub-emoji" aria-hidden="true">' + (m.emoji || '📘') + '</span>' +
         '<span class="hub-body">' +
@@ -885,15 +923,21 @@
           '<h1 class="review-title">复习中心</h1>' +
           '<span class="review-badge">🧀 全站 ' + slugs.length + ' 门</span>' +
         '</div>' +
-        '<p class="review-sub">每门课都配复习指导、知识点整合、分章刷题和大题模板；任课老师在学习通发布的原始作业与课程资料收在「🔐 资料库」，输入密码才可解密，内容只在本机浏览器打开。</p>' +
+        '<p class="review-sub">每门课都配复习指导、知识点整合、分章刷题和大题模板。任课老师在学习通发布的原始作业与课程资料，<b>实有内容</b>的课程才提供「🔐 资料库」并标明题量与资料数；老师在平台未上传资料的课程不设加密区。解密在本机浏览器完成，内容不上传。</p>' +
         '<div class="review-stats">' +
           '<div class="rv-stat"><b>' + slugs.length + '</b><span>门课程复习包</span></div>' +
-          '<div class="rv-stat"><b>' + vaultCourses + '</b><span>门含加密资料库</span></div>' +
-          '<div class="rv-stat"><b>' + vaultQs + '</b><span>道学习通原题（加密）</span></div>' +
-          '<div class="rv-stat"><b>' + mats + '</b><span>项课程资料（加密）</span></div>' +
+          '<div class="rv-stat"><b>' + vaultCourses + '</b><span>门有真实资料库</span></div>' +
+          '<div class="rv-stat"><b>' + vaultQs + '</b><span>道学习通原题</span></div>' +
+          '<div class="rv-stat"><b>' + mats + '</b><span>项课程资料</span></div>' +
         '</div>' +
       '</section>' +
-      '<div class="hub-toolbar"><input id="hubSearch" class="kn-search" type="search" placeholder="搜索课程名 / 老师，如「金融」「杨建芳」…"></div>' +
+      '<div class="hub-toolbar"><input id="hubSearch" class="kn-search" type="search" placeholder="搜索课程名 / 老师，如「金融」「杨建芳」…">' +
+        '<div class="hub-filters" role="group" aria-label="复习中心筛选">' +
+          '<button type="button" class="hub-filter active" data-hub-filter="all">全部 ' + slugs.length + '</button>' +
+          '<button type="button" class="hub-filter" data-hub-filter="rich">有资料 ' + vaultCourses + '</button>' +
+          '<button type="button" class="hub-filter" data-hub-filter="plain">无老师资料 ' + emptyCount + '</button>' +
+        '</div>' +
+      '</div>' +
       '<div class="hub-grid" id="hubGrid">' + cards + '</div>' +
       '<p class="hub-empty" id="hubEmpty" hidden>没有匹配的课程，换个关键词试试。</p>';
     var input = document.getElementById('hubSearch');
@@ -909,6 +953,35 @@
         document.getElementById('hubEmpty').hidden = shown > 0;
       });
     }
+    /* 按「有资料 / 无老师资料」筛选 */
+    var hubFilter = 'all';
+    function applyHubFilter() {
+      var shown = 0;
+      $all('.hub-card', document.getElementById('hubGrid')).forEach(function (card) {
+        var rich = card.getAttribute('data-rich') === '1';
+        var ok = hubFilter === 'all' || (hubFilter === 'rich' && rich) || (hubFilter === 'plain' && !rich);
+        if (!ok) { card.style.display = 'none'; return; }
+        var q = input ? input.value.trim().toLowerCase() : '';
+        var hitQ = !q || (card.getAttribute('data-search') || '').toLowerCase().indexOf(q) >= 0;
+        card.style.display = hitQ ? '' : 'none';
+        if (hitQ) shown++;
+      });
+      var empty = document.getElementById('hubEmpty');
+      if (empty) {
+        empty.hidden = shown > 0;
+        empty.textContent = hubFilter === 'rich'
+          ? '没有筛选出带资料的课程。'
+          : '没有匹配的课程，换个关键词试试。';
+      }
+    }
+    $all('.hub-filter').forEach(function (b) {
+      b.addEventListener('click', function () {
+        $all('.hub-filter').forEach(function (x) { x.classList.remove('active'); });
+        b.classList.add('active');
+        hubFilter = b.getAttribute('data-hub-filter');
+        applyHubFilter();
+      });
+    });
     document.title = '复习中心 · 未来企业家班学习站';
     var backTop = document.getElementById('backTop');
     if (backTop) backTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });

@@ -1193,3 +1193,96 @@ body.dark .ans-label { color: #4A3311; }
   transition: transform .15s ease, border-color .15s ease;
 }
 .hero-cta a:hover { transform: translateY(-1px); border-color: var(--primary); }
+
+/* =========================================================
+   2026-12 改造批次 A：首屏与卡片
+   设计取向：主色（奶酪黄）只做点缀，背景交给中性暖底，
+   靠字号、留白、边框层级制造焦点，不再大面积铺色。
+   ========================================================= */
+
+/* ---- 首屏 ---- */
+.hero { text-align: left; padding: 30px 4px 10px; max-width: 780px; margin: 0 auto; }
+.hero-title {
+  font-size: clamp(24px, 4.2vw, 32px);
+  margin: 0 0 10px; font-weight: 800; letter-spacing: -.4px; line-height: 1.25;
+}
+.hero-sub {
+  margin: 0 0 18px; color: var(--text-soft);
+  font-size: clamp(14px, 3.2vw, 15.5px); line-height: 1.7; max-width: 640px;
+}
+
+/* ---- 统计条 ---- */
+.hero-stats {
+  display: flex; flex-wrap: wrap; gap: 8px 10px;
+  margin: 0 0 22px; padding: 0;
+}
+.hs-item {
+  display: inline-flex; align-items: baseline; gap: 5px;
+  padding: 6px 12px; border-radius: 999px;
+  background: var(--card); border: 1px solid var(--card-border);
+  color: var(--text-soft); font-size: 13px;
+}
+.hs-item b { color: var(--text); font-size: 15px; font-weight: 800; letter-spacing: -.3px; }
+
+/* ---- 首屏主按钮 ---- */
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; }
+.hero-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 11px 20px; border-radius: 12px;
+  font-size: 14.5px; font-weight: 700; text-decoration: none;
+  background: var(--card); color: var(--text);
+  border: 1.5px solid var(--card-border);
+  transition: transform .15s ease, border-color .15s ease, background .15s ease;
+}
+.hero-btn:hover { transform: translateY(-1px); border-color: var(--primary); }
+.hero-btn.primary {
+  background: var(--primary); color: #3D2A08; border-color: var(--primary-strong);
+  box-shadow: 0 4px 14px rgba(223,155,46,.28);
+}
+.hero-btn.primary:hover { background: var(--primary-strong); }
+body.dark .hero-btn.primary { color: #2A1C06; }
+
+/* 首屏分类筛选改为左对齐 */
+.hero .cat-pills { justify-content: flex-start; margin-top: 20px; }
+
+/* 锚点定位留出顶栏高度 */
+.section-anchor { height: 1px; scroll-margin-top: 84px; }
+
+/* ---- 课程卡片：补章节数与题量 ---- */
+.card-nums { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.card-num {
+  font-size: 11.5px; font-weight: 700; color: var(--text-soft);
+  background: transparent; border: 1px solid var(--card-border);
+  padding: 2px 8px; border-radius: 6px;
+}
+
+/* ---- 课程加载态 ---- */
+.course-loading {
+  text-align: center; padding: 80px 20px;
+  animation: fadeIn .2s ease;
+}
+.cl-emoji { font-size: 44px; line-height: 1; margin-bottom: 14px; }
+.cl-name { font-size: 18px; font-weight: 700; margin: 0 0 8px; color: var(--text); }
+.cl-hint { font-size: 13.5px; color: var(--text-soft); margin: 0; }
+
+/* ---- 顶栏导航按钮化 ---- */
+.topbar-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 7px 13px; border-radius: 9px;
+  font-size: 13.5px; font-weight: 600;
+  color: var(--text-soft); text-decoration: none;
+  border: 1px solid transparent;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.topbar-link:hover {
+  color: var(--text); background: var(--bg-soft); border-color: var(--card-border);
+}
+
+/* ---- 窄屏适配 ---- */
+@media (max-width: 560px) {
+  .hero { padding-top: 20px; }
+  .hero-actions { flex-direction: column; }
+  .hero-btn { justify-content: center; }
+  .hero-stats { gap: 7px; }
+  .hs-item { font-size: 12px; padding: 5px 10px; }
+}
