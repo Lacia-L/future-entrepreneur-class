@@ -180,8 +180,8 @@
     var totalPoints = (PACK.chapters || []).reduce(function (a, c) { return a + (c.points || []).length; }, 0);
     var totalFormulas = (PACK.formulas || []).length || (PACK.chapters || []).reduce(function (a, c) { return a + (c.formulas || []).length; }, 0);
     var stat4, stat4Label;
-    if (vaultStats.mcq) { stat4 = '+ ' + vaultStats.mcq; stat4Label = '学习通原题'; }
-    else if (vaultStats.materials) { stat4 = vaultStats.materials + ' 项'; stat4Label = '课程资料'; }
+    if (PACK.meta && PACK.meta.hasVault && vaultStats.mcq) { stat4 = '+ ' + vaultStats.mcq; stat4Label = '学习通原题'; }
+    else if (PACK.meta && PACK.meta.hasVault && vaultStats.materials) { stat4 = vaultStats.materials + ' 项'; stat4Label = '课程资料'; }
     else if (totalFormulas) { stat4 = num(totalFormulas); stat4Label = '公式卡片'; }
     else { stat4 = num(totalPoints); stat4Label = '知识点'; }
     var html =
@@ -190,7 +190,7 @@
         '<div class="review-title-row">' +
           '<span class="review-emoji" aria-hidden="true">' + (PACK.meta.emoji || '📘') + '</span>' +
           '<h1 class="review-title">' + esc(PACK.meta.name) + ' · 复习中心</h1>' +
-          '<span class="review-badge">🧀 ' + (META && META.status ? esc(META.status) + ' · ' : '') + '2026-11-27</span>' +
+          '<span class="review-badge">🧀 ' + (META && META.status ? esc(META.status) + ' · ' : '') + esc((PACK.meta && PACK.meta.updated) || '') + '</span>' +
         '</div>' +
         '<p class="review-sub">' + esc(PACK.meta.desc || '') + '</p>' +
         '<div class="review-stats">' +
@@ -371,20 +371,39 @@
       '</div>';
     }).join('');
     var templates = (g.templates || []).map(function (t, i) {
+      var isStr = typeof t === 'string';
+      var name, when, steps, example;
+      if (isStr) {
+        var sep = t.indexOf('：');
+        name = sep > 0 ? t.slice(0, sep) : ('模板 ' + (i + 1));
+        var rest = sep > 0 ? t.slice(sep + 1) : t;
+        steps = rest.split(/(?=[①②③④⑤⑥⑦⑧⑨])/).filter(function (x) { return x.trim(); });
+        when = ''; example = '';
+      } else {
+        name = t.name || ('模板 ' + (i + 1));
+        when = t.when || '';
+        steps = t.steps || [];
+        example = t.example || '';
+      }
       return '<details class="tpl"' + (i === 0 ? ' open' : '') + '>' +
-        '<summary>' + esc(t.name) + '</summary>' +
+        '<summary>' + esc(name) + '</summary>' +
         '<div class="tpl-body">' +
-          '<p class="tpl-when">什么时候用：' + esc(t.when) + '</p>' +
-          '<ol class="tpl-steps">' + (t.steps || []).map(function (s) { return '<li>' + escKeepMath(s) + '</li>'; }).join('') + '</ol>' +
-          (t.example ? '<div class="tpl-example">例：' + escKeepMath(t.example) + '</div>' : '') +
+          (when ? '<p class="tpl-when">什么时候用：' + esc(when) + '</p>' : '') +
+          (steps.length ? '<ol class="tpl-steps">' + steps.map(function (s) { return '<li>' + escKeepMath(s) + '</li>'; }).join('') + '</ol>' : '') +
+          (example ? '<div class="tpl-example">例：' + escKeepMath(example) + '</div>' : '') +
         '</div></details>';
     }).join('');
-    var pitfalls = (g.pitfalls || []).map(function (p) {
+    var pitfalls = (g.pitfalls || []).map(function (p, i) {
+      if (typeof p === 'string') {
+        return '<div class="pitfall"><h4>易错点 ' + (i + 1) + '</h4><p>' + escKeepMath(p) + '</p></div>';
+      }
       return '<div class="pitfall"><h4>' + esc(p.title) + '</h4><p>' + escKeepMath(p.body) + '</p></div>';
     }).join('');
     var plan = (g.plan || []).map(function (p) {
-      return '<div class="plan-item"><h4>' + esc(p.phase) + '</h4>' +
-        '<ul>' + (p.tasks || []).map(function (t) { return '<li>' + escKeepMath(t) + '</li>'; }).join('') + '</ul>' +
+      var phase = p.phase || p.day || '';
+      var tasks = p.tasks || (p.task ? [p.task] : []);
+      return '<div class="plan-item"><h4>' + esc(phase) + '</h4>' +
+        '<ul>' + tasks.map(function (t) { return '<li>' + escKeepMath(t) + '</li>'; }).join('') + '</ul>' +
         (p.goal ? '<div class="plan-goal">🎯 ' + esc(p.goal) + '</div>' : '') + '</div>';
     }).join('');
     var vaultStats = (PACK.meta && PACK.meta.vaultStats) || {};
@@ -394,16 +413,16 @@
         '<div class="rv-card guide-overview"><h2>课程画像</h2><p>' + esc(g.overview || '') + '</p></div>' +
       '</div>' +
       '<div class="rv-card"><h2>🗺️ ' + PACK.chapters.length + ' 章复习地图</h2>' +
-        '<table class="chapter-table"><thead><tr><th>章节 / 考法</th><th>权重</th><th>为什么重要</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+        '<table class="chapter-table"><thead><tr><th>章节 / 考法</th><th>重要度</th><th>为什么重要</th></tr></thead><tbody>' + rows + '</tbody></table>' +
         '<div class="chapter-mobile">' + mobileRows + '</div>' +
       '</div>' +
       '<div class="rv-card"><h2>🧮 大题 / 公式模板</h2><div class="template-list">' + templates + '</div></div>' +
       '<div class="rv-card"><h2>⚠️ 最容易踩的 ' + (g.pitfalls || []).length + ' 个坑</h2><div class="pitfall-grid">' + pitfalls + '</div></div>' +
       '<div class="rv-card"><h2>🗓️ 三周复习安排</h2><div class="plan-list">' + plan + '</div>' +
         '<div class="guide-last">' + esc(g.lastWords || '') + '</div></div>' +
-      (vaultRealCount().q || vaultRealCount().mats
+      ((PACK.meta && PACK.meta.hasVault && (vaultRealCount().q || vaultRealCount().mats))
         ? '<div class="rv-card rv-muted">📌 本课另有学习通原题 <b>' + vaultLabel() + '</b>，见上方刷题区。</div>'
-        : '<div class="rv-card rv-muted">📌 本课程公开区由站内课程资料与学习通章节大纲整理；题目为同考点练习，不含老师原始测验。该课老师在平台未上传额外资料。复习时以任课教师要求为准。</div>');
+        : '<div class="rv-card rv-muted">📌 本课程公开区为按学习通章节大纲整理的同考点练习（' + num((PACK.questions.mcq || []).length) + ' 道选择 + ' + num((PACK.questions.short || []).length) + ' 道大题），不含教师原始测验；原始资料已归档但未公开。复习时以任课教师要求为准。</div>');
     renderMath(panel);
   }
 
