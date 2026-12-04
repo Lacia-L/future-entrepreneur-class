@@ -25,7 +25,6 @@
     prType: 'mcq',
     prIdx: 0,
     prSel: null,
-    prSelSet: [],
     prSubmitted: false,
     prSession: { right: 0, wrong: 0 },
     vaultData: null,
@@ -153,36 +152,14 @@
   }
 
   /* ---------- 头部与页签 ---------- */
-  /* 资料库真实内容量判定：只有确实存在原题或资料时，才展示「资料库」入口。
-     这是为了防止空壳课程挂着加密徽章，点进去什么都没有。 */
-  /* 资料库已关闭：原先加密存放的学习通原题与课程资料不再提供解密入口，
-     课程页直接以徽标显示该课曾归档的题量与资料数，避免"输密码进去发现是空的"。 */
-  function vaultRealCount() {
-    var v = (PACK.meta && PACK.meta.vaultStats) || {};
-    return {
-      q: (v.mcq || 0) + (v.short || 0),
-      mats: v.materials || 0
-    };
-  }
-  function hasRealVault() {
-    return false;   /* 入口下线 */
-  }
-  function vaultLabel() {
-    var n = vaultRealCount();
-    var parts = [];
-    if (n.q) parts.push(n.q + ' 道原题');
-    if (n.mats) parts.push(n.mats + ' 项资料');
-    return parts.join(' + ');
-  }
-
   function renderShell() {
     var stats = mcqStats();
     var vaultStats = (PACK.meta && PACK.meta.vaultStats) || {};
     var totalPoints = (PACK.chapters || []).reduce(function (a, c) { return a + (c.points || []).length; }, 0);
     var totalFormulas = (PACK.formulas || []).length || (PACK.chapters || []).reduce(function (a, c) { return a + (c.formulas || []).length; }, 0);
     var stat4, stat4Label;
-    if (PACK.meta && PACK.meta.hasVault && vaultStats.mcq) { stat4 = '+ ' + vaultStats.mcq; stat4Label = '学习通原题'; }
-    else if (PACK.meta && PACK.meta.hasVault && vaultStats.materials) { stat4 = vaultStats.materials + ' 项'; stat4Label = '课程资料'; }
+    if (vaultStats.mcq) { stat4 = '+ ' + vaultStats.mcq; stat4Label = '学习通原题（加密）'; }
+    else if (vaultStats.materials) { stat4 = vaultStats.materials + ' 项'; stat4Label = '课程资料（加密）'; }
     else if (totalFormulas) { stat4 = num(totalFormulas); stat4Label = '公式卡片'; }
     else { stat4 = num(totalPoints); stat4Label = '知识点'; }
     var html =
@@ -191,7 +168,7 @@
         '<div class="review-title-row">' +
           '<span class="review-emoji" aria-hidden="true">' + (PACK.meta.emoji || '📘') + '</span>' +
           '<h1 class="review-title">' + esc(PACK.meta.name) + ' · 复习中心</h1>' +
-          '<span class="review-badge">🧀 ' + (META && META.status ? esc(META.status) + ' · ' : '') + esc((PACK.meta && PACK.meta.updated) || '') + '</span>' +
+          '<span class="review-badge">🧀 ' + (META && META.status ? esc(META.status) + ' · ' : '') + esc((META && META.updated) || '2026-11-27') + '</span>' +
         '</div>' +
         '<p class="review-sub">' + esc(PACK.meta.desc || '') + '</p>' +
         '<div class="review-stats">' +
@@ -205,7 +182,7 @@
         tabBtn('guide', '📋 复习指导') +
         tabBtn('knowledge', '📚 知识点') +
         tabBtn('practice', '✏️ 刷题') +
-        (hasRealVault() ? tabBtn('vault', '🔐 资料库') : '') +
+        ((PACK.meta && PACK.meta.hasVault) ? tabBtn('vault', '🔐 资料库') : '') +
       '</nav>' +
       '<div class="rv-panel" data-panel="guide"></div>' +
       '<div class="rv-panel" data-panel="knowledge"></div>' +
@@ -291,17 +268,8 @@
     }
     var opt = e.target.closest('.q-opt');
     if (opt && !ui.prSubmitted) {
-      var letter = opt.getAttribute('data-opt');
-      var curQ = currentQuestion();
-      if (isMultiQ(curQ)) {
-        var set = ui.prSelSet || (ui.prSelSet = []);
-        var at = set.indexOf(letter);
-        if (at >= 0) set.splice(at, 1); else set.push(letter);
-        renderPracticeBody();
-      } else {
-        ui.prSel = letter;
-        submitAnswer();
-      }
+      ui.prSel = opt.getAttribute('data-opt');
+      submitAnswer();
       return;
     }
     var act = e.target.closest('[data-act]');
@@ -310,7 +278,7 @@
       if (a === 'submit') submitAnswer();
       else if (a === 'next') nextQuestion();
       else if (a === 'prev') prevQuestion();
-      else if (a === 'restart') { ui.prIdx = 0; ui.prSel = null; ui.prSelSet = []; ui.prSubmitted = false; ui.prSession = { right: 0, wrong: 0 }; renderPracticeBody(); }
+      else if (a === 'restart') { ui.prIdx = 0; ui.prSel = null; ui.prSubmitted = false; ui.prSession = { right: 0, wrong: 0 }; renderPracticeBody(); }
       else if (a === 'reset') resetProgress();
       else if (a === 'grade') {
         var g = act.getAttribute('data-grade');
@@ -381,39 +349,20 @@
       '</div>';
     }).join('');
     var templates = (g.templates || []).map(function (t, i) {
-      var isStr = typeof t === 'string';
-      var name, when, steps, example;
-      if (isStr) {
-        var sep = t.indexOf('：');
-        name = sep > 0 ? t.slice(0, sep) : ('模板 ' + (i + 1));
-        var rest = sep > 0 ? t.slice(sep + 1) : t;
-        steps = rest.split(/(?=[①②③④⑤⑥⑦⑧⑨])/).filter(function (x) { return x.trim(); });
-        when = ''; example = '';
-      } else {
-        name = t.name || ('模板 ' + (i + 1));
-        when = t.when || '';
-        steps = t.steps || [];
-        example = t.example || '';
-      }
       return '<details class="tpl"' + (i === 0 ? ' open' : '') + '>' +
-        '<summary>' + esc(name) + '</summary>' +
+        '<summary>' + esc(t.name) + '</summary>' +
         '<div class="tpl-body">' +
-          (when ? '<p class="tpl-when">什么时候用：' + esc(when) + '</p>' : '') +
-          (steps.length ? '<ol class="tpl-steps">' + steps.map(function (s) { return '<li>' + escKeepMath(s) + '</li>'; }).join('') + '</ol>' : '') +
-          (example ? '<div class="tpl-example">例：' + escKeepMath(example) + '</div>' : '') +
+          '<p class="tpl-when">什么时候用：' + esc(t.when) + '</p>' +
+          '<ol class="tpl-steps">' + (t.steps || []).map(function (s) { return '<li>' + escKeepMath(s) + '</li>'; }).join('') + '</ol>' +
+          (t.example ? '<div class="tpl-example">例：' + escKeepMath(t.example) + '</div>' : '') +
         '</div></details>';
     }).join('');
-    var pitfalls = (g.pitfalls || []).map(function (p, i) {
-      if (typeof p === 'string') {
-        return '<div class="pitfall"><h4>易错点 ' + (i + 1) + '</h4><p>' + escKeepMath(p) + '</p></div>';
-      }
+    var pitfalls = (g.pitfalls || []).map(function (p) {
       return '<div class="pitfall"><h4>' + esc(p.title) + '</h4><p>' + escKeepMath(p.body) + '</p></div>';
     }).join('');
     var plan = (g.plan || []).map(function (p) {
-      var phase = p.phase || p.day || '';
-      var tasks = p.tasks || (p.task ? [p.task] : []);
-      return '<div class="plan-item"><h4>' + esc(phase) + '</h4>' +
-        '<ul>' + tasks.map(function (t) { return '<li>' + escKeepMath(t) + '</li>'; }).join('') + '</ul>' +
+      return '<div class="plan-item"><h4>' + esc(p.phase) + '</h4>' +
+        '<ul>' + (p.tasks || []).map(function (t) { return '<li>' + escKeepMath(t) + '</li>'; }).join('') + '</ul>' +
         (p.goal ? '<div class="plan-goal">🎯 ' + esc(p.goal) + '</div>' : '') + '</div>';
     }).join('');
     var vaultStats = (PACK.meta && PACK.meta.vaultStats) || {};
@@ -423,23 +372,18 @@
         '<div class="rv-card guide-overview"><h2>课程画像</h2><p>' + esc(g.overview || '') + '</p></div>' +
       '</div>' +
       '<div class="rv-card"><h2>🗺️ ' + PACK.chapters.length + ' 章复习地图</h2>' +
-        '<table class="chapter-table"><thead><tr><th>章节 / 考法</th><th>重要度</th><th>为什么重要</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+        '<table class="chapter-table"><thead><tr><th>章节 / 考法</th><th>权重</th><th>为什么重要</th></tr></thead><tbody>' + rows + '</tbody></table>' +
         '<div class="chapter-mobile">' + mobileRows + '</div>' +
       '</div>' +
       '<div class="rv-card"><h2>🧮 大题 / 公式模板</h2><div class="template-list">' + templates + '</div></div>' +
       '<div class="rv-card"><h2>⚠️ 最容易踩的 ' + (g.pitfalls || []).length + ' 个坑</h2><div class="pitfall-grid">' + pitfalls + '</div></div>' +
       '<div class="rv-card"><h2>🗓️ 三周复习安排</h2><div class="plan-list">' + plan + '</div>' +
         '<div class="guide-last">' + esc(g.lastWords || '') + '</div></div>' +
-      ((PACK.files || []).length ? '<div class="rv-card"><h2>📂 老师课件（学习通原文件）</h2>' +
-        '<p class="rv-muted" style="margin:0 0 12px">共 ' + (PACK.files || []).length + ' 个 PDF，取自本课学习通「各章课件」，点开即可在线看或下载。</p>' +
-        '<div class="file-list">' + (PACK.files || []).map(function (f) {
-          return '<a class="file-item" href="' + esc(f.url) + '" target="_blank" rel="noopener">' +
-            '<span class="file-ic">📄</span><span class="file-name">' + esc(f.name) + '</span>' +
-            (f.size ? '<span class="file-size">' + esc(f.size) + '</span>' : '') + '</a>';
-        }).join('') + '</div></div>' : '') +
-      ((PACK.meta && PACK.meta.hasVault && (vaultRealCount().q || vaultRealCount().mats))
-        ? '<div class="rv-card rv-muted">📌 本课另有学习通原题 <b>' + vaultLabel() + '</b>，见上方刷题区。</div>'
-        : '<div class="rv-card rv-muted">📌 题库 = 教材同考点练习 + 本课学习通 15 次课前任务检测题原题（' + num((PACK.questions.mcq || []).length) + ' 道选择题，含大量多选题与判断题 · ' + num((PACK.questions.short || []).length) + ' 道填空与大题）。复习时以任课教师要求为准。</div>');
+      ((PACK.meta && PACK.meta.hasVault)
+        ? ((vaultStats.mcq || vaultStats.short)
+          ? '<div class="rv-card rv-muted">📌 学习通原题与老师资料共 ' + (vaultStats.mcq || 0) + ' 道客观题、' + (vaultStats.short || 0) + ' 道主观题（含填空/简答/分录），已加密放在「🔐 资料库」，密码见交付说明。</div>'
+          : '<div class="rv-card rv-muted">📌 老师在学习通发布的课程资料已加密放在「🔐 资料库」，密码见交付说明。</div>')
+        : '<div class="rv-card rv-muted">📌 本课程公开区由站内课程资料与学习通章节大纲整理；题目为同考点练习，不含老师原始测验。复习时以任课教师要求为准。</div>');
     renderMath(panel);
   }
 
@@ -565,7 +509,7 @@
     } else if (ui.prMode === 'short') {
       ui.prList = (PACK.questions.short || []).slice(); ui.prType = 'short';
     }
-    ui.prIdx = 0; ui.prSel = null; ui.prSelSet = []; ui.prSubmitted = false;
+    ui.prIdx = 0; ui.prSel = null; ui.prSubmitted = false;
   }
   function currentQuestion() { return ui.prList[ui.prIdx]; }
   function renderPractice() {
@@ -610,66 +554,42 @@
     body.innerHTML = ui.prType === 'short' ? shortCardHTML(q) : mcqCardHTML(q);
     renderMath(body);
   }
-  function mcqFullAnswer(q) {
-    var s = qAnswerLetters(q);
-    return s || normAnswer(q.answer);
-  }
-  function isMultiQ(q) { return !!(q && q.multi); }
-  function selOf(q) {
-    if (isMultiQ(q)) return (ui.prSelSet || []).slice().sort().join('');
-    return ui.prSel || '';
-  }
   function mcqCardHTML(q) {
     var total = ui.prList.length;
     var idx = ui.prIdx;
-    var ans = mcqFullAnswer(q);
-    var multi = isMultiQ(q);
-    var picked = selOf(q);
-    var noAns = !ans;
+    var ans = normAnswer(q.answer);
     var opts = (q.options || []).map(function (o, i) {
       var letter = String.fromCharCode(65 + i);
       var extra = '';
-      if (ui.prSubmitted && !noAns) {
-        if (ans.indexOf(letter) >= 0) extra = ' correct';
-        else if (picked.indexOf(letter) >= 0) extra = ' wrong';
-      } else if (picked.indexOf(letter) >= 0) extra = ' picked';
-      return '<button type="button" class="q-opt' + (multi ? ' multi' : '') + extra + '" data-opt="' + letter + '"' + (ui.prSubmitted ? ' disabled' : '') + '>' +
+      if (ui.prSubmitted) {
+        if (letter === ans) extra = ' correct';
+        else if (ui.prSel === letter) extra = ' wrong';
+      } else if (ui.prSel === letter) extra = ' picked';
+      return '<button type="button" class="q-opt' + extra + '" data-opt="' + letter + '"' + (ui.prSubmitted ? ' disabled' : '') + '>' +
         '<span class="letter">' + letter + '</span><span>' + escKeepMath(optText(o, i)) + '</span></button>';
     }).join('');
-    var correct = ui.prSubmitted && !noAns && picked === ans;
+    var correct = ui.prSubmitted && ui.prSel === ans;
     var res = '';
-    if (ui.prSubmitted && noAns) {
-      res = '<div class="q-result show"><h4>📌 本题学习通未公布标准答案</h4>' +
-        '<p>你选了 ' + (picked || '无') + '。这题属于老师未放答案的题，做题时按课件口径自行核对，不计入正确率。</p>' +
-        (q.tip ? '<div class="q-tip">💡 ' + escKeepMath(q.tip) + '</div>' : '') + '</div>';
-    } else if (ui.prSubmitted) {
+    if (ui.prSubmitted) {
       res = '<div class="q-result show ' + (correct ? 'ok' : 'bad') + '">' +
-        '<h4>' + (correct ? '✅ 答对了' : '❌ 答案不对，正确答案是 ' + ans + '（你选了 ' + (picked || '无') + '）') + '</h4>' +
+        '<h4>' + (correct ? '✅ 答对了' : '❌ 选错了，正确答案是 ' + ans + '（你选了 ' + ui.prSel + '）') + '</h4>' +
         '<p>' + escKeepMath(q.explain || '') + '</p>' +
         (q.tip ? '<div class="q-tip">💡 ' + escKeepMath(q.tip) + '</div>' : '') +
         '</div>';
     }
-    var typeChip = multi ? '<span class="q-chip">多选题</span>' : (q.judge ? '<span class="q-chip">判断题</span>' : '');
-    var submitBtn = (multi && !ui.prSubmitted) ? '<button type="button" class="btn" data-act="submit"' + (picked ? '' : ' disabled') + '>提交答案</button>' : '';
     return '<div class="q-card">' +
       '<div class="q-top">' +
         '<span class="q-chip">第' + q.chapter + '章 · ' + esc(chapterTitle(q.chapter)) + '</span>' +
-        typeChip +
         (q.difficulty ? '<span class="q-chip diff-' + esc(q.difficulty) + '">' + esc(q.difficulty) + '</span>' : '') +
         (q.tags || []).slice(0, 2).map(function (t) { return '<span class="q-chip">' + esc(t) + '</span>'; }).join('') +
         '<span class="q-index">第 ' + (idx + 1) + ' / ' + total + ' 题</span>' +
       '</div>' +
       '<p class="q-stem">' + escKeepMath(q.stem) + '</p>' +
-      (ui.prSubmitted ? '' : (noAns
-        ? '<p class="q-hint-inline">本题学习通未公布标准答案：选完点「下一题」即可，不判分。</p>'
-        : (multi
-          ? '<p class="q-hint-inline">多选题：选出所有正确项后点「提交答案」才判分。</p>'
-          : '<p class="q-hint-inline">点选项立即判分，答案和解析就在下面。</p>'))) +
+      (ui.prSubmitted ? '' : '<p class="q-hint-inline">点选项立即判分，答案和解析就在下面。</p>') +
       '<div class="q-options">' + opts + '</div>' +
       res +
       '<div class="q-actions">' +
         '<button type="button" class="btn ghost small" data-act="prev"' + (idx === 0 ? ' disabled' : '') + '>← 上一题</button>' +
-        submitBtn +
         '<button type="button" class="btn q-next" data-act="next">' + (idx + 1 >= total ? '查看结果' : '下一题 →') + '</button>' +
       '</div>' +
     '</div>';
@@ -724,19 +644,16 @@
       '</div></div>';
   }
   function submitAnswer() {
-    if (ui.prSubmitted) return;
+    if (ui.prSubmitted || !ui.prSel) return;
     var q = currentQuestion();
     if (!q) return;
-    var picked = selOf(q);
-    if (!picked) return;
-    var ans = mcqFullAnswer(q);
-    if (!ans) { ui.prSubmitted = true; renderPracticeBody(); return; }
-    var correct = picked === ans;
+    var ans = normAnswer(q.answer);
+    var correct = ui.prSel === ans;
     ui.prSubmitted = true;
     ui.prSession.right += correct ? 1 : 0;
     ui.prSession.wrong += correct ? 0 : 1;
     var prev = store.answered[q.id];
-    store.answered[q.id] = { ok: correct, choice: picked, ts: Date.now(), first: prev ? prev.first : correct };
+    store.answered[q.id] = { ok: correct, choice: ui.prSel, ts: Date.now(), first: prev ? prev.first : correct };
     var wi = store.wrong.indexOf(q.id);
     if (correct) {
       if (wi >= 0) store.wrong.splice(wi, 1);
@@ -756,7 +673,6 @@
   function nextQuestion() {
     ui.prIdx++;
     ui.prSel = null;
-    ui.prSelSet = [];
     ui.prSubmitted = false;
     renderPracticeBody();
   }
@@ -764,7 +680,6 @@
     if (ui.prIdx === 0) return;
     ui.prIdx--;
     ui.prSel = null;
-    ui.prSelSet = [];
     ui.prSubmitted = false;
     renderPracticeBody();
   }
@@ -773,7 +688,7 @@
     store = { answered: {}, wrong: [], short: {}, ownShort: {} };
     saveStore();
     ui.prSession = { right: 0, wrong: 0 };
-    ui.prIdx = 0; ui.prSel = null; ui.prSelSet = []; ui.prSubmitted = false;
+    ui.prIdx = 0; ui.prSel = null; ui.prSubmitted = false;
     if (ui.prMode === 'wrong') buildPracticeList();
     renderPractice();
   }
@@ -815,9 +730,7 @@
         '<div class="vault-form"><input id="vaultPwd" type="password" placeholder="输入资料库密码" autocomplete="current-password">' +
         '<button type="button" class="btn" data-vault-unlock>解锁</button></div>' +
         '<div class="vault-msg" id="vaultMsg">' + (subtle ? '' : '当前环境不支持 WebCrypto，请通过 http(s) 打开本页。') + '</div>' +
-        '<div class="vault-note">AES-256-GCM · PBKDF2-SHA256 20 万次 · 密码只在本机内存中使用，不上传<br>' +
-          '密码提示：<b>本站域名里的班级名</b>（小写字母，不含空格）。' +
-          '若提示无效，说明该课资料库已更新，请以站主说明为准。</div>' +
+        '<div class="vault-note">AES-256-GCM · PBKDF2-SHA256 20 万次 · 密码只在本机内存中使用<br>默认密码见交付说明，可在 tools 脚本里改成自己的密码后重新加密。</div>' +
       '</div>';
       var input = document.getElementById('vaultPwd');
       if (input) input.addEventListener('keydown', function (e) { if (e.key === 'Enter') unlockVault(); });
@@ -948,30 +861,13 @@
   function renderHub() {
     var idx = window.STUDY_INDEX || {};
     var slugs = Object.keys(idx);
-    /* 真实内容量：只有原题或资料确实存在，才算「有资料库」 */
-    function realQ(m) { return (m.vault_q || m.vault_mcq || 0); }
-    function realMats(m) { return m.vault_mats || 0; }
-    function isReal(m) { return !!m.hasVault && (realQ(m) > 0 || realMats(m) > 0); }
-    var vaultCourses = slugs.filter(function (s) { return isReal(idx[s] || {}); }).length;
-    var vaultQs = slugs.reduce(function (a, s) { return a + realQ(idx[s] || {}); }, 0);
-    var mats = slugs.reduce(function (a, s) { return a + realMats(idx[s] || {}); }, 0);
-    var emptyCount = slugs.filter(function (s) {
-      var m = idx[s] || {};
-      return !realQ(m) && !realMats(m);
-    }).length;
+    var vaultCourses = slugs.filter(function (s) { return idx[s].hasVault; }).length;
+    var vaultQs = slugs.reduce(function (a, s) { return a + (idx[s].vault_q || idx[s].vault_mcq || 0); }, 0);
+    var mats = slugs.reduce(function (a, s) { return a + (idx[s].vault_mats || 0); }, 0);
     var cards = slugs.map(function (s) {
       var m = idx[s] || {};
-      var tag = '';
-      if (isReal(m)) {
-        var parts = [];
-        if (realQ(m)) parts.push(realQ(m) + ' 道原题');
-        if (realMats(m)) parts.push(realMats(m) + ' 项资料');
-        tag = '<span class="hub-tag vault">' + parts.join(' + ') + '</span>';
-      } else {
-        tag = '<span class="hub-tag plain">无老师资料</span>';
-      }
+      var tag = m.hasVault ? '<span class="hub-tag vault">🔐 资料库</span>' : '';
       return '<a class="hub-card" href="review.html?course=' + encodeURIComponent(s) + '"' +
-        ' data-rich="' + (isReal(m) ? '1' : '0') + '"' +
         ' data-search="' + esc((m.name || '') + ' ' + (m.teacher || '') + ' ' + s) + '">' +
         '<span class="hub-emoji" aria-hidden="true">' + (m.emoji || '📘') + '</span>' +
         '<span class="hub-body">' +
@@ -989,21 +885,15 @@
           '<h1 class="review-title">复习中心</h1>' +
           '<span class="review-badge">🧀 全站 ' + slugs.length + ' 门</span>' +
         '</div>' +
-        '<p class="review-sub">每门课都配复习指导、知识点整合、分章刷题和大题模板。课程卡片上直接标出可用题量与章节数；老师在平台未上传资料的课程标为「无老师资料」。</p>' +
+        '<p class="review-sub">每门课都配复习指导、知识点整合、分章刷题和大题模板；任课老师在学习通发布的原始作业与课程资料收在「🔐 资料库」，输入密码才可解密，内容只在本机浏览器打开。</p>' +
         '<div class="review-stats">' +
           '<div class="rv-stat"><b>' + slugs.length + '</b><span>门课程复习包</span></div>' +
-          '<div class="rv-stat"><b>' + vaultCourses + '</b><span>门含学习通原题</span></div>' +
-          '<div class="rv-stat"><b>' + vaultQs + '</b><span>道学习通原题</span></div>' +
-          '<div class="rv-stat"><b>' + mats + '</b><span>项课程资料</span></div>' +
+          '<div class="rv-stat"><b>' + vaultCourses + '</b><span>门含加密资料库</span></div>' +
+          '<div class="rv-stat"><b>' + vaultQs + '</b><span>道学习通原题（加密）</span></div>' +
+          '<div class="rv-stat"><b>' + mats + '</b><span>项课程资料（加密）</span></div>' +
         '</div>' +
       '</section>' +
-      '<div class="hub-toolbar"><input id="hubSearch" class="kn-search" type="search" placeholder="搜索课程名 / 老师，如「金融」「杨建芳」…">' +
-        '<div class="hub-filters" role="group" aria-label="复习中心筛选">' +
-          '<button type="button" class="hub-filter active" data-hub-filter="all">全部 ' + slugs.length + '</button>' +
-          '<button type="button" class="hub-filter" data-hub-filter="rich">有资料 ' + vaultCourses + '</button>' +
-          '<button type="button" class="hub-filter" data-hub-filter="plain">无老师资料 ' + emptyCount + '</button>' +
-        '</div>' +
-      '</div>' +
+      '<div class="hub-toolbar"><input id="hubSearch" class="kn-search" type="search" placeholder="搜索课程名 / 老师，如「金融」「杨建芳」…"></div>' +
       '<div class="hub-grid" id="hubGrid">' + cards + '</div>' +
       '<p class="hub-empty" id="hubEmpty" hidden>没有匹配的课程，换个关键词试试。</p>';
     var input = document.getElementById('hubSearch');
@@ -1019,35 +909,6 @@
         document.getElementById('hubEmpty').hidden = shown > 0;
       });
     }
-    /* 按「有资料 / 无老师资料」筛选 */
-    var hubFilter = 'all';
-    function applyHubFilter() {
-      var shown = 0;
-      $all('.hub-card', document.getElementById('hubGrid')).forEach(function (card) {
-        var rich = card.getAttribute('data-rich') === '1';
-        var ok = hubFilter === 'all' || (hubFilter === 'rich' && rich) || (hubFilter === 'plain' && !rich);
-        if (!ok) { card.style.display = 'none'; return; }
-        var q = input ? input.value.trim().toLowerCase() : '';
-        var hitQ = !q || (card.getAttribute('data-search') || '').toLowerCase().indexOf(q) >= 0;
-        card.style.display = hitQ ? '' : 'none';
-        if (hitQ) shown++;
-      });
-      var empty = document.getElementById('hubEmpty');
-      if (empty) {
-        empty.hidden = shown > 0;
-        empty.textContent = hubFilter === 'rich'
-          ? '没有筛选出带资料的课程。'
-          : '没有匹配的课程，换个关键词试试。';
-      }
-    }
-    $all('.hub-filter').forEach(function (b) {
-      b.addEventListener('click', function () {
-        $all('.hub-filter').forEach(function (x) { x.classList.remove('active'); });
-        b.classList.add('active');
-        hubFilter = b.getAttribute('data-hub-filter');
-        applyHubFilter();
-      });
-    });
     document.title = '复习中心 · 未来企业家班学习站';
     var backTop = document.getElementById('backTop');
     if (backTop) backTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
