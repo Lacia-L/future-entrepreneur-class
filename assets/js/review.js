@@ -25,6 +25,7 @@
     prType: 'mcq',
     prIdx: 0,
     prSel: null,
+    prSelSet: [],
     prSubmitted: false,
     prSession: { right: 0, wrong: 0 },
     vaultData: null,
@@ -290,8 +291,17 @@
     }
     var opt = e.target.closest('.q-opt');
     if (opt && !ui.prSubmitted) {
-      ui.prSel = opt.getAttribute('data-opt');
-      submitAnswer();
+      var letter = opt.getAttribute('data-opt');
+      var curQ = currentQuestion();
+      if (isMultiQ(curQ)) {
+        var set = ui.prSelSet || (ui.prSelSet = []);
+        var at = set.indexOf(letter);
+        if (at >= 0) set.splice(at, 1); else set.push(letter);
+        renderPracticeBody();
+      } else {
+        ui.prSel = letter;
+        submitAnswer();
+      }
       return;
     }
     var act = e.target.closest('[data-act]');
@@ -300,7 +310,7 @@
       if (a === 'submit') submitAnswer();
       else if (a === 'next') nextQuestion();
       else if (a === 'prev') prevQuestion();
-      else if (a === 'restart') { ui.prIdx = 0; ui.prSel = null; ui.prSubmitted = false; ui.prSession = { right: 0, wrong: 0 }; renderPracticeBody(); }
+      else if (a === 'restart') { ui.prIdx = 0; ui.prSel = null; ui.prSelSet = []; ui.prSubmitted = false; ui.prSession = { right: 0, wrong: 0 }; renderPracticeBody(); }
       else if (a === 'reset') resetProgress();
       else if (a === 'grade') {
         var g = act.getAttribute('data-grade');
@@ -420,9 +430,16 @@
       '<div class="rv-card"><h2>⚠️ 最容易踩的 ' + (g.pitfalls || []).length + ' 个坑</h2><div class="pitfall-grid">' + pitfalls + '</div></div>' +
       '<div class="rv-card"><h2>🗓️ 三周复习安排</h2><div class="plan-list">' + plan + '</div>' +
         '<div class="guide-last">' + esc(g.lastWords || '') + '</div></div>' +
+      ((PACK.files || []).length ? '<div class="rv-card"><h2>📂 老师课件（学习通原文件）</h2>' +
+        '<p class="rv-muted" style="margin:0 0 12px">共 ' + (PACK.files || []).length + ' 个 PDF，取自本课学习通「各章课件」，点开即可在线看或下载。</p>' +
+        '<div class="file-list">' + (PACK.files || []).map(function (f) {
+          return '<a class="file-item" href="' + esc(f.url) + '" target="_blank" rel="noopener">' +
+            '<span class="file-ic">📄</span><span class="file-name">' + esc(f.name) + '</span>' +
+            (f.size ? '<span class="file-size">' + esc(f.size) + '</span>' : '') + '</a>';
+        }).join('') + '</div></div>' : '') +
       ((PACK.meta && PACK.meta.hasVault && (vaultRealCount().q || vaultRealCount().mats))
         ? '<div class="rv-card rv-muted">📌 本课另有学习通原题 <b>' + vaultLabel() + '</b>，见上方刷题区。</div>'
-        : '<div class="rv-card rv-muted">📌 本课程公开区为按学习通章节大纲整理的同考点练习（' + num((PACK.questions.mcq || []).length) + ' 道选择 + ' + num((PACK.questions.short || []).length) + ' 道大题），不含教师原始测验；原始资料已归档但未公开。复习时以任课教师要求为准。</div>');
+        : '<div class="rv-card rv-muted">📌 题库 = 教材同考点练习 + 本课学习通 15 次课前任务检测题原题（' + num((PACK.questions.mcq || []).length) + ' 道选择题，含大量多选题与判断题 · ' + num((PACK.questions.short || []).length) + ' 道填空与大题）。复习时以任课教师要求为准。</div>');
     renderMath(panel);
   }
 
@@ -548,7 +565,7 @@
     } else if (ui.prMode === 'short') {
       ui.prList = (PACK.questions.short || []).slice(); ui.prType = 'short';
     }
-    ui.prIdx = 0; ui.prSel = null; ui.prSubmitted = false;
+    ui.prIdx = 0; ui.prSel = null; ui.prSelSet = []; ui.prSubmitted = false;
   }
   function currentQuestion() { return ui.prList[ui.prIdx]; }
   function renderPractice() {
@@ -593,42 +610,59 @@
     body.innerHTML = ui.prType === 'short' ? shortCardHTML(q) : mcqCardHTML(q);
     renderMath(body);
   }
+  function mcqFullAnswer(q) {
+    var s = qAnswerLetters(q);
+    return s || normAnswer(q.answer);
+  }
+  function isMultiQ(q) { return !!(q && q.multi); }
+  function selOf(q) {
+    if (isMultiQ(q)) return (ui.prSelSet || []).slice().sort().join('');
+    return ui.prSel || '';
+  }
   function mcqCardHTML(q) {
     var total = ui.prList.length;
     var idx = ui.prIdx;
-    var ans = normAnswer(q.answer);
+    var ans = mcqFullAnswer(q);
+    var multi = isMultiQ(q);
+    var picked = selOf(q);
     var opts = (q.options || []).map(function (o, i) {
       var letter = String.fromCharCode(65 + i);
       var extra = '';
       if (ui.prSubmitted) {
-        if (letter === ans) extra = ' correct';
-        else if (ui.prSel === letter) extra = ' wrong';
-      } else if (ui.prSel === letter) extra = ' picked';
-      return '<button type="button" class="q-opt' + extra + '" data-opt="' + letter + '"' + (ui.prSubmitted ? ' disabled' : '') + '>' +
+        if (ans.indexOf(letter) >= 0) extra = ' correct';
+        else if (picked.indexOf(letter) >= 0) extra = ' wrong';
+      } else if (picked.indexOf(letter) >= 0) extra = ' picked';
+      return '<button type="button" class="q-opt' + (multi ? ' multi' : '') + extra + '" data-opt="' + letter + '"' + (ui.prSubmitted ? ' disabled' : '') + '>' +
         '<span class="letter">' + letter + '</span><span>' + escKeepMath(optText(o, i)) + '</span></button>';
     }).join('');
-    var correct = ui.prSubmitted && ui.prSel === ans;
+    var correct = ui.prSubmitted && picked === ans;
     var res = '';
     if (ui.prSubmitted) {
       res = '<div class="q-result show ' + (correct ? 'ok' : 'bad') + '">' +
-        '<h4>' + (correct ? '✅ 答对了' : '❌ 选错了，正确答案是 ' + ans + '（你选了 ' + ui.prSel + '）') + '</h4>' +
+        '<h4>' + (correct ? '✅ 答对了' : '❌ 答案不对，正确答案是 ' + ans + '（你选了 ' + (picked || '无') + '）') + '</h4>' +
         '<p>' + escKeepMath(q.explain || '') + '</p>' +
         (q.tip ? '<div class="q-tip">💡 ' + escKeepMath(q.tip) + '</div>' : '') +
         '</div>';
     }
+    var typeChip = multi ? '<span class="q-chip">多选题</span>' : (q.judge ? '<span class="q-chip">判断题</span>' : '');
+    var submitBtn = (multi && !ui.prSubmitted) ? '<button type="button" class="btn" data-act="submit"' + (picked ? '' : ' disabled') + '>提交答案</button>' : '';
     return '<div class="q-card">' +
       '<div class="q-top">' +
         '<span class="q-chip">第' + q.chapter + '章 · ' + esc(chapterTitle(q.chapter)) + '</span>' +
+        typeChip +
         (q.difficulty ? '<span class="q-chip diff-' + esc(q.difficulty) + '">' + esc(q.difficulty) + '</span>' : '') +
         (q.tags || []).slice(0, 2).map(function (t) { return '<span class="q-chip">' + esc(t) + '</span>'; }).join('') +
         '<span class="q-index">第 ' + (idx + 1) + ' / ' + total + ' 题</span>' +
       '</div>' +
       '<p class="q-stem">' + escKeepMath(q.stem) + '</p>' +
-      (ui.prSubmitted ? '' : '<p class="q-hint-inline">点选项立即判分，答案和解析就在下面。</p>') +
+      (ui.prSubmitted ? '' : (multi
+        ? '<p class="q-hint-inline">多选题：选出所有正确项后点「提交答案」才判分。</p>'
+        : '<p class="q-hint-inline">点选项立即判分，答案和解析就在下面。</p>')) +
       '<div class="q-options">' + opts + '</div>' +
       res +
       '<div class="q-actions">' +
         '<button type="button" class="btn ghost small" data-act="prev"' + (idx === 0 ? ' disabled' : '') + '>← 上一题</button>' +
+        submitBtn +
         '<button type="button" class="btn q-next" data-act="next">' + (idx + 1 >= total ? '查看结果' : '下一题 →') + '</button>' +
       '</div>' +
     '</div>';
@@ -683,16 +717,18 @@
       '</div></div>';
   }
   function submitAnswer() {
-    if (ui.prSubmitted || !ui.prSel) return;
+    if (ui.prSubmitted) return;
     var q = currentQuestion();
     if (!q) return;
-    var ans = normAnswer(q.answer);
-    var correct = ui.prSel === ans;
+    var picked = selOf(q);
+    if (!picked) return;
+    var ans = mcqFullAnswer(q);
+    var correct = picked === ans;
     ui.prSubmitted = true;
     ui.prSession.right += correct ? 1 : 0;
     ui.prSession.wrong += correct ? 0 : 1;
     var prev = store.answered[q.id];
-    store.answered[q.id] = { ok: correct, choice: ui.prSel, ts: Date.now(), first: prev ? prev.first : correct };
+    store.answered[q.id] = { ok: correct, choice: picked, ts: Date.now(), first: prev ? prev.first : correct };
     var wi = store.wrong.indexOf(q.id);
     if (correct) {
       if (wi >= 0) store.wrong.splice(wi, 1);
@@ -712,6 +748,7 @@
   function nextQuestion() {
     ui.prIdx++;
     ui.prSel = null;
+    ui.prSelSet = [];
     ui.prSubmitted = false;
     renderPracticeBody();
   }
@@ -719,6 +756,7 @@
     if (ui.prIdx === 0) return;
     ui.prIdx--;
     ui.prSel = null;
+    ui.prSelSet = [];
     ui.prSubmitted = false;
     renderPracticeBody();
   }
@@ -727,7 +765,7 @@
     store = { answered: {}, wrong: [], short: {}, ownShort: {} };
     saveStore();
     ui.prSession = { right: 0, wrong: 0 };
-    ui.prIdx = 0; ui.prSel = null; ui.prSubmitted = false;
+    ui.prIdx = 0; ui.prSel = null; ui.prSelSet = []; ui.prSubmitted = false;
     if (ui.prMode === 'wrong') buildPracticeList();
     renderPractice();
   }
