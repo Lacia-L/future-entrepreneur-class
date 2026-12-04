@@ -625,19 +625,24 @@
     var ans = mcqFullAnswer(q);
     var multi = isMultiQ(q);
     var picked = selOf(q);
+    var noAns = !ans;
     var opts = (q.options || []).map(function (o, i) {
       var letter = String.fromCharCode(65 + i);
       var extra = '';
-      if (ui.prSubmitted) {
+      if (ui.prSubmitted && !noAns) {
         if (ans.indexOf(letter) >= 0) extra = ' correct';
         else if (picked.indexOf(letter) >= 0) extra = ' wrong';
       } else if (picked.indexOf(letter) >= 0) extra = ' picked';
       return '<button type="button" class="q-opt' + (multi ? ' multi' : '') + extra + '" data-opt="' + letter + '"' + (ui.prSubmitted ? ' disabled' : '') + '>' +
         '<span class="letter">' + letter + '</span><span>' + escKeepMath(optText(o, i)) + '</span></button>';
     }).join('');
-    var correct = ui.prSubmitted && picked === ans;
+    var correct = ui.prSubmitted && !noAns && picked === ans;
     var res = '';
-    if (ui.prSubmitted) {
+    if (ui.prSubmitted && noAns) {
+      res = '<div class="q-result show"><h4>📌 本题学习通未公布标准答案</h4>' +
+        '<p>你选了 ' + (picked || '无') + '。这题属于老师未放答案的题，做题时按课件口径自行核对，不计入正确率。</p>' +
+        (q.tip ? '<div class="q-tip">💡 ' + escKeepMath(q.tip) + '</div>' : '') + '</div>';
+    } else if (ui.prSubmitted) {
       res = '<div class="q-result show ' + (correct ? 'ok' : 'bad') + '">' +
         '<h4>' + (correct ? '✅ 答对了' : '❌ 答案不对，正确答案是 ' + ans + '（你选了 ' + (picked || '无') + '）') + '</h4>' +
         '<p>' + escKeepMath(q.explain || '') + '</p>' +
@@ -655,9 +660,11 @@
         '<span class="q-index">第 ' + (idx + 1) + ' / ' + total + ' 题</span>' +
       '</div>' +
       '<p class="q-stem">' + escKeepMath(q.stem) + '</p>' +
-      (ui.prSubmitted ? '' : (multi
-        ? '<p class="q-hint-inline">多选题：选出所有正确项后点「提交答案」才判分。</p>'
-        : '<p class="q-hint-inline">点选项立即判分，答案和解析就在下面。</p>')) +
+      (ui.prSubmitted ? '' : (noAns
+        ? '<p class="q-hint-inline">本题学习通未公布标准答案：选完点「下一题」即可，不判分。</p>'
+        : (multi
+          ? '<p class="q-hint-inline">多选题：选出所有正确项后点「提交答案」才判分。</p>'
+          : '<p class="q-hint-inline">点选项立即判分，答案和解析就在下面。</p>'))) +
       '<div class="q-options">' + opts + '</div>' +
       res +
       '<div class="q-actions">' +
@@ -723,6 +730,7 @@
     var picked = selOf(q);
     if (!picked) return;
     var ans = mcqFullAnswer(q);
+    if (!ans) { ui.prSubmitted = true; renderPracticeBody(); return; }
     var correct = picked === ans;
     ui.prSubmitted = true;
     ui.prSession.right += correct ? 1 : 0;
