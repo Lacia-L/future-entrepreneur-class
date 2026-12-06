@@ -136,12 +136,12 @@ window.STUDY_INDEX = {
   "name": "中级财务会计(下)",
   "emoji": "💰",
   "teacher": "李冬姝",
-  "updated": "2026-11-27",
+  "updated": "2026-12-06",
   "status": "已上线",
-  "desc": "6 章 · 60 题 · 加密资料库",
+  "desc": "6 章 · 60 题 · 183 道学习通原题（加密）",
   "hasVault": true,
-  "vault_q": 111,
-  "vault_mcq": 97,
+  "vault_q": 183,
+  "vault_mcq": 162,
   "vault_mats": 1
  },
  "java": {
