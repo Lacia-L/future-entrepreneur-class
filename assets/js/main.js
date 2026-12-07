@@ -6,68 +6,7 @@
 (function () {
   'use strict';
   var body = document.body;
-  /* ---------------------------------------------------------
-     数据分层加载（性能改造）
-     · 首屏只用 window.COURSE_INDEX（约 28KB），不再加载数 MB 的整包数据
-     · 点进某门课才 fetch data/<slug>.json，只取那一门
-     · 拍照搜题需要全站题库，改为首次使用该功能时才加载整包
-     若索引文件缺失，自动回退到旧行为
-     --------------------------------------------------------- */
-  var COURSE_INDEX = window.COURSE_INDEX || null;
   var COURSES = window.COURSES || [];
-  var _courseCache = {};
-  var _pending = {};
-  var _allPromise = null;
-  var ALL_LOADED = COURSES.length > 0;
-
-  function loadScript(src) {
-    return new Promise(function (resolve, reject) {
-      var s = document.createElement('script');
-      s.src = src;
-      s.async = true;
-      s.onload = resolve;
-      s.onerror = function () { reject(new Error('加载失败：' + src)); };
-      document.head.appendChild(s);
-    });
-  }
-
-  /* 全站数据（仅拍照搜题需要） */
-  function ensureAll() {
-    if (ALL_LOADED) return Promise.resolve(COURSES);
-    if (!_allPromise) {
-      _allPromise = loadScript('data/courses.js').then(function () {
-        COURSES = window.COURSES || [];
-        ALL_LOADED = true;
-        return COURSES;
-      });
-    }
-    return _allPromise;
-  }
-
-  /* 单门课完整数据 */
-  function loadCourse(id) {
-    if (_courseCache[id]) return Promise.resolve(_courseCache[id]);
-    if (_pending[id]) return _pending[id];
-    var p = fetch('data/' + id + '.json', { cache: 'force-cache' })
-      .then(function (r) {
-        if (!r.ok) throw new Error('课程数据不存在：' + id);
-        return r.json();
-      })
-      .then(function (data) {
-        _courseCache[id] = data;
-        delete _pending[id];
-        return data;
-      })
-      .catch(function (err) {
-        delete _pending[id];
-        return ensureAll().then(function (list) {
-          for (var i = 0; i < list.length; i++) if (list[i].id === id) { _courseCache[id] = list[i]; return list[i]; }
-          throw err;
-        });
-      });
-    _pending[id] = p;
-    return p;
-  }
 
   /* ---------- 主题切换 ---------- */
   try {
@@ -93,46 +32,32 @@
   var searchInput = document.getElementById('searchInput');
 
   var CATS = [['jingguan', '经管核心'], ['shuli', '数理编程'], ['chuangye', '创业特色'],
-              ['sizheng', '思政通识'], ['chengzhang', '成长通识'], ['tongyong', '通用参考'],
-              ['cfa', 'CFA 专题']];
+              ['sizheng', '思政通识'], ['chengzhang', '成长通识'], ['tongyong', '通用参考']];
   function catSlug(name) {
-    if (name === 'CFA 专题') return 'cfa';
     for (var i = 0; i < CATS.length; i++) if (CATS[i][1] === name) return CATS[i][0];
     return 'all';
   }
 
   /* ---------- 首页渲染 ---------- */
-  function homeList() {
-    /* 优先轻量索引；没有索引则退回完整数据 */
-    return COURSE_INDEX || COURSES;
-  }
-
   function renderHome() {
     if (!pillsEl || !gridEl) return;
-    var list = homeList();
     pillsEl.innerHTML = '<button class="cat-pill active" type="button" data-filter="all">全部</button>' +
       CATS.map(function (pair) {
         return '<button class="cat-pill" type="button" data-filter="' + pair[0] + '">' + pair[1] + '</button>';
       }).join('');
-    if (!list.length) {
-      gridEl.innerHTML = '<p class="empty-tip">课程数据加载失败，请确认 data/courses.index.js 已随站点部署。</p>';
+    if (!COURSES.length) {
+      gridEl.innerHTML = '<p class="empty-tip">课程数据加载失败，请确认 data/courses.js 已随站点部署。</p>';
       return;
     }
-    gridEl.innerHTML = list.map(function (c) {
+    gridEl.innerHTML = COURSES.map(function (c) {
       var metas = (c.meta || []).slice(0, 3).map(function (m) { return '<span>' + m + '</span>'; }).join('');
-      var num = (c.nMod ? '<span class="card-num">' + c.nMod + ' 章</span>' : '') +
-                (c.nQ ? '<span class="card-num">' + c.nQ + ' 题</span>' : '');
-      /* external 字段的课程没有独立课程页，直接进复习中心 */
-      var href = c.external ? c.external : '#course/' + c.id;
-      var goText = c.external ? '进入复习 →' : '进入课程 →';
-      return '<a class="course-card" href="' + href + '" data-cat="' + catSlug(c.category) + '">' +
+      return '<a class="course-card" href="#course/' + c.id + '" data-cat="' + catSlug(c.category) + '">' +
         '<span class="card-emoji" aria-hidden="true">' + c.emoji + '</span>' +
         '<h3 class="card-title">' + c.name + '</h3>' +
         '<p class="card-desc">' + c.desc + '</p>' +
         '<div class="card-meta">' + metas + '</div>' +
-        (num ? '<div class="card-nums">' + num + '</div>' : '') +
         (window.STUDY_INDEX && window.STUDY_INDEX[c.id] ? '<span class="card-review-tag">🧀 复习中心已上线</span>' : '') +
-        '<span class="card-go">' + goText + '</span></a>';
+        '<span class="card-go">进入课程 →</span></a>';
     }).join('');
     bindFilters();
   }
@@ -180,28 +105,8 @@
   }
 
   function showCourse(id) {
-    homeEl.hidden = true;
-    courseEl.hidden = false;
-    if (_courseCache[id]) { finishShowCourse(_courseCache[id]); return; }
-    var list = homeList();
-    var brief = null;
-    for (var i = 0; i < list.length; i++) if (list[i].id === id) { brief = list[i]; break; }
-    document.title = (brief ? brief.name : '课程') + ' · 未来企业家班学站';
-    courseEl.innerHTML = '<div class="course-loading" role="status" aria-live="polite">' +
-      '<div class="cl-emoji" aria-hidden="true">' + (brief ? brief.emoji : '📖') + '</div>' +
-      '<p class="cl-name">' + (brief ? brief.name : '课程') + '</p>' +
-      '<p class="cl-hint">正在加载课程内容…</p></div>';
-    window.scrollTo(0, 0);
-    if (!brief) { showHome(); return; }
-    loadCourse(id).then(finishShowCourse).catch(function (err) {
-      courseEl.innerHTML = '<div class="review-error"><b>课程内容加载失败</b><p>' +
-        (err && err.message ? err.message : '未知错误') + '</p>' +
-        '<p class="rv-muted">若是在本地双击打开网页，浏览器会拦截数据文件读取；请用本地服务器或部署后再看。</p>' +
-        '<p><a class="btn" href="index.html">← 返回课程列表</a></p></div>';
-    });
-  }
-
-  function finishShowCourse(c) {
+    var c = null;
+    for (var i = 0; i < COURSES.length; i++) if (COURSES[i].id === id) { c = COURSES[i]; break; }
     if (!c) { showHome(); return; }
     homeEl.hidden = true;
     courseEl.hidden = false;
@@ -213,47 +118,6 @@
   /* ---------- 课程详情渲染 ---------- */
   var DIFF = { easy: '易', mid: '中', hard: '难' };
   var PENDING = '<div class="callout info"><b>📌 内容整理中：</b>该部分正在制作，敬请期待。</div>';
-
-  /* ---------- 答题反馈（鼓励 / 安慰弹卡） ---------- */
-  var FX_WIN = ['🎉 太棒了，答对了！', '✨ 满分手感，继续保持！', '🌟 漂亮，知识点拿捏了！', '🥳 完全正确，就是这样！', '😎 轻松拿捏，再来一题！'];
-  var FX_LOSE = ['🌱 没关系，看看解析就懂了', '🫂 差一点点，别灰心', '💡 答错了不丢人，记住就好', '🤝 下次一定对，加油！', '📖 翻回知识点再看一眼，稳赚不亏'];
-  var FX_STREAK = ['🔥 连对 {n} 题，状态拉满！', '⚡ {n} 连对，势不可挡！', '🏆 已经 {n} 连对了，太强了！', '🚀 {n} 连对，冲就完事了！'];
-  var fxStreak = 0;
-
-  function showFx(ok) {
-    var ov = document.getElementById('fxOverlay');
-    if (!ov) {
-      ov = document.createElement('div');
-      ov.id = 'fxOverlay';
-      ov.innerHTML = '<div class="fx-card"><div class="fx-emoji"></div><div class="fx-text"></div></div>';
-      document.body.appendChild(ov);
-    }
-    var card = ov.querySelector('.fx-card');
-    var emoji = card.querySelector('.fx-emoji');
-    var txt = card.querySelector('.fx-text');
-    var text, e;
-    if (ok) {
-      fxStreak++;
-      if (fxStreak >= 2) {
-        text = FX_STREAK[(fxStreak - 2) % FX_STREAK.length].replace('{n}', fxStreak);
-        e = fxStreak >= 3 ? '🏆' : '⚡';
-      } else {
-        text = FX_WIN[Math.floor(Math.random() * FX_WIN.length)];
-        e = '🎉';
-      }
-      card.className = 'fx-card fx-ok';
-    } else {
-      fxStreak = 0;
-      text = FX_LOSE[Math.floor(Math.random() * FX_LOSE.length)];
-      e = '💡';
-      card.className = 'fx-card fx-no';
-    }
-    emoji.textContent = e;
-    txt.textContent = text;
-    ov.classList.add('show');
-    clearTimeout(ov._t);
-    ov._t = setTimeout(function () { ov.classList.remove('show'); }, 1800);
-  }
 
   function escAttr(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -729,7 +593,6 @@
         var chOk = gradeChoice(chCard);
         var chDet = chCard.querySelector('details.ans-details');
         if (chDet) chDet.open = true;
-        if (chOk !== null) showFx(chOk);
         return;
       }
       var dEl = e.target.closest('details.ans-details');
@@ -816,9 +679,6 @@
         else card.classList.add('is-wrong');
       }
       if (details) details.open = true;
-      if (ok || card.classList.contains('is-fill') || card.classList.contains('is-choice')) {
-        showFx(ok);
-      }
     }
     function onCourseToggle(e) {
       if (e.target.tagName !== 'DETAILS' || !e.target.open) return;
@@ -1145,25 +1005,6 @@
     }
 
     function showResults(raw, from) {
-      /* 全站题库按需加载：首次搜题时才拉取整包数据 */
-      if (!ALL_LOADED) {
-        resultEl.innerHTML = '<div class="ask-note">正在准备全站题库，稍等一下…</div>';
-        progress.hidden = false;
-        setStatus(1, '正在加载全站题库…');
-        ensureAll().then(function () {
-          progress.hidden = true;
-          showResults2(raw, from);
-        }).catch(function (err) {
-          progress.hidden = true;
-          resultEl.innerHTML = '<div class="ask-note">题库加载失败：' +
-            (err && err.message ? err.message : '未知错误') + '。可稍后重试，或用下面的 AI 解题。</div>';
-        });
-        return;
-      }
-      showResults2(raw, from);
-    }
-
-    function showResults2(raw, from) {
       var list = searchQuestions(raw);
       lastRaw = raw;
       progress.hidden = true;
