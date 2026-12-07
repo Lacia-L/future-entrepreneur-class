@@ -3,10 +3,10 @@ window.STUDY_INDEX = {
  "touzixue": {
   "name": "投资学原理",
   "teacher": "高蓉",
-  "updated": "2026-12-04",
+  "updated": "2026-12-07",
   "emoji": "📈",
   "status": "样板",
-  "desc": "12 章 · 178 道作业原题（加密） · 42 道公开变式 · 通俗解释/周作业简答并入",
+  "desc": "12 章 · 178 道作业原题（加密） · 100 道原题 + 42 道变式（公开） · 通俗解释/周作业简答并入",
   "hasVault": true,
   "vault_q": 186,
   "vault_mcq": 178,
