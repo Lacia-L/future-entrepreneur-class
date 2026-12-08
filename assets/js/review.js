@@ -10,6 +10,7 @@
   var META = (window.STUDY_INDEX || {})[SLUG];
   var PACK = null;
   var STORE_KEY = 'fec-review-' + SLUG;
+  var VAULT_AUTH_KEY = 'fec-vault-auth-' + SLUG;
   var mainEl = document.getElementById('reviewMain');
   var loadingEl = document.getElementById('reviewLoading');
   var errorEl = document.getElementById('reviewError');
@@ -29,7 +30,9 @@
     prSession: { right: 0, wrong: 0 },
     vaultData: null,
     vaultLoading: false,
-    vaultError: ''
+    vaultError: '',
+    vaultAutoTried: false,
+    prDirty: false
   };
 
   /* ---------- 基础工具 ---------- */
@@ -124,7 +127,7 @@
     try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
   }
   function mcqStats() {
-    var total = (PACK.questions.mcq || []).length;
+    var total = allMcqPool().length;
     var done = 0, right = 0;
     Object.keys(store.answered).forEach(function (k) {
       done++;
@@ -290,6 +293,8 @@
     if (e.target.closest('[data-vault-lock]')) {
       ui.vaultData = null;
       ui.vaultError = '';
+      ui.vaultAutoTried = false;
+      forgetVaultPw();
       renderVault();
       return;
     }
@@ -381,7 +386,7 @@
         '<div class="guide-last">' + esc(g.lastWords || '') + '</div></div>' +
       ((PACK.meta && PACK.meta.hasVault)
         ? ((vaultStats.mcq || vaultStats.short)
-          ? '<div class="rv-card rv-muted">📌 学习通原题与老师资料共 ' + (vaultStats.mcq || 0) + ' 道客观题、' + (vaultStats.short || 0) + ' 道主观题（含填空/简答/分录），已加密放在「🔐 资料库」，密码见交付说明。</div>'
+          ? '<div class="rv-card rv-muted">📌 学习通原题共 ' + (vaultStats.mcq || 0) + ' 道客观题、' + (vaultStats.short || 0) + ' 道主观题，加密放在「🔐 资料库」：<b>密码每台设备只需输入一次</b>，解锁后自动并入「✏️ 刷题」与错题本；老师课件等资料清单也在资料库。</div>'
           : '<div class="rv-card rv-muted">📌 老师在学习通发布的课程资料已加密放在「🔐 资料库」，密码见交付说明。</div>')
         : '<div class="rv-card rv-muted">📌 本课程公开区由站内课程资料与学习通章节大纲整理；题目为同考点练习，不含老师原始测验。复习时以任课教师要求为准。</div>');
     renderMath(panel);
@@ -493,8 +498,11 @@
     }
     return a;
   }
+  function allMcqPool() {
+    return (PACK.questions.mcq || []).concat(vaultPool().mcq);
+  }
   function buildPracticeList() {
-    var mcq = PACK.questions.mcq || [];
+    var mcq = allMcqPool();
     if (ui.prMode === 'all') {
       ui.prList = mcq.slice(); ui.prType = 'mcq';
     } else if (ui.prMode === 'random') {
@@ -507,7 +515,7 @@
       }).filter(Boolean);
       ui.prType = 'mcq';
     } else if (ui.prMode === 'short') {
-      ui.prList = (PACK.questions.short || []).slice(); ui.prType = 'short';
+      ui.prList = (PACK.questions.short || []).concat(vaultPool().short); ui.prType = 'short';
     }
     ui.prIdx = 0; ui.prSel = null; ui.prSubmitted = false;
   }
@@ -515,8 +523,19 @@
   function renderPractice() {
     var panel = $('.rv-panel[data-panel="practice"]');
     if (!panel) return;
-    if (!ui.prList.length) buildPracticeList();
+    maybeAutoUnlock();
+    if (!ui.prList.length || ui.prDirty) buildPracticeList();
+    ui.prDirty = false;
     var stats = mcqStats();
+    var vp = vaultPool();
+    var vaultNote = '';
+    if (PACK.meta && PACK.meta.hasVault) {
+      if (ui.vaultData) {
+        vaultNote = '<span class="pr-vault-note ok">✅ 学习通原题已并入刷题：客观 ' + vp.mcq.length + ' · 主观 ' + vp.short.length + '（本机已解锁）</span>';
+      } else {
+        vaultNote = '<button type="button" class="btn ghost small" data-jump="vault">🔒 学习通原题已加密 · 去解锁（本机只需输一次，解锁后并入刷题与错题本）</button>';
+      }
+    }
     var modes = [
       ['all', '全部顺序'], ['random', '随机 20 题'], ['chapter', '按章练习'], ['wrong', '错题本']
     ].concat((PACK.questions.short || []).length ? [['short', '简答专项']] : []).map(function (m) {
@@ -531,7 +550,7 @@
     }
     panel.innerHTML =
       '<div class="pr-toolbar"><div class="pr-modes">' + modes + '</div>' +
-        '<div class="pr-subbar">' + chapterSelect +
+        '<div class="pr-subbar">' + chapterSelect + vaultNote +
           '<div class="pr-progress">已做 <b>' + stats.done + '</b>/' + stats.total + ' · 正确率 <b>' + pct(stats.right, stats.done) + '%</b> · 错题 <b>' + stats.wrong + '</b></div>' +
           '<button type="button" class="btn ghost small" data-act="reset">清空记录</button>' +
         '</div></div>' +
@@ -566,25 +585,25 @@
         else if (ui.prSel === letter) extra = ' wrong';
       } else if (ui.prSel === letter) extra = ' picked';
       return '<button type="button" class="q-opt' + extra + '" data-opt="' + letter + '"' + (ui.prSubmitted ? ' disabled' : '') + '>' +
-        '<span class="letter">' + letter + '</span><span>' + escKeepMath(optText(o, i)) + '</span></button>';
+        '<span class="letter">' + letter + '</span><span>' + richText(optText(o, i)) + '</span></button>';
     }).join('');
     var correct = ui.prSubmitted && ui.prSel === ans;
     var res = '';
     if (ui.prSubmitted) {
       res = '<div class="q-result show ' + (correct ? 'ok' : 'bad') + '">' +
         '<h4>' + (correct ? '✅ 答对了' : '❌ 选错了，正确答案是 ' + ans + '（你选了 ' + ui.prSel + '）') + '</h4>' +
-        '<p>' + escKeepMath(q.explain || '') + '</p>' +
+        '<p>' + richText(q.explain || '') + '</p>' +
         (q.tip ? '<div class="q-tip">💡 ' + escKeepMath(q.tip) + '</div>' : '') +
         '</div>';
     }
     return '<div class="q-card">' +
       '<div class="q-top">' +
-        '<span class="q-chip">第' + q.chapter + '章 · ' + esc(chapterTitle(q.chapter)) + '</span>' +
+        '<span class="q-chip">' + (q.chapter != null ? '第' + q.chapter + '章 · ' + esc(chapterTitle(q.chapter)) : '学习通原题') + '</span>' +
         (q.difficulty ? '<span class="q-chip diff-' + esc(q.difficulty) + '">' + esc(q.difficulty) + '</span>' : '') +
         (q.tags || []).slice(0, 2).map(function (t) { return '<span class="q-chip">' + esc(t) + '</span>'; }).join('') +
         '<span class="q-index">第 ' + (idx + 1) + ' / ' + total + ' 题</span>' +
       '</div>' +
-      '<p class="q-stem">' + escKeepMath(q.stem) + '</p>' +
+      '<p class="q-stem">' + richText(q.stem) + '</p>' +
       (ui.prSubmitted ? '' : '<p class="q-hint-inline">点选项立即判分，答案和解析就在下面。</p>') +
       '<div class="q-options">' + opts + '</div>' +
       res +
@@ -600,7 +619,7 @@
     var grade = store.short[q.id];
     var ansHtml = '<div class="short-answer show">' +
         '<h4>参考答案</h4>' +
-        '<ol class="short-steps">' + (q.steps || []).map(function (s) { return '<li>' + escKeepMath(s) + '</li>'; }).join('') + '</ol>' +
+        '<ol class="short-steps">' + (q.steps || []).map(function (s) { return '<li>' + richText(s) + '</li>'; }).join('') + '</ol>' +
         (q.answer ? '<div class="short-final">结论：' + escKeepMath(q.answer) + '</div>' : '') +
         (q.pitfalls && q.pitfalls.length ? '<div class="short-pit">易错：' + q.pitfalls.map(escKeepMath).join('；') + '</div>' : '') +
         '<div class="self-grade">' +
@@ -609,13 +628,13 @@
         '</div></div>';
     return '<div class="q-card">' +
       '<div class="q-top">' +
-        '<span class="q-chip">第' + q.chapter + '章 · ' + esc(chapterTitle(q.chapter)) + '</span>' +
+        '<span class="q-chip">' + (q.chapter != null ? '第' + q.chapter + '章 · ' + esc(chapterTitle(q.chapter)) : '学习通原题') + '</span>' +
         '<span class="q-chip">简答 / 推导</span>' +
         (grade ? '<span class="q-chip">' + (grade === 'ok' ? '已掌握' : '待复习') + '</span>' : '') +
         '<span class="q-index">第 ' + (idx + 1) + ' / ' + total + ' 题</span>' +
       '</div>' +
       '<h3 style="margin:0 0 10px;font-size:16px">' + esc(q.title || '计算题') + '</h3>' +
-      '<div class="short-prompt">' + escKeepMath(q.prompt) + '</div>' +
+      '<div class="short-prompt">' + richText(q.prompt) + '</div>' +
       '<textarea class="short-input" placeholder="可以先在草稿区写要点 / 算式，参考答案就在下面（只存在本机）">' + esc(store.ownShort[q.id] || '') + '</textarea>' +
       ansHtml +
       '<div class="q-actions">' +
@@ -693,6 +712,105 @@
     renderPractice();
   }
 
+  /* ---------- 学习通原题（加密）并入刷题 ---------- */
+  function storedVaultPw() {
+    try {
+      var d = JSON.parse(localStorage.getItem(VAULT_AUTH_KEY) || 'null');
+      return (d && d.pw) || '';
+    } catch (e) { return ''; }
+  }
+  function rememberVaultPw(pw) {
+    try { localStorage.setItem(VAULT_AUTH_KEY, JSON.stringify({ pw: pw, ts: Date.now() })); } catch (e) {}
+  }
+  function forgetVaultPw() {
+    try { localStorage.removeItem(VAULT_AUTH_KEY); } catch (e) {}
+  }
+  function ensureVaultData() {
+    if (window.STUDY_VAULT) return Promise.resolve();
+    return loadScript('data/study/' + SLUG + '.vault.js');
+  }
+  function decryptVault(pwd) {
+    var v = window.STUDY_VAULT;
+    if (!v) return Promise.reject(new Error('vault not loaded'));
+    if (!window.crypto || !window.crypto.subtle) return Promise.reject(new Error('no webcrypto'));
+    var enc = new TextEncoder();
+    return window.crypto.subtle.importKey('raw', enc.encode(pwd), 'PBKDF2', false, ['deriveKey']).then(function (baseKey) {
+      return window.crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: b64ToBuf(v.kdf.salt), iterations: v.kdf.iter, hash: v.kdf.hash },
+        baseKey, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    }).then(function (key) {
+      return window.crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBuf(v.iv) }, key, b64ToBuf(v.data));
+    }).then(function (pt) {
+      return JSON.parse(new TextDecoder().decode(pt));
+    });
+  }
+  function vaultChapterOf(title) {
+    var hints = (PACK.meta && PACK.meta.vaultChapterHints) || [];
+    for (var i = 0; i < hints.length; i++) {
+      if ((title || '').indexOf(hints[i].kw) >= 0) return hints[i].ch;
+    }
+    return null;
+  }
+  function optLetter(i) { return String.fromCharCode(65 + i) + '. '; }
+  function vaultPool() {
+    if (!ui.vaultData) return { mcq: [], short: [] };
+    var mcq = [], shorts = [];
+    (ui.vaultData.works || []).forEach(function (w, wi) {
+      var ch = vaultChapterOf(w.title);
+      (w.questions || []).forEach(function (q, qi) {
+        if (!q || !q.stem) return;
+        var t = q.type || '';
+        var opts = (q.options || []).map(function (o) { return String(o); });
+        var isJudge = t.indexOf('判断') >= 0;
+        if (isJudge && opts.length !== 2) opts = ['对', '错'];
+        var letters = qAnswerLetters({ answer: q.answer, options: opts });
+        var id = 'v' + wi + '-' + qi;
+        var tag = '学习通 · ' + (w.title || '原题');
+        if (letters && letters.length === 1 && opts.length >= 2 &&
+            String.fromCharCode(64 + opts.length) >= letters) {
+          mcq.push({
+            id: id, chapter: ch, difficulty: '原题', tags: [tag],
+            stem: String(q.stem), options: opts, answer: letters,
+            explain: '', tip: '学习通原题 · ' + (w.title || '作业')
+          });
+          return;
+        }
+        var steps = [];
+        if (q.answer) steps.push('参考答案：' + String(q.answer));
+        if (q.myAnswer) {
+          var lines = String(q.myAnswer).split('\n').filter(function (ln) { return ln.trim(); });
+          if (lines.length) {
+            steps.push('我的学习通作答：' + lines[0]);
+            for (var li = 1; li < lines.length; li++) steps.push(lines[li]);
+          }
+        }
+        if (!q.answer) steps.push('老师未公布参考答案，请对照教材与课件自评。');
+        shorts.push({
+          id: id, chapter: ch,
+          title: (w.title || '学习通作业') + ' · ' + (t || '题目') + (q.number != null ? ' ' + q.number : ''),
+          prompt: String(q.stem) + (opts.length ? '\n' + opts.map(function (o, i) { return optLetter(i) + optText(o, i); }).join('\n') : ''),
+          steps: steps, answer: '', pitfalls: [], tags: [tag]
+        });
+      });
+    });
+    return { mcq: mcq, short: shorts };
+  }
+  function maybeAutoUnlock() {
+    if (!PACK || !PACK.meta || !PACK.meta.hasVault) return;
+    if (ui.vaultData || ui.vaultAutoTried || ui.vaultLoading) return;
+    var pw = storedVaultPw();
+    if (!pw) return;
+    ui.vaultAutoTried = true;
+    ensureVaultData().then(function () { return decryptVault(pw); }).then(function (data) {
+      ui.vaultData = data;
+      ui.prDirty = true;
+      if (ui.tab === 'practice') renderPractice();
+      else if (ui.tab === 'vault') renderVault();
+    }).catch(function () {
+      forgetVaultPw(); /* 密码失效则清除记忆，回落为手动输入 */
+    });
+  }
+
   /* ---------- 资料库 ---------- */
   function ensureVaultThen(fn) {
     var panel = $('.rv-panel[data-panel="vault"]');
@@ -722,6 +840,19 @@
       return;
     }
     if (!ui.vaultData) {
+      var savedPw = storedVaultPw();
+      if (savedPw && window.STUDY_VAULT && window.crypto && window.crypto.subtle) {
+        panel.innerHTML = '<div class="review-loading"><div class="loading-cheese">🔓</div><p>正在用本机保存的密码自动解锁…</p></div>';
+        decryptVault(savedPw).then(function (data) {
+          ui.vaultData = data;
+          ui.prDirty = true;
+          renderVault();
+        }).catch(function () {
+          forgetVaultPw();
+          renderVault();
+        });
+        return;
+      }
       var subtle = !!(window.crypto && window.crypto.subtle);
       panel.innerHTML = '<div class="vault-lock">' +
         '<div class="lock-ico">🔐</div>' +
@@ -730,7 +861,7 @@
         '<div class="vault-form"><input id="vaultPwd" type="password" placeholder="输入资料库密码" autocomplete="current-password">' +
         '<button type="button" class="btn" data-vault-unlock>解锁</button></div>' +
         '<div class="vault-msg" id="vaultMsg">' + (subtle ? '' : '当前环境不支持 WebCrypto，请通过 http(s) 打开本页。') + '</div>' +
-        '<div class="vault-note">AES-256-GCM · PBKDF2-SHA256 20 万次 · 密码只在本机内存中使用<br>默认密码见交付说明，可在 tools 脚本里改成自己的密码后重新加密。</div>' +
+        '<div class="vault-note">AES-256-GCM · PBKDF2-SHA256 20 万次 · 密码只在本机浏览器中使用，不会上传<br>解锁一次后，本设备自动记住密码（可随时点「锁定并清除」撤销）；解锁后原题自动并入「✏️ 刷题」与错题本。</div>' +
       '</div>';
       var input = document.getElementById('vaultPwd');
       if (input) input.addEventListener('keydown', function (e) { if (e.key === 'Enter') unlockVault(); });
@@ -819,16 +950,11 @@
     if (!pwd) { if (msg) { msg.textContent = '请输入密码'; msg.className = 'vault-msg'; } return; }
     if (!window.crypto || !window.crypto.subtle) { if (msg) { msg.textContent = '当前环境不支持 WebCrypto，请用 http(s) 打开'; msg.className = 'vault-msg'; } return; }
     if (msg) { msg.textContent = '解密中…（PBKDF2 20 万次）'; msg.className = 'vault-msg ok'; }
-    var enc = new TextEncoder();
-    window.crypto.subtle.importKey('raw', enc.encode(pwd), 'PBKDF2', false, ['deriveKey']).then(function (baseKey) {
-      return window.crypto.subtle.deriveKey(
-        { name: 'PBKDF2', salt: b64ToBuf(v.kdf.salt), iterations: v.kdf.iter, hash: v.kdf.hash },
-        baseKey, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-    }).then(function (key) {
-      return window.crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBuf(v.iv) }, key, b64ToBuf(v.data));
-    }).then(function (pt) {
-      ui.vaultData = JSON.parse(new TextDecoder().decode(pt));
+    decryptVault(pwd).then(function (data) {
+      ui.vaultData = data;
       ui.vaultError = '';
+      ui.prDirty = true;
+      rememberVaultPw(pwd); /* 本机记住密码：此后该设备自动解锁，无需重复输入 */
       renderVault();
     }).catch(function () {
       if (msg) { msg.textContent = '密码不对，或资料库文件损坏。'; msg.className = 'vault-msg'; }
