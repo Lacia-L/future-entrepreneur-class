@@ -48,30 +48,6 @@ window.STUDY_INDEX = {
   "vault_mcq": 0,
   "vault_mats": 45
  },
- "xingshi3": {
-  "name": "形势与政策3",
-  "emoji": "📰",
-  "teacher": "张琦",
-  "updated": "2026-11-27",
-  "status": "已上线",
-  "desc": "3 章 · 7 题",
-  "hasVault": false,
-  "vault_q": 0,
-  "vault_mcq": 0,
-  "vault_mats": 0
- },
- "ldjy": {
-  "name": "劳动教育观",
-  "emoji": "🧹",
-  "teacher": "原理教研室劳动教育观课程组",
-  "updated": "2026-11-27",
-  "status": "已上线",
-  "desc": "3 章 · 7 题 · 加密资料库",
-  "hasVault": true,
-  "vault_q": 0,
-  "vault_mcq": 0,
-  "vault_mats": 1
- },
  "gongsijinrong": {
   "name": "公司金融学",
   "emoji": "🏦",
@@ -105,18 +81,6 @@ window.STUDY_INDEX = {
   "desc": "6 章 · 12 题 · 加密资料库",
   "hasVault": true,
   "vault_q": 3,
-  "vault_mcq": 0,
-  "vault_mats": 30
- },
- "tiyu": {
-  "name": "体育-健美操(女)",
-  "emoji": "🏃",
-  "teacher": "斯乃瑜",
-  "updated": "2026-11-27",
-  "status": "已上线",
-  "desc": "5 章 · 16 题 · 加密资料库",
-  "hasVault": true,
-  "vault_q": 0,
   "vault_mcq": 0,
   "vault_mats": 30
  },
@@ -168,18 +132,6 @@ window.STUDY_INDEX = {
   "vault_mcq": 75,
   "vault_mats": 110
  },
- "xjjs": {
-  "name": "戏剧鉴赏",
-  "emoji": "🎭",
-  "teacher": "赵雅琴",
-  "updated": "2026-11-27",
-  "status": "已上线",
-  "desc": "3 章 · 8 题",
-  "hasVault": false,
-  "vault_q": 0,
-  "vault_mcq": 0,
-  "vault_mats": 0
- },
  "jingjifa": {
   "name": "劳动法律法规",
   "emoji": "⚖️",
@@ -191,30 +143,6 @@ window.STUDY_INDEX = {
   "vault_q": 0,
   "vault_mcq": 0,
   "vault_mats": 17
- },
- "yasi2": {
-  "name": "雅思英语2（H）",
-  "emoji": "🌍",
-  "teacher": "刘艳君",
-  "updated": "2026-11-27",
-  "status": "已上线",
-  "desc": "3 章 · 7 题 · 加密资料库",
-  "hasVault": true,
-  "vault_q": 0,
-  "vault_mcq": 0,
-  "vault_mats": 14
- },
- "yasi1": {
-  "name": "雅思英语1（H）",
-  "emoji": "🌍",
-  "teacher": "李燕",
-  "updated": "2026-11-27",
-  "status": "已上线",
-  "desc": "3 章 · 7 题",
-  "hasVault": false,
-  "vault_q": 0,
-  "vault_mcq": 0,
-  "vault_mats": 0
  },
  "gaoshu": {
   "name": "高等数学A2",
@@ -276,30 +204,6 @@ window.STUDY_INDEX = {
   "vault_mcq": 0,
   "vault_mats": 0
  },
- "xinlijiankang": {
-  "name": "大学生心理健康教育2",
-  "emoji": "🧠",
-  "teacher": "陈文干",
-  "updated": "2026-11-27",
-  "status": "已上线",
-  "desc": "6 章 · 13 题 · 加密资料库",
-  "hasVault": true,
-  "vault_q": 0,
-  "vault_mcq": 0,
-  "vault_mats": 12
- },
- "tiyu2": {
-  "name": "体育-软式排球(女)",
-  "emoji": "🏐",
-  "teacher": "朱汉义",
-  "updated": "2026-11-27",
-  "status": "已上线",
-  "desc": "3 章 · 7 题",
-  "hasVault": false,
-  "vault_q": 0,
-  "vault_mcq": 0,
-  "vault_mats": 0
- },
  "gssy": {
   "name": "高等数学实验1(基于Python)",
   "emoji": "🐍",
@@ -311,18 +215,6 @@ window.STUDY_INDEX = {
   "vault_q": 30,
   "vault_mcq": 30,
   "vault_mats": 6
- },
- "xingshi1": {
-  "name": "形势与政策1",
-  "emoji": "📰",
-  "teacher": "张琦",
-  "updated": "2026-11-27",
-  "status": "已上线",
-  "desc": "3 章 · 7 题",
-  "hasVault": false,
-  "vault_q": 0,
-  "vault_mcq": 0,
-  "vault_mats": 0
  },
  "xuekedaolun": {
   "name": "经管学科导论",
@@ -360,18 +252,6 @@ window.STUDY_INDEX = {
   "vault_mcq": 0,
   "vault_mats": 0
  },
- "daxueyingyu": {
-  "name": "大学英语精读（H）",
-  "emoji": "🔤",
-  "teacher": "陈昌勇",
-  "updated": "2026-11-27",
-  "status": "已上线",
-  "desc": "6 章 · 16 题 · 加密资料库",
-  "hasVault": true,
-  "vault_q": 6,
-  "vault_mcq": 0,
-  "vault_mats": 40
- },
  "sjjm": {
   "name": "数学建模基础创新实践1",
   "emoji": "🧮",
@@ -384,30 +264,6 @@ window.STUDY_INDEX = {
   "vault_mcq": 0,
   "vault_mats": 6
  },
- "yingshuo": {
-  "name": "大学英语听说（H）",
-  "emoji": "🎧",
-  "teacher": "张婷婷",
-  "updated": "2026-11-27",
-  "status": "已上线",
-  "desc": "3 章 · 7 题 · 加密资料库",
-  "hasVault": true,
-  "vault_q": 1,
-  "vault_mcq": 0,
-  "vault_mats": 158
- },
- "xingshi2": {
-  "name": "形势与政策2",
-  "emoji": "📰",
-  "teacher": "张琦",
-  "updated": "2026-11-27",
-  "status": "已上线",
-  "desc": "3 章 · 7 题",
-  "hasVault": false,
-  "vault_q": 0,
-  "vault_mcq": 0,
-  "vault_mats": 0
- },
  "chuangxin": {
   "name": "精益——大学生创新与创业",
   "emoji": "💡",
@@ -419,18 +275,6 @@ window.STUDY_INDEX = {
   "vault_q": 0,
   "vault_mcq": 0,
   "vault_mats": 5
- },
- "gjaq": {
-  "name": "国家安全教育",
-  "emoji": "🛡️",
-  "teacher": "课程团队",
-  "updated": "2026-11-27",
-  "status": "已上线",
-  "desc": "3 章 · 8 题 · 加密资料库",
-  "hasVault": true,
-  "vault_q": 10,
-  "vault_mcq": 10,
-  "vault_mats": 295
  },
  "aigc": {
   "name": "生成式人工智能应用基础",

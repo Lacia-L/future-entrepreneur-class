@@ -42,7 +42,9 @@
   function renderHome() {
     if (!pillsEl || !gridEl) return;
     pillsEl.innerHTML = '<button class="cat-pill active" type="button" data-filter="all">全部</button>' +
-      CATS.map(function (pair) {
+      CATS.filter(function (pair) {
+        return COURSES.some(function (c) { return catSlug(c.category) === pair[0]; });
+      }).map(function (pair) {
         return '<button class="cat-pill" type="button" data-filter="' + pair[0] + '">' + pair[1] + '</button>';
       }).join('');
     if (!COURSES.length) {
