@@ -543,9 +543,11 @@
     }).join('');
     var chapterSelect = '';
     if (ui.prMode === 'chapter') {
+      var poolForCount = allMcqPool();
       chapterSelect = '<select id="prChapter" aria-label="选择章节">' +
         (PACK.chapters || []).map(function (c) {
-          return '<option value="' + c.index + '"' + (c.index === ui.prChapter ? ' selected' : '') + '>第' + c.index + '章 ' + esc(c.title) + '</option>';
+          var n = poolForCount.filter(function (q) { return q.chapter === c.index; }).length;
+          return '<option value="' + c.index + '"' + (c.index === ui.prChapter ? ' selected' : '') + '>第' + c.index + '章 ' + esc(c.title) + '（' + n + ' 题）</option>';
         }).join('') + '</select>';
     }
     panel.innerHTML =
@@ -744,6 +746,16 @@
       return JSON.parse(new TextDecoder().decode(pt));
     });
   }
+  function normStem(s) {
+    return String(s || '').toLowerCase().replace(/\[\[img:[^\]]*\]\]/g, '图')
+      .replace(/[\s，。；：、（）()【】\[\]“”‘’“”?？!！.\-—_·<>《》&;]/g, '');
+  }
+  function publicStemSet() {
+    var set = {};
+    (PACK.questions.mcq || []).forEach(function (q) { var k = normStem(q.stem); if (k) set[k] = 1; });
+    (PACK.questions.short || []).forEach(function (q) { var k = normStem(q.prompt); if (k) set[k] = 1; });
+    return set;
+  }
   function vaultChapterOf(title) {
     var hints = (PACK.meta && PACK.meta.vaultChapterHints) || [];
     for (var i = 0; i < hints.length; i++) {
@@ -755,10 +767,13 @@
   function vaultPool() {
     if (!ui.vaultData) return { mcq: [], short: [] };
     var mcq = [], shorts = [];
+    var seen = publicStemSet();
     (ui.vaultData.works || []).forEach(function (w, wi) {
       var ch = vaultChapterOf(w.title);
       (w.questions || []).forEach(function (q, qi) {
         if (!q || !q.stem) return;
+        var ns = normStem(q.stem);
+        if (ns && seen[ns]) return; /* 与公开题相同（如已并入公开区的原题），不重复并入 */
         var t = q.type || '';
         var opts = (q.options || []).map(function (o) { return String(o); });
         var isJudge = t.indexOf('判断') >= 0;
