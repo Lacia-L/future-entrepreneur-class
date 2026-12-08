@@ -138,7 +138,7 @@ window.STUDY_INDEX = {
   "teacher": "李冬姝",
   "updated": "2026-12-06",
   "status": "已上线",
-  "desc": "9 章 · 60 题 · 183 道学习通原题（加密）",
+  "desc": "9 章 · 60 题 · 183 道学习通原题（解锁后并入刷题）",
   "hasVault": true,
   "vault_q": 183,
   "vault_mcq": 162,
