@@ -301,6 +301,9 @@
 .q-chip.diff-基础 { background: var(--green-soft); color: var(--green); }
 .q-chip.diff-进阶 { background: var(--primary-soft); color: var(--primary-strong); }
 .q-chip.diff-挑战 { background: var(--red-soft); color: var(--red); }
+.q-chip.diff-原题 { background: rgba(234, 138, 0, 0.15); color: #b45309; }
+.pr-vault-note { font-size: 12.5px; color: var(--text-soft); display: inline-flex; align-items: center; }
+.pr-vault-note.ok { color: var(--green); }
 .q-stem { font-size: 16px; line-height: 1.9; margin: 0 0 16px; white-space: pre-wrap; }
 .q-options { display: grid; gap: 9px; }
 .q-opt {
@@ -321,20 +324,6 @@
 .q-opt.wrong { border-color: var(--red); background: var(--red-soft); }
 .q-opt.wrong .letter { background: var(--red); color: #fff; border-color: var(--red); }
 .q-opt[disabled] { cursor: default; }
-.q-opt.multi .letter { border-radius: 50%; }
-.q-opt.multi.picked { box-shadow: inset 0 0 0 1px var(--primary); }
-
-/* 课件下载 */
-.file-list { display: grid; gap: 8px; }
-.file-item {
-  display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text);
-  border: 1px solid var(--card-border); background: var(--bg-soft); border-radius: var(--radius-md);
-  padding: 11px 14px; font-size: 14px; transition: .15s;
-}
-.file-item:hover { border-color: var(--primary); background: var(--card); }
-.file-item .file-ic { font-size: 17px; }
-.file-item .file-name { font-weight: 600; }
-.file-item .file-size { margin-left: auto; font-size: 12px; color: var(--muted); white-space: nowrap; }
 .q-actions { display: flex; gap: 10px; align-items: center; margin-top: 18px; flex-wrap: wrap; }
 .q-result { margin-top: 16px; border-radius: var(--radius-md); padding: 15px 17px; font-size: 14px; line-height: 1.85; display: none; }
 .q-result.show { display: block; }
@@ -477,13 +466,6 @@
   .vault-empty { font-size: 13px; padding: 12px; }
 }
 .chapter-mobile { display: none; }
-/* 修复：原先在 640px 媒体查询之后又写了 .chapter-mobile{display:none}，
-   同权重后写覆盖，导致手机上表格和卡片视图同时被隐藏。
-   这里用媒体查询重新声明，保证窄屏只显示卡片视图。 */
-@media (max-width: 640px) {
-  .chapter-table { display: none; }
-  .chapter-mobile { display: grid; gap: 8px; }
-}
 .chapter-mobile .cm-item {
   background: var(--bg-soft); border: 1px solid var(--card-border); border-radius: 12px;
   padding: 12px 14px; font-size: 13px; line-height: 1.6;
@@ -547,25 +529,3 @@
 @media (max-width: 640px) {
   .q-actions .q-next { margin-left: 0; flex: 1 1 100%; }
 }
-
-/* ---- 复习中心：资料库真实内容分级标签 ---- */
-.hub-tag.plain {
-  background: var(--bg-soft); color: var(--muted);
-  border: 1px solid var(--card-border);
-}
-
-/* ---- 复习中心筛选按钮 ---- */
-.hub-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
-.hub-toolbar .kn-search { flex: 1 1 260px; }
-.hub-filters { display: flex; gap: 6px; flex-wrap: wrap; }
-.hub-filter {
-  border: 1px solid var(--card-border); background: var(--card);
-  color: var(--text-soft); font: inherit; font-size: 13px; font-weight: 600;
-  padding: 8px 14px; border-radius: 999px; cursor: pointer; transition: .16s;
-}
-.hub-filter:hover { border-color: var(--primary); color: var(--primary-strong); }
-.hub-filter.active {
-  background: var(--primary); border-color: var(--primary-strong);
-  color: #4A3210; box-shadow: 0 3px 10px rgba(223,155,46,.22);
-}
-body.dark .hub-filter.active { color: #2A1C06; }
