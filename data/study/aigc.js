@@ -455,7 +455,7 @@ window.STUDY_PACKS["aigc"] = {
     "steps": [
      "略"
     ],
-    "answer": "",
+    "answer": "略",
     "pitfalls": [],
     "tags": [
      "RAG"

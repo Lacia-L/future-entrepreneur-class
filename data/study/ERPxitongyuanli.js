@@ -4049,7 +4049,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "空格答案：Resource",
      "Resource"
     ],
-    "answer": "",
+    "answer": "Resource",
     "pitfalls": [],
     "tags": [
      "ERP定义"
@@ -4064,7 +4064,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "空格答案：信息流",
      "信息流"
     ],
-    "answer": "",
+    "answer": "信息流",
     "pitfalls": [],
     "tags": [
      "三流合一"
@@ -4079,7 +4079,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "空格答案：库存",
      "库存"
     ],
-    "answer": "",
+    "answer": "库存",
     "pitfalls": [],
     "tags": [
      "基本MRP"
@@ -4094,7 +4094,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "空格答案：订货点",
      "订货点"
     ],
-    "answer": "",
+    "answer": "订货点",
     "pitfalls": [],
     "tags": [
      "订货点法"
@@ -4109,7 +4109,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "空格答案：制造",
      "制造"
     ],
-    "answer": "",
+    "answer": "制造",
     "pitfalls": [],
     "tags": [
      "MRPⅡ"
@@ -4124,7 +4124,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "空格答案：能力（CRP）",
      "能力（CRP）"
     ],
-    "answer": "",
+    "answer": "能力（CRP）",
     "pitfalls": [],
     "tags": [
      "闭环MRP"
@@ -4142,7 +4142,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "④ MRPⅡ：集成财务成本，物料与资金流合一",
      "⑤ ERP：扩展到全企业供应链、多工厂、分销与人力。趋势=集成范围从物料→全厂→供应链"
     ],
-    "answer": "",
+    "answer": "① 库存订货点法ROP：按库存经验补货；② 基本MRP：按MPS+BOM+库存算物料；③ 闭环MRP：加入能力计划与反馈；④ MRPⅡ：集成财务成本，物料与资金流合一；⑤ ERP：扩展到全企业供应链、多工厂、分销与人力。趋势=集成范围从物料→全厂→供应链。",
     "pitfalls": [],
     "tags": [
      "ERP演进"
@@ -4158,7 +4158,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "它不看产品结构BOM和时间进度，导致要么料不到位停线、要么多订积压",
      "这正是MRP产生的动因"
     ],
-    "answer": "",
+    "answer": "它假设需求独立且均匀，但零件需求是由成品计划派生的相关需求；它不看产品结构BOM和时间进度，导致要么料不到位停线、要么多订积压。这正是MRP产生的动因。",
     "pitfalls": [],
     "tags": [
      "订货点法"
@@ -4172,7 +4172,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
     "steps": [
      "MRPⅡ制造资源计划，在MRP物料计划基础上集成能力计划、财务与成本，把生产作业用货币量纲反映，实现“如果这样排产成本多少、利润多少”的模拟，物料流与资金流同步"
     ],
-    "answer": "",
+    "answer": "MRPⅡ制造资源计划，在MRP物料计划基础上集成能力计划、财务与成本，把生产作业用货币量纲反映，实现“如果这样排产成本多少、利润多少”的模拟，物料流与资金流同步。",
     "pitfalls": [],
     "tags": [
      "MRPⅡ"
@@ -4187,7 +4187,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "传统企业物流（仓库单据）、资金流（财务手工账）、信息流（各部门Excel）彼此割裂、账实不符。ERP让业务单据成为唯一数据源：销售发货同时生成出库记录和会计凭证，库存、成本、利润实时一致",
      "意义：消除信息孤岛、减少重复录入、提高决策实时性。例：仓库发货一键完成库存扣减与成本结转，财务无需再录凭证"
     ],
-    "answer": "",
+    "answer": "传统企业物流（仓库单据）、资金流（财务手工账）、信息流（各部门Excel）彼此割裂、账实不符。ERP让业务单据成为唯一数据源：销售发货同时生成出库记录和会计凭证，库存、成本、利润实时一致。意义：消除信息孤岛、减少重复录入、提高决策实时性。例：仓库发货一键完成库存扣减与成本结转，财务无需再录凭证。",
     "pitfalls": [],
     "tags": [
      "三流合一",
@@ -4203,7 +4203,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "毛需求=100×2=200个；现有库存80、在途30可动用",
      "净需求=毛需求−库存−在途+安全库存=200−80−30+10=100个。即第2周前轮子还缺100个需安排采购/生产"
     ],
-    "answer": "",
+    "answer": "毛需求=100×2=200个；现有库存80、在途30可动用；净需求=毛需求−库存−在途+安全库存=200−80−30+10=100个。即第2周前轮子还缺100个需安排采购/生产。",
     "pitfalls": [],
     "tags": [
      "基本MRP"
@@ -4218,7 +4218,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "空格答案：物料清单",
      "物料清单"
     ],
-    "answer": "",
+    "answer": "物料清单",
     "pitfalls": [],
     "tags": [
      "BOM物料清单"
@@ -4233,7 +4233,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "空格答案：主数据",
      "主数据"
     ],
-    "answer": "",
+    "answer": "主数据",
     "pitfalls": [
      "区别于交易数据（订单、出入库单）。"
     ],
@@ -4250,7 +4250,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "空格答案：相关",
      "相关"
     ],
-    "answer": "",
+    "answer": "相关",
     "pitfalls": [],
     "tags": [
      "相关需求"
@@ -4265,7 +4265,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "空格答案：一码",
      "一码"
     ],
-    "answer": "",
+    "answer": "一码",
     "pitfalls": [],
     "tags": [
      "物料编码"
@@ -4280,7 +4280,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "空格答案：彻底（根本）",
      "彻底（根本）"
     ],
-    "answer": "",
+    "answer": "彻底（根本）",
     "pitfalls": [],
     "tags": [
      "BPR业务流程重组"
@@ -4295,7 +4295,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "空格答案：逐层（层次）",
      "逐层（层次）"
     ],
-    "answer": "",
+    "answer": "逐层（层次）",
     "pitfalls": [],
     "tags": [
      "BOM物料清单"
@@ -4311,7 +4311,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "MRP、成本、库存都以主数据计算：物料编码错、BOM错、单位错，后续计划和报表全错",
      "故上线前必须清洗统一主数据"
     ],
-    "answer": "",
+    "answer": "主数据是物料、供应商、客户、会计科目等全企业共享的基础档案。MRP、成本、库存都以主数据计算：物料编码错、BOM错、单位错，后续计划和报表全错。故上线前必须清洗统一主数据。",
     "pitfalls": [],
     "tags": [
      "主数据"
@@ -4327,7 +4327,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "相关需求：由自行车数量乘BOM得到的轮子、车架需求",
      "识别后零件不必单独预测，由成品计划自动推导"
     ],
-    "answer": "",
+    "answer": "独立需求：客户订单要的成品自行车，由订单/预测决定。相关需求：由自行车数量乘BOM得到的轮子、车架需求。识别后零件不必单独预测，由成品计划自动推导。",
     "pitfalls": [],
     "tags": [
      "独立需求"
@@ -4342,7 +4342,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "若把低效的旧手工流程直接电子化，只会“把混乱自动化”",
      "应先按端到端、面向流程优化（打破部门墙），再把优化后的流程配置进ERP，系统才真正提效"
     ],
-    "answer": "",
+    "answer": "若把低效的旧手工流程直接电子化，只会“把混乱自动化”。应先按端到端、面向流程优化（打破部门墙），再把优化后的流程配置进ERP，系统才真正提效。",
     "pitfalls": [],
     "tags": [
      "BPR业务流程重组"
@@ -4357,7 +4357,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "A毛需求20件→B毛需求=20×2=40个→D毛需求=40×3=120个",
      "净需求=120−库存15=105个"
     ],
-    "answer": "",
+    "answer": "A毛需求20件→B毛需求=20×2=40个→D毛需求=40×3=120个；净需求=120−库存15=105个。",
     "pitfalls": [],
     "tags": [
      "BOM物料清单"
@@ -4374,7 +4374,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "③ 成立主数据管理小组负责维护",
      "④ 关键用户参与。避免把混乱旧流程和脏数据搬进系统"
     ],
-    "answer": "",
+    "answer": "① 数据治理：统一物料主数据，制定编码规则（一物一码），清洗历史物料、BOM、供应商客户档案；② 流程再造：按端到端设计销售到收款、采购到付款流程，打破部门墙（如线上报销自动审批）；③ 成立主数据管理小组负责维护；④ 关键用户参与。避免把混乱旧流程和脏数据搬进系统。",
     "pitfalls": [],
     "tags": [
      "BPR业务流程重组",
@@ -4390,7 +4390,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "空格答案：时段（时间段）",
      "时段（时间段）"
     ],
-    "answer": "",
+    "answer": "时段（时间段）",
     "pitfalls": [],
     "tags": [
      "MPS主生产计划"
@@ -4405,7 +4405,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "空格答案：计划（采购/生产）",
      "计划（采购/生产）"
     ],
-    "answer": "",
+    "answer": "计划（采购/生产）",
     "pitfalls": [],
     "tags": [
      "净需求计算"
@@ -4420,7 +4420,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "空格答案：前（提前）",
      "前（提前）"
     ],
-    "answer": "",
+    "answer": "前（提前）",
     "pitfalls": [],
     "tags": [
      "提前期"
@@ -4435,7 +4435,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "空格答案：Requirement",
      "Requirement"
     ],
-    "answer": "",
+    "answer": "Requirement",
     "pitfalls": [],
     "tags": [
      "CRP能力计划"
@@ -4450,7 +4450,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "空格答案：关键（瓶颈）",
      "关键（瓶颈）"
     ],
-    "answer": "",
+    "answer": "关键（瓶颈）",
     "pitfalls": [],
     "tags": [
      "MRP输入输出"
@@ -4465,7 +4465,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "空格答案：变动（修改）",
      "变动（修改）"
     ],
-    "answer": "",
+    "answer": "变动（修改）",
     "pitfalls": [],
     "tags": [
      "计划时界"
@@ -4481,7 +4481,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "运算：逐时段逐层展开毛需求、扣库存、加安全库存得净需求、按提前期倒排",
      "输出：采购计划单、生产加工计划单"
     ],
-    "answer": "",
+    "answer": "输入：MPS（生产什么）、BOM（用什么料）、库存/在途（已有多少）；运算：逐时段逐层展开毛需求、扣库存、加安全库存得净需求、按提前期倒排；输出：采购计划单、生产加工计划单。",
     "pitfalls": [],
     "tags": [
      "MRP输入输出"
@@ -4497,7 +4497,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "MRP在MPS基础上经BOM展开算出零部件和原材料的需求",
      "MPS定“成品出多少”，MRP定“零件料要多少、何时要”"
     ],
-    "answer": "",
+    "answer": "MPS是最终产品的出产计划，是MRP的直接输入；MRP在MPS基础上经BOM展开算出零部件和原材料的需求。MPS定“成品出多少”，MRP定“零件料要多少、何时要”。",
     "pitfalls": [],
     "tags": [
      "MPS主生产计划"
@@ -4513,7 +4513,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "RCCP粗能力计划只校验少数关键/瓶颈工作中心，用于MPS阶段快速校验",
      "CRP是细能力计划，覆盖全部工作中心"
     ],
-    "answer": "",
+    "answer": "CRP能力需求计划把MRP物料计划换算成各工作中心工时负荷，与可用产能对比找缺口。RCCP粗能力计划只校验少数关键/瓶颈工作中心，用于MPS阶段快速校验；CRP是细能力计划，覆盖全部工作中心。",
     "pitfalls": [],
     "tags": [
      "CRP能力计划"
@@ -4528,7 +4528,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "净需求=300−120+30=210个",
      "要第3周到货，提前期1周→最迟第2周下单210个"
     ],
-    "answer": "",
+    "answer": "净需求=300−120+30=210个；要第3周到货，提前期1周→最迟第2周下单210个。",
     "pitfalls": [],
     "tags": [
      "净需求计算",
@@ -4544,7 +4544,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "① 负荷=80×2=160工时",
      "② 160200，超40工时，需拆分到下周、加班或外协"
     ],
-    "answer": "",
+    "answer": "① 负荷=80×2=160工时；② 160<200，产能富余40工时，无需加班；可考虑多排或接急单。若MPS为120件则负荷240>200，超40工时，需拆分到下周、加班或外协。",
     "pitfalls": [],
     "tags": [
      "MPS主生产计划",
@@ -4560,7 +4560,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "空格答案：物料",
      "物料"
     ],
-    "answer": "",
+    "answer": "物料",
     "pitfalls": [],
     "tags": [
      "采购流程"
@@ -4575,7 +4575,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "空格答案：安全库存",
      "安全库存"
     ],
-    "answer": "",
+    "answer": "安全库存",
     "pitfalls": [],
     "tags": [
      "安全库存"
@@ -4590,7 +4590,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "空格答案：采购发票",
      "采购发票"
     ],
-    "answer": "",
+    "answer": "采购发票",
     "pitfalls": [],
     "tags": [
      "三单匹配"
@@ -4605,7 +4605,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "空格答案：已承诺订单量",
      "已承诺订单量"
     ],
-    "answer": "",
+    "answer": "已承诺订单量",
     "pitfalls": [],
     "tags": [
      "可承诺量ATP"
@@ -4620,7 +4620,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "空格答案：再订货点（ROP）",
      "再订货点（ROP）"
     ],
-    "answer": "",
+    "answer": "再订货点（ROP）",
     "pitfalls": [],
     "tags": [
      "再订货点"
@@ -4635,7 +4635,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
      "空格答案：开票（开发票）",
      "开票（开发票）"
     ],
-    "answer": "",
+    "answer": "开票（开发票）",
     "pitfalls": [],
     "tags": [
      "销售订单流程"
@@ -4649,7 +4649,7 @@ window.STUDY_PACKS["ERPxitongyuanli"] = {
     "steps": [
      "需求部门提采购申请→审批→生成采购订单发给供应商→到货后仓库收货入库→登记库存→采购发票到来后系统做三单匹配（订单/收货单/发票）→匹配通过则付款、生成应付凭证"
     ],
-    "answer": "",
+    "answer": "需求部门提采购申请→审批→生成采购订单发给供应商→到货后仓库收货入库→登记库存→采购发票到来后系统做三单匹配（订单/收货单/发票）→匹配通过则付款、生成应付凭证。",
     "pitfalls": [],
     "tags": [
      "采购流程"

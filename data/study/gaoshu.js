@@ -1657,7 +1657,7 @@ window.STUDY_PACKS["gaoshu"] = {
     "steps": [
      "\\(2\\)"
     ],
-    "answer": "",
+    "answer": "\\(2\\)",
     "pitfalls": [],
     "tags": [
      "数列极限"
@@ -1671,7 +1671,7 @@ window.STUDY_PACKS["gaoshu"] = {
     "steps": [
      "\\(e\\)（自然常数，约 2.71828）"
     ],
-    "answer": "",
+    "answer": "\\(e\\)（自然常数，约 2.71828）",
     "pitfalls": [],
     "tags": [
      "两个重要极限"
@@ -1686,7 +1686,7 @@ window.STUDY_PACKS["gaoshu"] = {
      "(1) 3",
      "(2) \\(e^2\\)"
     ],
-    "answer": "",
+    "answer": "(1) 3；　(2) \\(e^2\\)；　(3) 1",
     "pitfalls": [],
     "tags": [
      "极限计算",
@@ -1701,7 +1701,7 @@ window.STUDY_PACKS["gaoshu"] = {
     "steps": [
      "\\(0\\)"
     ],
-    "answer": "",
+    "answer": "\\(0\\)",
     "pitfalls": [],
     "tags": [
      "隐函数求导"
@@ -1716,7 +1716,7 @@ window.STUDY_PACKS["gaoshu"] = {
      "空格答案：2",
      "\\(2\\) 平方米"
     ],
-    "answer": "",
+    "answer": "\\(2\\) 平方米",
     "pitfalls": [],
     "tags": [
      "微分",
@@ -1731,7 +1731,7 @@ window.STUDY_PACKS["gaoshu"] = {
     "steps": [
      "\\(6x\\)"
     ],
-    "answer": "",
+    "answer": "\\(6x\\)",
     "pitfalls": [],
     "tags": [
      "高阶导数"
@@ -1746,7 +1746,7 @@ window.STUDY_PACKS["gaoshu"] = {
      "空格答案：\\(C'(q)=0.02q+2\\)、4",
      "\\(C'(q)=0.02q+2\\)"
     ],
-    "answer": "",
+    "answer": "\\(C'(q)=0.02q+2\\)",
     "pitfalls": [
      "注意边际成本不是“第 100 件的总成本”，而是“第 100 件造成的成本增量”。"
     ],
@@ -1763,7 +1763,7 @@ window.STUDY_PACKS["gaoshu"] = {
     "steps": [
      "\\(y=3e\\cdot x-2e\\)，即 \\(3ex-y-2e=0\\)"
     ],
-    "answer": "",
+    "answer": "\\(y=3e\\cdot x-2e\\)，即 \\(3ex-y-2e=0\\)",
     "pitfalls": [],
     "tags": [
      "导数几何意义",
@@ -1780,7 +1780,7 @@ window.STUDY_PACKS["gaoshu"] = {
      "空格答案：\\(x=1\\)",
      "\\(x=1\\)"
     ],
-    "answer": "",
+    "answer": "\\(x=1\\)",
     "pitfalls": [],
     "tags": [
      "二阶导数",
@@ -1797,7 +1797,7 @@ window.STUDY_PACKS["gaoshu"] = {
      "(2) \\(q\\approx9.8\\)，最大利润约 41.02 元",
      "(3) \\(q=10\\) 时 \\(R'(10)=2<C'(10)=2.2\\)，应减产"
     ],
-    "answer": "",
+    "answer": "(1) \\(C'(q)=0.02q+2\\)，\\(R'(q)=12-q\\)；(2) \\(q\\approx9.8\\)，最大利润约 41.02 元；(3) \\(q=10\\) 时 \\(R'(10)=2<C'(10)=2.2\\)，应减产。",
     "pitfalls": [],
     "tags": [
      "边际分析",
@@ -1813,7 +1813,7 @@ window.STUDY_PACKS["gaoshu"] = {
      "最大值 2（在 \\(x=0\\) 与 \\(x=3\\) 处取得）",
      "最小值 \\(-2\\)（在 \\(x=-1\\) 与 \\(x=2\\) 处取得）"
     ],
-    "answer": "",
+    "answer": "最大值 2（在 \\(x=0\\) 与 \\(x=3\\) 处取得）；最小值 \\(-2\\)（在 \\(x=-1\\) 与 \\(x=2\\) 处取得）",
     "pitfalls": [
      "注意：极值是“局部之王”，最值是“全局之王”——本例中 \\(x=0\\) 处是极大值 2，同时也正好是整个区间的最大值；"
     ],
@@ -1830,7 +1830,7 @@ window.STUDY_PACKS["gaoshu"] = {
     "steps": [
      "\\(\\ln(x^2+1)+C\\)"
     ],
-    "answer": "",
+    "answer": "\\(\\ln(x^2+1)+C\\)",
     "pitfalls": [],
     "tags": [
      "不定积分",
@@ -1845,7 +1845,7 @@ window.STUDY_PACKS["gaoshu"] = {
     "steps": [
      "\\(\\dfrac13\\)"
     ],
-    "answer": "",
+    "answer": "\\(\\dfrac13\\)",
     "pitfalls": [],
     "tags": [
      "定积分"
@@ -1860,7 +1860,7 @@ window.STUDY_PACKS["gaoshu"] = {
      "(1) \\(1\\)",
      "(2) 面积 \\(=\\dfrac43\\)"
     ],
-    "answer": "",
+    "answer": "(1) \\(1\\)；(2) 面积 \\(=\\dfrac43\\)",
     "pitfalls": [],
     "tags": [
      "分部积分",
@@ -1876,7 +1876,7 @@ window.STUDY_PACKS["gaoshu"] = {
     "steps": [
      "\\(1.0\\)"
     ],
-    "answer": "",
+    "answer": "\\(1.0\\)",
     "pitfalls": [],
     "tags": [
      "全微分",
@@ -1891,7 +1891,7 @@ window.STUDY_PACKS["gaoshu"] = {
     "steps": [
      "当 \\(x=3\\)、\\(y=2\\) 时，\\(U_{\\max}=6\\)"
     ],
-    "answer": "",
+    "answer": "当 \\(x=3\\)、\\(y=2\\) 时，\\(U_{\\max}=6\\)",
     "pitfalls": [],
     "tags": [
      "条件极值",

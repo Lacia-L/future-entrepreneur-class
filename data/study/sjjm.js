@@ -455,7 +455,7 @@ window.STUDY_PACKS["sjjm"] = {
     "steps": [
      "略"
     ],
-    "answer": "",
+    "answer": "略",
     "pitfalls": [],
     "tags": [
      "简化假设"

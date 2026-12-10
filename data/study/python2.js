@@ -454,7 +454,7 @@ window.STUDY_PACKS["python2"] = {
     "steps": [
      "略"
     ],
-    "answer": "",
+    "answer": "略",
     "pitfalls": [],
     "tags": [
      "函数封装"
