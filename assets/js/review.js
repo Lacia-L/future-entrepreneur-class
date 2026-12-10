@@ -120,11 +120,18 @@
         store.wrong = Array.isArray(d.wrong) ? d.wrong : [];
         store.short = d.short || {};
         store.ownShort = d.ownShort || {};
+        store.view = d.view || null;
       }
     } catch (e) {}
   }
   function saveStore() {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+  }
+  /* 刷题视图进度（模式/章节/题号）本地保存；随机 20 题不保留进度 */
+  function persistView() {
+    if (ui.prMode === 'random') { delete store.view; saveStore(); return; }
+    store.view = { prMode: ui.prMode, prChapter: ui.prChapter, prType: ui.prType, prIdx: ui.prIdx };
+    saveStore();
   }
   function mcqStats() {
     var total = allMcqPool().length;
@@ -228,6 +235,7 @@
         ui.prMode = jump.getAttribute('data-mode') || 'chapter';
         ui.prChapter = parseInt(jump.getAttribute('data-chapter') || '1', 10) || 1;
         buildPracticeList();
+        persistView();
       }
       if (to === 'knowledge') {
         ui.knChapter = parseInt(jump.getAttribute('data-chapter') || ui.knChapter, 10) || 1;
@@ -267,6 +275,7 @@
       buildPracticeList();
       renderPracticeBody();
       syncModeBar();
+      persistView();
       return;
     }
     var opt = e.target.closest('.q-opt');
@@ -281,7 +290,7 @@
       if (a === 'submit') submitAnswer();
       else if (a === 'next') nextQuestion();
       else if (a === 'prev') prevQuestion();
-      else if (a === 'restart') { ui.prIdx = 0; ui.prSel = null; ui.prSubmitted = false; ui.prSession = { right: 0, wrong: 0 }; renderPracticeBody(); }
+      else if (a === 'restart') { ui.prIdx = 0; ui.prSel = null; ui.prSubmitted = false; ui.prSession = { right: 0, wrong: 0 }; renderPracticeBody(); persistView(); }
       else if (a === 'reset') resetProgress();
       else if (a === 'grade') {
         var g = act.getAttribute('data-grade');
@@ -306,6 +315,7 @@
       ui.prChapter = parseInt(e.target.value, 10) || 1;
       buildPracticeList();
       renderPracticeBody();
+      persistView();
     }
     if (e.target.id === 'vaultType') filterVault();
   }
@@ -501,7 +511,7 @@
   function allMcqPool() {
     return (PACK.questions.mcq || []).concat(vaultPool().mcq);
   }
-  function buildPracticeList() {
+  function buildPracticeList(keepIdx) {
     var mcq = allMcqPool();
     if (ui.prMode === 'all') {
       ui.prList = mcq.slice(); ui.prType = 'mcq';
@@ -517,14 +527,16 @@
     } else if (ui.prMode === 'short') {
       ui.prList = (PACK.questions.short || []).concat(vaultPool().short); ui.prType = 'short';
     }
-    ui.prIdx = 0; ui.prSel = null; ui.prSubmitted = false;
+    if (!keepIdx) { ui.prIdx = 0; }
+    ui.prSel = null; ui.prSubmitted = false;
   }
   function currentQuestion() { return ui.prList[ui.prIdx]; }
   function renderPractice() {
     var panel = $('.rv-panel[data-panel="practice"]');
     if (!panel) return;
     maybeAutoUnlock();
-    if (!ui.prList.length || ui.prDirty) buildPracticeList();
+    if (!ui.prList.length || ui.prDirty) buildPracticeList(true);
+    if (ui.prIdx >= ui.prList.length) ui.prIdx = Math.max(0, ui.prList.length - 1);
     ui.prDirty = false;
     var stats = mcqStats();
     var vp = vaultPool();
@@ -682,6 +694,7 @@
       store.wrong.push(q.id);
     }
     saveStore();
+    persistView();
     renderPracticeBody();
     try {
       var resEl = document.querySelector('.q-result.show');
@@ -696,6 +709,7 @@
     ui.prSel = null;
     ui.prSubmitted = false;
     renderPracticeBody();
+    persistView();
   }
   function prevQuestion() {
     if (ui.prIdx === 0) return;
@@ -703,10 +717,11 @@
     ui.prSel = null;
     ui.prSubmitted = false;
     renderPracticeBody();
+    persistView();
   }
   function resetProgress() {
     if (!window.confirm('清空本课程的做题记录和错题本？此操作不可恢复。')) return;
-    store = { answered: {}, wrong: [], short: {}, ownShort: {} };
+    store = { answered: {}, wrong: [], short: {}, ownShort: {}, view: null };
     saveStore();
     ui.prSession = { right: 0, wrong: 0 };
     ui.prIdx = 0; ui.prSel = null; ui.prSubmitted = false;
@@ -1062,7 +1077,14 @@
     initTheme();
     document.title = (pack.meta && pack.meta.name ? pack.meta.name : '课程') + ' · 复习中心 · 未来企业家班学习站';
     var hash = (location.hash || '').replace('#', '');
+    if (store.view && store.view.prMode && store.view.prMode !== 'random') {
+      ui.prMode = store.view.prMode;
+      ui.prChapter = store.view.prChapter || 1;
+      ui.prType = store.view.prType || 'mcq';
+      ui.prIdx = store.view.prIdx || 0;
+    }
     if (['guide', 'knowledge', 'practice', 'vault'].indexOf(hash) >= 0) ui.tab = hash;
+    else if (store.view && store.view.prMode && store.view.prMode !== 'random') ui.tab = 'practice';
     if (ui.tab === 'vault' && !(PACK.meta && PACK.meta.hasVault)) ui.tab = 'guide';
     if (!PACK.guide || !PACK.chapters || !PACK.questions) {
       showError('复习包数据不完整，请检查 data/study/' + SLUG + '.js。');

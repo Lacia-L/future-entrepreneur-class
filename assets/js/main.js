@@ -115,6 +115,16 @@
     document.title = c.name + ' · 未来企业家班学习站';
     renderCourse(c);
     window.scrollTo(0, 0);
+    /* 按需拉取详情 json，以其覆盖内嵌数据（如会计分录专题）；失败沿用内嵌数据 */
+    fetch('data/' + id + '.json').then(function (r) {
+      if (!r.ok) throw new Error('no json');
+      return r.json();
+    }).then(function (j) {
+      if (!j) return;
+      for (var k in j) c[k] = j[k];
+      courseEl.removeAttribute('data-id');
+      renderCourse(c);
+    }).catch(function () {});
   }
 
   /* ---------- 课程详情渲染 ---------- */
