@@ -431,6 +431,29 @@
       '<div class="sec-body"><div class="formula-grid">' + cards + '</div></div></div>';
   }
 
+  function panelEntries(c) {
+    var es = c.entries || [];
+    if (!es.length) return '';
+    var blocks = es.map(function (e) {
+      var flows = (e.flows || []).map(function (f) {
+        var lines = (f.lines || []).map(function (ln) {
+          var debit = /^\s*借：/.test(ln);
+          var credit = /^\s*贷：/.test(ln);
+          return '<div class="je-line' + (debit ? ' is-debit' : '') + (credit ? ' is-credit' : '') + '">' + escText(ln) + '</div>';
+        }).join('');
+        return '<div class="je-card"><div class="je-name">' + escText(f.name || '') + '</div>' +
+          '<div class="je-body">' + lines + '</div></div>';
+      }).join('');
+      return '<article class="je-module"><div class="module-head">' +
+        '<span class="mh-index">' + escText(e.index || '') + '</span><h3>' + escText(e.title || '') + '</h3>' +
+        (e.sub ? '<p class="mh-sub">' + escText(e.sub) + '</p>' : '') + '</div>' +
+        '<div class="je-grid">' + flows + '</div></article>';
+    }).join('');
+    return '<div class="sec"><h2 class="sec-title">会计分录专题 <span class="sec-en">JOURNAL ENTRIES</span></h2>' +
+      '<p class="sec-hint">按教材章节顺序汇总各业务流程的标准分录；借贷科目按流程列示，具体金额按题目资料填列。</p>' +
+      '<div class="sec-body">' + blocks + '</div></div>';
+  }
+
   /* 极速复习：半天学完一门课 —— 底层逻辑地图 + 每章核心速测 */
   function panelExpress(c) {
     var mods = c.modules || [];
@@ -507,9 +530,11 @@
     courseEl.setAttribute('data-id', c.id);
     var tabs = [['expr', '极速复习'], ['kn', '章节学习'], ['tb', '教材与公开课']];
     if ((c.formulas || []).length) tabs.push(['fm', '公式速查']);
+    if ((c.entries || []).length) tabs.push(['je', '会计分录']);
     tabs.push(['ex', '分章练习'], ['pp', '模拟套卷']);
     var panels = [panelExpress(c), panelKnowledge(c), panelTextbook(c)];
     if ((c.formulas || []).length) panels.push(panelFormulas(c));
+    if ((c.entries || []).length) panels.push(panelEntries(c));
     panels.push(panelChapters(c), panelPapers(c));
 
     courseEl.innerHTML =

@@ -696,6 +696,42 @@ body.dark .ans-label { color: #4A3311; }
 .formula-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
 .fc-head h4 { margin: 0; font-size: 15px; font-weight: 800; }
 .fc-math { min-height: 20px; }
+
+/* 会计分录专题 */
+.je-module {
+  background: var(--card);
+  border: 1.5px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+.je-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+  gap: 14px;
+  padding: 16px 18px 18px;
+}
+.je-card {
+  background: var(--bg-soft);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md, 12px);
+  padding: 13px 15px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.je-name { font-size: 14px; font-weight: 800; color: var(--text); }
+.je-body { display: flex; flex-direction: column; gap: 5px; }
+.je-line {
+  font-size: 13.5px; line-height: 1.55;
+  font-family: ui-monospace, "SF Mono", "Consolas", "Microsoft YaHei", monospace;
+  color: var(--text-soft);
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.je-line.is-debit { color: var(--text); font-weight: 600; }
+.je-line.is-credit { padding-left: 1.6em; }
+@media (max-width: 640px) {
+  .je-grid { grid-template-columns: 1fr; padding: 13px 14px 15px; }
+}
 .fc-note { margin: 0; color: var(--text-soft); font-size: 13px; }
 
 /* ---------- 分章练习 & 模拟套卷 ---------- */
