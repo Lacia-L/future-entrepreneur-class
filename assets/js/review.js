@@ -1118,6 +1118,7 @@
       showError('没有找到课程「' + SLUG + '」的复习包索引。');
       return;
     }
+    window.STUDY_PACKS = window.STUDY_PACKS || {};
     var s = document.createElement('script');
     s.src = 'data/study/' + SLUG + '.js';
     s.onload = function () {
