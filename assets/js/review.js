@@ -92,6 +92,137 @@
     out = out.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
     return out;
   }
+  /* ---------- 💬 助教小助手（本机 Key，不经过站点后端） ---------- */
+  function aiCfg() {
+    return {
+      key: (localStorage.getItem('dsKey') || '').trim(),
+      api: (localStorage.getItem('askApi') || '').trim().replace(/\/+$/, '')
+    };
+  }
+  function aiQuestionText(q, isShort) {
+    var lines = [String(q.stem || q.prompt || '')];
+    if (!isShort && q.options && q.options.length) {
+      q.options.forEach(function (o, i) { lines.push(String.fromCharCode(65 + i) + '. ' + optText(o, i)); });
+    }
+    if (!isShort) lines.push('正确答案：' + normAnswer(q.answer));
+    if (isShort && q.answer) lines.push('参考答案：' + String(q.answer).replace(/<[^>]+>/g, ''));
+    return lines.join('\n');
+  }
+  function aiSystem(isShort) {
+    var base = '你是杭州电子科技大学经管类课程的助教，学生基础很弱（自比小学生），你要用大白话把她讲懂。';
+    if (isShort) {
+      return base + '请给出完整分步解法，像老师在黑板上写的一样：每一步写清「做什么—为什么这样做—算出什么」，' +
+        '公式先写定义式再代数，不跳步；最后用一句话给结论。用 Markdown 小标题分段。';
+    }
+    return base + '请按四部分讲这道选择题，每部分用小标题：' +
+      '① 一句话考点（这题在考什么）；② 为什么选这个（一步一步推，把数字代进去）；' +
+      '③ 其他三个选项错在哪（逐个点名，说清错在哪个概念）；④ 记一句（一句口诀）。' +
+      '不要重复题干，不要客套，直接开讲。';
+  }
+  function aiMd(s) {
+    var raw = String(s || '');
+    var lines = raw.split(/\r?\n/), out = [], buf = [];
+    function inline(x) {
+      x = esc(x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'));
+      x = x.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+      x = x.replace(/`([^`]+)`/g, '<code>$1</code>');
+      return x;
+    }
+    function flush() { if (buf.length) { out.push('<p>' + buf.join('<br>') + '</p>'); buf = []; } }
+    lines.forEach(function (ln) {
+      var s2 = ln.replace(/\s+$/, '');
+      if (!s2.trim()) { flush(); return; }
+      var h = s2.match(/^#{1,4}\s*(.+)$/);
+      if (h) { flush(); out.push('<h5>' + inline(h[1]) + '</h5>'); return; }
+      var li = s2.match(/^\s*[-*·]\s+(.+)$/);
+      if (li) { flush(); out.push('<div class="ai-li">· ' + inline(li[1]) + '</div>'); return; }
+      var ol = s2.match(/^\s*\d+[.、)]\s+(.+)$/);
+      if (ol) { flush(); out.push('<div class="ai-li">' + inline(s2) + '</div>'); return; }
+      buf.push(inline(s2));
+    });
+    flush();
+    return out.join('');
+  }
+  function aiCacheKey(q) { return 'aiExp-' + SLUG + '-' + q.id; }
+  function aiCardHTML(q) {
+    var cached = '';
+    try { cached = localStorage.getItem(aiCacheKey(q)) || ''; } catch (e) {}
+    return '<div class="ai-assist" data-ai-for="' + esc(q.id) + '">' +
+      '<button type="button" class="btn small ai-btn" data-act="ai-ask">💬 让助教讲讲这道题</button>' +
+      '<div class="ai-meta">没看懂就点它，助教会把这题拆开讲（需先填一次 DeepSeek Key，只存本机）</div>' +
+      '<div class="ai-out"' + (cached ? '' : ' hidden') + '>' + (cached || '') + '</div>' +
+      '</div>';
+  }
+  function aiFetchExplain(text, isShort) {
+    var cfg = aiCfg();
+    var body, url, headers = { 'Content-Type': 'application/json' };
+    if (cfg.key) {
+      url = 'https://api.deepseek.com/chat/completions';
+      headers['Authorization'] = 'Bearer ' + cfg.key;
+      body = JSON.stringify({
+        model: 'deepseek-chat',
+        temperature: 0.2,
+        max_tokens: 2500,
+        messages: [{ role: 'system', content: aiSystem(isShort) }, { role: 'user', content: '题目：\n' + text.slice(0, 1800) }]
+      });
+    } else if (cfg.api) {
+      url = cfg.api + '/solve';
+      body = JSON.stringify({ text: text, course: '', type: isShort ? '简答题' : '选择题' });
+    } else {
+      return Promise.reject(new Error('NO_KEY'));
+    }
+    return fetch(url, { method: 'POST', headers: headers, body: body }).then(function (r) {
+      return r.json().then(function (d) {
+        if (!r.ok) throw new Error((d && d.error && (d.error.message || d.error)) || ('HTTP ' + r.status));
+        var c = cfg.key
+          ? (d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content)
+          : (d.answer || d.content || '');
+        if (!c) throw new Error('模型没有返回内容');
+        return c;
+      });
+    });
+  }
+  function runAiExplain(cardEl) {
+    var q = currentQuestion();
+    if (!q || !cardEl) return;
+    var isShort = ui.prType === 'short';
+    var out = cardEl.querySelector('.ai-out');
+    var btn = cardEl.querySelector('[data-act="ai-ask"]');
+    if (!out) return;
+    out.hidden = false;
+    var cfg = aiCfg();
+    if (!cfg.key && !cfg.api) {
+      out.className = 'ai-out is-err';
+      out.innerHTML = '<p><b>还差一步：填一次 DeepSeek Key</b>（只存在这台设备，刷新也记得）。</p>' +
+        '<div class="ai-key-row"><input type="password" class="ai-key-input" placeholder="sk-... 粘贴 DeepSeek Key">' +
+        '<button type="button" class="btn small" data-act="ai-save-key">保存并讲这题</button></div>' +
+        '<p class="ai-tip">也可以填自己的代理地址（Worker 域名）到下面这格，二选一即可。</p>' +
+        '<div class="ai-key-row"><input type="text" class="ai-api-input" placeholder="https://xxx.workers.dev（可选）">' +
+        '<button type="button" class="btn small ghost" data-act="ai-save-api">保存代理</button></div>';
+      return;
+    }
+    var cached = '';
+    try { cached = localStorage.getItem(aiCacheKey(q)) || ''; } catch (e) {}
+    if (cached && out.innerHTML === cached) { return; }
+    btn.disabled = true;
+    out.className = 'ai-out';
+    out.innerHTML = '<div class="ai-loading">助教正在写讲解…（一般 5–15 秒）</div>';
+    aiFetchExplain(aiQuestionText(q, isShort), isShort).then(function (md) {
+      var html = aiMd(md);
+      out.innerHTML = '<div class="ai-head">💬 助教讲解</div>' + html;
+      try { localStorage.setItem(aiCacheKey(q), out.innerHTML); } catch (e) {}
+      if (window.renderMathInElement) {
+        try { window.renderMathInElement(out, { delimiters: [{ left: '\\(', right: '\\)' }, { left: '\\[', right: '\\]' }] }); } catch (e) {}
+      }
+      btn.disabled = false;
+      btn.textContent = '💬 再讲一次';
+    }).catch(function (e) {
+      out.className = 'ai-out is-err';
+      out.innerHTML = '<p>讲解失败：' + esc(e.message || '网络错误') + '</p><p class="ai-tip">常见原因：Key 填错、余额不足、或网络被拦。改好 Key 再点一次即可。</p>';
+      btn.disabled = false;
+    });
+  }
+
   function searchText(s) {
     return String(s == null ? '' : s).replace(/\[\[IMG:[^\]]*\]\]/g, ' ');
   }
@@ -323,6 +454,19 @@
       else if (a === 'prev') prevQuestion();
       else if (a === 'restart') { ui.prIdx = 0; ui.prSel = null; ui.prSubmitted = false; ui.prSession = { right: 0, wrong: 0 }; renderPracticeBody(); persistView(); }
       else if (a === 'reset') resetProgress();
+      else if (a === 'ai-ask') { runAiExplain(e.target.closest('.ai-assist')); }
+      else if (a === 'ai-save-key') {
+        var ki = e.target.closest('.ai-assist').querySelector('.ai-key-input');
+        var kv = (ki && ki.value || '').trim();
+        if (kv) { try { localStorage.setItem('dsKey', kv); } catch (er) {} }
+        runAiExplain(e.target.closest('.ai-assist'));
+      }
+      else if (a === 'ai-save-api') {
+        var ai2 = e.target.closest('.ai-assist').querySelector('.ai-api-input');
+        var av = (ai2 && ai2.value || '').trim();
+        if (av) { try { localStorage.setItem('askApi', av); } catch (er) {} }
+        runAiExplain(e.target.closest('.ai-assist'));
+      }
       else if (a === 'grade') {
         var g = act.getAttribute('data-grade');
         var q = currentQuestion();
@@ -652,6 +796,7 @@
       (ui.prSubmitted ? '' : '<p class="q-hint-inline">点选项立即判分，答案和解析就在下面。</p>') +
       '<div class="q-options">' + opts + '</div>' +
       res +
+      aiCardHTML(q) +
       '<div class="q-actions">' +
         '<button type="button" class="btn ghost small" data-act="prev"' + (idx === 0 ? ' disabled' : '') + '>← 上一题</button>' +
         '<button type="button" class="btn q-next" data-act="next">' + (idx + 1 >= total ? '查看结果' : '下一题 →') + '</button>' +
@@ -681,6 +826,7 @@
       '<h3 style="margin:0 0 10px;font-size:16px">' + esc(q.title || '计算题') + '</h3>' +
       '<div class="short-prompt">' + htmlRich(q.prompt) + '</div>' +
       '<textarea class="short-input" placeholder="可以先在草稿区写要点 / 算式，参考答案就在下面（只存在本机）">' + esc(store.ownShort[q.id] || '') + '</textarea>' +
+      aiCardHTML(q) +
       ansHtml +
       '<div class="q-actions">' +
         '<button type="button" class="btn ghost small" data-act="prev"' + (idx === 0 ? ' disabled' : '') + '>← 上一题</button>' +
