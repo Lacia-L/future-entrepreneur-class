@@ -7,6 +7,8 @@
   'use strict';
 
   var SLUG = new URLSearchParams(location.search).get('course') || '';
+  var BUILD_TAG = '20261214b';
+  function withV(u) { return u + (u.indexOf('?') >= 0 ? '&' : '?') + 'v=' + BUILD_TAG; }
   var META = (window.STUDY_INDEX || {})[SLUG];
   var PACK = null;
   var STORE_KEY = 'fec-review-' + SLUG;
@@ -944,7 +946,7 @@
   }
   function ensureVaultData() {
     if (window.STUDY_VAULT) return Promise.resolve();
-    return loadScript('data/study/' + SLUG + '.vault.js');
+    return loadScript(withV('data/study/' + SLUG + '.vault.js'));
   }
   function decryptVault(pwd) {
     var v = window.STUDY_VAULT;
@@ -1077,7 +1079,7 @@
     if (ui.vaultLoading) return;
     ui.vaultLoading = true;
     if (panel) panel.innerHTML = '<div class="review-loading"><div class="loading-cheese">🔐</div><p>正在加载加密资料库…</p><p class="vault-load-hint">资料库含原题与图片，文件较大的课程（如概率论）首次加载约需 1 分钟，完成后会缓存。</p></div>';
-    loadScript('data/study/' + SLUG + '.vault.js').then(function () {
+    loadScript(withV('data/study/' + SLUG + '.vault.js')).then(function () {
       ui.vaultLoading = false;
       if (!window.STUDY_VAULT) { ui.vaultError = '资料库文件为空或未生成。'; }
       fn();
@@ -1349,7 +1351,7 @@
     }
     window.STUDY_PACKS = window.STUDY_PACKS || {};
     var s = document.createElement('script');
-    s.src = 'data/study/' + SLUG + '.js';
+    s.src = withV('data/study/' + SLUG + '.js');
     s.onload = function () {
       var pack = (window.STUDY_PACKS || {})[SLUG];
       if (!pack) { showError('复习包数据加载失败。'); return; }
