@@ -89,6 +89,7 @@
       var cm = attrs.match(/class\s*=\s*"([^"]*)"/i);
       return '<' + tag + (cm ? ' class="' + esc(cm[1]) + '"' : '') + '>';
     });
+    out = out.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
     return out;
   }
   function searchText(s) {
