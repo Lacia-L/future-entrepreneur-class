@@ -61,6 +61,36 @@
       return '<img class="vault-img" src="' + url + '" alt="题目图片" loading="lazy">';
     });
   }
+  /* 允许题干/解析里的安全 HTML（p、b、表格、图片等）直接渲染；纯文本则原样转义 */
+  var ALLOW_TAGS = /^(p|br|hr|b|strong|i|em|u|s|span|div|ul|ol|li|table|thead|tbody|tr|th|td|img|sub|sup|small|h4|h5|h6|blockquote|code)$/i;
+  function htmlRich(s) {
+    var raw = String(s == null ? '' : s);
+    raw = raw.replace(/\[\[IMG:([^\]]+)\]\]/g, function (m, url) {
+      return '<img class="ans-img" src="' + url + '" alt="题目图片" loading="lazy">';
+    });
+    if (!/<[a-zA-Z\/][^>]*>/.test(raw)) {
+      return esc(raw).replace(/\n/g, '<br>');
+    }
+    var out = raw
+      .replace(/<\s*(script|style)[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, '')
+      .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+      .replace(/javascript:/gi, '');
+    out = out.replace(/<(\/?)([a-zA-Z][a-zA-Z0-9]*)([^>]*)>/g, function (m, close, tag, attrs) {
+      tag = String(tag).toLowerCase();
+      if (!ALLOW_TAGS.test(tag)) return '';
+      if (close) return '</' + tag + '>';
+      if (tag === 'br' || tag === 'hr') return '<' + tag + '>';
+      if (tag === 'img') {
+        var mm = attrs.match(/src\s*=\s*"([^"]*)"/i) || attrs.match(/src\s*=\s*'([^']*)'/i);
+        var src = mm ? mm[1] : '';
+        if (!/^(https?:\/\/|assets\/|data\/|\.\/)/i.test(src)) return '';
+        return '<img class="ans-img" src="' + esc(src) + '" alt="答案图片" loading="lazy">';
+      }
+      var cm = attrs.match(/class\s*=\s*"([^"]*)"/i);
+      return '<' + tag + (cm ? ' class="' + esc(cm[1]) + '"' : '') + '>';
+    });
+    return out;
+  }
   function searchText(s) {
     return String(s == null ? '' : s).replace(/\[\[IMG:[^\]]*\]\]/g, ' ');
   }
@@ -606,7 +636,7 @@
     if (ui.prSubmitted) {
       res = '<div class="q-result show ' + (correct ? 'ok' : 'bad') + '">' +
         '<h4>' + (correct ? '✅ 答对了' : '❌ 选错了，正确答案是 ' + ans + '（你选了 ' + ui.prSel + '）') + '</h4>' +
-        '<p>' + richText(q.explain || '') + '</p>' +
+        '<div class="q-explain">' + htmlRich(q.explain || '') + '</div>' +
         (q.tip ? '<div class="q-tip">💡 ' + escKeepMath(q.tip) + '</div>' : '') +
         '</div>';
     }
@@ -617,7 +647,7 @@
         (q.tags || []).slice(0, 2).map(function (t) { return '<span class="q-chip">' + esc(t) + '</span>'; }).join('') +
         '<span class="q-index">第 ' + (idx + 1) + ' / ' + total + ' 题</span>' +
       '</div>' +
-      '<p class="q-stem">' + richText(q.stem) + '</p>' +
+      '<div class="q-stem">' + htmlRich(q.stem) + '</div>' +
       (ui.prSubmitted ? '' : '<p class="q-hint-inline">点选项立即判分，答案和解析就在下面。</p>') +
       '<div class="q-options">' + opts + '</div>' +
       res +
@@ -633,8 +663,8 @@
     var grade = store.short[q.id];
     var ansHtml = '<div class="short-answer show">' +
         '<h4>参考答案</h4>' +
-        '<ol class="short-steps">' + (q.steps || []).map(function (s) { return '<li>' + richText(s) + '</li>'; }).join('') + '</ol>' +
-        (q.answer ? '<div class="short-final">结论：' + escKeepMath(q.answer) + '</div>' : '') +
+        '<ol class="short-steps">' + (q.steps || []).map(function (s) { return '<li>' + htmlRich(s) + '</li>'; }).join('') + '</ol>' +
+        (q.answer ? '<div class="short-final">结论：' + htmlRich(q.answer) + '</div>' : '') +
         (q.pitfalls && q.pitfalls.length ? '<div class="short-pit">易错：' + q.pitfalls.map(escKeepMath).join('；') + '</div>' : '') +
         '<div class="self-grade">' +
           '<button type="button" class="btn small' + (grade === 'ok' ? '' : ' ghost') + '" data-act="grade" data-grade="ok">✅ 掌握了</button>' +
@@ -648,7 +678,7 @@
         '<span class="q-index">第 ' + (idx + 1) + ' / ' + total + ' 题</span>' +
       '</div>' +
       '<h3 style="margin:0 0 10px;font-size:16px">' + esc(q.title || '计算题') + '</h3>' +
-      '<div class="short-prompt">' + richText(q.prompt) + '</div>' +
+      '<div class="short-prompt">' + htmlRich(q.prompt) + '</div>' +
       '<textarea class="short-input" placeholder="可以先在草稿区写要点 / 算式，参考答案就在下面（只存在本机）">' + esc(store.ownShort[q.id] || '') + '</textarea>' +
       ansHtml +
       '<div class="q-actions">' +
