@@ -637,7 +637,7 @@
     if (ui.prSubmitted) {
       res = '<div class="q-result show ' + (correct ? 'ok' : 'bad') + '">' +
         '<h4>' + (correct ? '✅ 答对了' : '❌ 选错了，正确答案是 ' + ans + '（你选了 ' + ui.prSel + '）') + '</h4>' +
-        '<div class="q-explain">' + htmlRich(q.explain || '') + '</div>' +
+        '<div class="q-explain">' + htmlRich(q.explain || explainPatch(q.stem)) + '</div>' +
         (q.tip ? '<div class="q-tip">💡 ' + escKeepMath(q.tip) + '</div>' : '') +
         '</div>';
     }
@@ -796,6 +796,16 @@
     return String(s || '').toLowerCase().replace(/\[\[img:[^\]]*\]\]/g, '图')
       .replace(/[\s，。；：、（）()【】\[\]“”‘’“”?？!！.\-—_·<>《》&;]/g, '');
   }
+  var _patchMap = null;
+  function explainPatch(stem) {
+    if (_patchMap === null) {
+      _patchMap = {};
+      var arr = (window.STUDY_EXPLAIN_PATCH && window.STUDY_EXPLAIN_PATCH[SLUG]) || [];
+      arr.forEach(function (it) { if (it && it.s) _patchMap[normStem(it.s)] = it.h || ''; });
+    }
+    return _patchMap[normStem(stem)] || '';
+  }
+
   function publicStemSet() {
     var set = {};
     (PACK.questions.mcq || []).forEach(function (q) { var k = normStem(q.stem); if (k) set[k] = 1; });
