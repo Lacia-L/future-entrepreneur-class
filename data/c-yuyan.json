@@ -71,6 +71,21 @@
      "name": "编译与链接（Compile & Link）",
      "plain": "我们写的 .c 文件叫<b>源代码</b>，电脑看不懂，要经过两步：<b>编译</b>（把代码翻译成机器指令的目标文件）→ <b>链接</b>（把目标文件和库拼成可执行程序 .exe）。通俗说：<b>先“翻译”，再“装订成册”。</b>",
      "example": "写好 hello.c 后用 gcc 编译：gcc hello.c -o hello.exe，生成的 hello.exe 双击就能运行。"
+    },
+    {
+     "name": "转义字符",
+     "plain": "以反斜杠 \\ 开头、表示“看不见的控制动作”的特殊字符，好比<b>乐队指挥的手势</b>——一个符号指挥电脑做一个动作（换行、跳格），本身不占“台词”。通俗说：\\n 是“换行”手势，\\t 是“跳一格”手势，\\0 是“到头了”手势。",
+     "example": "printf(\"姓名\\t成绩\\n\") 先跳一格对齐再换行；char c = '\\n'; 里 c 存的就是换行动作本身；想在字符串里打出真正的反斜杠要连写两个 \\\\。"
+    },
+    {
+     "name": "注释（// 与 /* */）",
+     "plain": "写给人看的说明文字，编译器看到就跳过，好比<b>菜谱页边的手写备注</b>——不改变菜的做法，只帮做菜的人看懂步骤。// 从双斜杠注释到本行末尾，/* */ 中间可以跨多行。",
+     "example": "int count = 0;  /* 计数器：统计今日订单数 */ ——把这行注释删掉，程序运行结果一个字都不变。"
+    },
+    {
+     "name": "头文件与 #include",
+     "plain": "#include 把“工具箱”整体搬进程序，好比<b>开工前先把工具架推到桌边</b>——不搬进来，架子上的工具（printf、scanf 等库函数）就用不了。",
+     "example": "程序开头写 #include &lt;stdio.h&gt; 才能调用 printf / scanf；要用 strlen、strcpy 还得再搬 #include &lt;string.h&gt;。"
     }
    ]
   },
@@ -99,6 +114,16 @@
      "name": "整数除法与取模（/ 与 %）",
      "plain": "两个 int 相除时，<b>/ 只取整数部分、丢掉小数</b>；<b>% 是取余数</b>。通俗说：<b>除法看“分了几整份”，取模看“剩几个零头”。</b>",
      "example": "5 / 2 = 2（不是 2.5！）；5 % 2 = 1。若要 2.5，必须写成 5.0 / 2。判断奇偶数就靠 n % 2。"
+    },
+    {
+     "name": "printf 与格式符（%d / %f / %c）",
+     "plain": "printf 按“模板填空”输出：格式串里留 %d 等空位，后面的值依次填进去，好比<b>填空版邀请函</b>——模板印好，只把数字填进空格。%d 配整数、%f 配小数、%c 配单个字符；想打出百分号本身要写 %%。",
+     "example": "printf(\"总价 %d 元，折扣 %d%%\", 87, 90); 输出：总价 87 元，折扣 90%。"
+    },
+    {
+     "name": "类型转换（自动与强制）",
+     "plain": "不同类型一起运算时“小类型自动升成大类型”，也可以用 (double)、(int) 强行转换，好比<b>小杯倒进大杯自动装得下，大杯倒小杯就得手动拦一道（会截断洒掉）</b>。",
+     "example": "5 / 2 得 2，5 / 2.0 得 2.5（int 自动升 double）；int x = (int)3.9; 得 3（强制截断，不是四舍五入）。"
     }
    ]
   },
@@ -132,6 +157,11 @@
      "name": "break 与 continue",
      "plain": "<b>break：立刻跳出整个循环</b>（像“紧急刹车”）；<b>continue：跳过本轮剩余语句，直接进入下一轮判断</b>（像“这题跳过做下一题”）。",
      "example": "在 1~100 中找第一个能被 7 整除的数：找到就 break；求 1~100 中所有奇数之和：偶数就 continue 跳过。"
+    },
+    {
+     "name": "while 与 do-while 循环",
+     "plain": "while 是“先查条件再干活”，好比<b>先看红绿灯再迈步</b>，条件一开始就不成立时一轮都不干；do-while 是“先干一轮再查条件”，好比<b>先尝一口汤再决定加不加糖</b>，至少干一轮。",
+     "example": "int i = 1; while (i &lt;= 3) { printf(\"%d \", i); i++; } 输出 1 2 3；若把条件改成 i &lt; 1，while 一轮都不执行，do-while 仍会先执行一轮再检查。"
     }
    ]
   },
@@ -160,6 +190,16 @@
      "name": "字符串与结束符 '\\0'",
      "plain": "C 语言没有专门的“字符串类型”，字符串就是<b>以 '\\0' 结尾的字符数组</b>。通俗说：<b>字符序列的最后必须放一个“结束标记”，函数才知道字符串到哪里结束。</b>",
      "example": "char name[10] = \"Tom\"; 实际内存为 'T','o','m','\\0'；用 strlen(name) 得 3（不含结束符）。"
+    },
+    {
+     "name": "数组遍历",
+     "plain": "用 for 循环让下标从 0 一路走到 n−1，把每个元素挨个处理一遍，好比<b>老师拿点名册逐个点名</b>——一个不漏，也一个不越界。",
+     "example": "求和固定套路：for (i = 0; i &lt; n; i++) s += a[i]; ——n 个门店的销售额一次点清；条件写 i &lt; n 而不是 i &lt;= n，否则多跑一轮读 a[n] 越界。"
+    },
+    {
+     "name": "常用字符串函数（strlen / strcpy）",
+     "plain": "C 的字符串工具都认 '\\0' 这个“句号”，好比<b>朗读读到句号就停</b>：strlen 从头数到 '\\0' 报出字符个数，strcpy 把整句话连同“句号”一起抄到另一个数组。",
+     "example": "strlen(\"abc\") 得 3；char t[10]; strcpy(t, \"hi\"); 之后 t 里是 'h'、'i'、'\\0'。使用它们要 #include &lt;string.h&gt;。"
     }
    ]
   },
@@ -188,6 +228,16 @@
      "name": "递归（自己调用自己）",
      "plain": "函数在自己的函数体里调用自己。必须有<b>“出口”（不再递归的边界条件）</b>，否则无限递归会崩溃。通俗说：<b>“剥洋葱，剥到芯为止。”</b>",
      "example": "求阶乘：fact(n)=n*fact(n-1)，出口 fact(1)=1。fact(4)=4×3×2×1=24。"
+    },
+    {
+     "name": "函数声明（原型）",
+     "plain": "先在前面声明“有这么一台机器、进什么料、出什么货”，好比<b>餐厅先挂出菜单再上菜</b>——就算锅灶（函数体）在后厨（文件末尾），客人（main）也能照菜单先点。",
+     "example": "在 main 前写一行 int max(int, int); 之后 main 里就能调用 max(3, 7)，max 的完整定义可以放在文件最后。"
+    },
+    {
+     "name": "局部变量与全局变量",
+     "plain": "函数体内定义的变量是局部变量，只在本函数内有效，好比<b>酒店房卡只开自己那间房</b>；定义在所有函数外面的是全局变量，好比<b>大堂，谁都能进出使用</b>——但也意味着谁都可能改乱它。",
+     "example": "main 和 f 里各写一个 int i，互不干扰；若在函数外定义 int total = 0;，则所有函数读写的是同一个 total，一处改错全程序遭殃，能少用就少用。"
     }
    ]
   },
@@ -211,6 +261,16 @@
      "name": "文件操作（fopen / fscanf / fprintf）",
      "plain": "程序要处理“真实数据”（销售报表 txt/csv），就靠文件操作：<b>fopen 打开文件 → fscanf 读、fprintf 写 → fclose 关闭</b>。经管数据处理的第一步就是“把报表读进数组”。",
      "example": "用 fscanf(fp, \"%d\", &amp;x) 循环读入 100 条销售记录存入数组，再求平均、找最高——这就是一个迷你数据分析程序。"
+    },
+    {
+     "name": "指针与数组的关系",
+     "plain": "数组名本身就是首元素的地址，好比<b>小区的名字就是 1 号楼的门牌</b>：p = a 与 p = &amp;a[0] 等价；p + 1 指向下一个元素，*(p + i) 就是 a[i]。",
+     "example": "int a[3] = {10, 20, 30}; int *p = a; 则 *(p + 2) 等于 a[2]，即 30——指针加减按“元素个数”跨步，不是按字节数。"
+    },
+    {
+     "name": "文件打开模式（\"r\" / \"w\" / \"a\"）",
+     "plain": "fopen 第二个参数是“进门权限”：\"r\" 只读、文件必须已存在；\"w\" 只写、旧内容清空重写；\"a\" 追加、从末尾接着写。好比<b>档案室三种门禁：只准看、领空白卷宗重写、只准在后面贴新页</b>。",
+     "example": "fopen(\"sales.txt\", \"r\") 打开旧报表读数据（不存在则返回 NULL）；fopen(\"log.txt\", \"a\") 每次运行往日志末尾追加一条，不抹掉旧记录。"
     }
    ]
   }
@@ -220,7 +280,7 @@
   {
    "chapter": "第一章",
    "title": "C 程序入门",
-   "hint": "本章知识清单：main 函数 · 编译与链接 · 语句分号 · 转义字符。以下 2 选择 + 1 填空 + 1 程序改错题覆盖全部知识点。",
+   "hint": "本章知识清单：main 函数 · 编译与链接 · 语句分号 · 转义字符。以下 6 选择 + 3 填空 + 2 大题覆盖全部知识点。",
    "knowledgePoints": [
     "main函数",
     "编译与链接",
@@ -267,7 +327,7 @@
     {
      "type": "填空题",
      "difficulty": "easy",
-     "number": "第 1 题",
+     "number": "第 3 题",
      "tags": [
       "转义字符"
      ],
@@ -280,7 +340,7 @@
     {
      "type": "应用题",
      "difficulty": "mid",
-     "number": "第 1 题",
+     "number": "第 4 题",
      "tags": [
       "改错",
       "分号",
@@ -291,13 +351,126 @@
      "answer": "两处漏分号：<code>int a = 5;</code> 与 <code>printf(\"a=%d\\n\", a);</code> 末尾都缺 “;”。",
      "explain": "<span class=\"ans-label\">详细解析</span>\n                <p><b>第 2 处：</b>int a = 5 后缺分号——编译器读到下一行的 printf 会以为“a = 5 printf…”是一条怪语句，直接报错。<b>第 3 处：</b>printf(...) 后同样缺分号。改正后重新编译（gcc hello.c -o hello.exe）即可运行，输出 <code>a=5</code>。<b>上机经验：看到“expected ';'”报错，先找分号。</b></p>",
      "kp": "📎 知识点：语句分号 · 编译与链接"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "easy",
+     "tags": [
+      "main函数"
+     ],
+     "stem": "<span class=\"q-stem\">下列关于 C 程序结构的说法中，正确的是（　）。</span>",
+     "options": [
+      "A. 一个 C 程序可以没有 main 函数",
+      "B. main 函数必须写在所有函数的最前面",
+      "C. 一个 C 程序有且只有一个 main 函数",
+      "D. 程序从源文件的第一行开始执行"
+     ],
+     "answer": "<b>C</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>C 程序<b>有且只有一个 main 函数</b>，它是整个程序的“总入口”：程序从 main 的第一条语句开始执行，main 结束程序就结束。A 错在没有 main 程序无法运行；B 错在 main 的书写位置任意，编译器不按先后找入口；D 错在程序的起点是 main 函数，不是文件第一行。好比<b>一栋楼不管电梯装在哪，进楼都得先找大门</b>——main 就是那扇大门。</p>",
+     "kp": "📎 知识点：C 程序结构 · main 函数",
+     "number": "第 5 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "easy",
+     "tags": [
+      "转义字符"
+     ],
+     "stem": "<span class=\"q-stem\">下列转义字符中，表示“水平制表符（跳到下一个 Tab 位）”的是（　）。</span>",
+     "options": [
+      "A. \\n",
+      "B. \\t",
+      "C. \\0",
+      "D. \\'"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>常用转义字符一览：\\n 换行、\\t 制表符（横向跳一格）、\\\\ 输出反斜杠、\\' 输出单引号、\\\" 输出双引号、\\0 字符串结束符。记忆：t 即 tab，好比<b>打字机上的制表键，一按跳到下一栏</b>，常用来把两列数据对齐输出。</p>",
+     "kp": "📎 知识点：转义字符 · \\t",
+     "number": "第 6 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "编译与链接"
+     ],
+     "stem": "<span class=\"q-stem\">从写好 hello.c 到生成可运行的 hello.exe，正确的处理流程是（　）。</span>",
+     "options": [
+      "A. 编辑 → 编译 → 链接",
+      "B. 编译 → 编辑 → 链接",
+      "C. 链接 → 编译 → 编辑",
+      "D. 只需编译一次，不需要链接"
+     ],
+     "answer": "<b>A</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>流程是：<b>编辑</b>（写源代码 hello.c）→ <b>编译</b>（把源代码翻译成机器指令的目标文件）→ <b>链接</b>（把目标文件与 printf 等库函数“装订”成 hello.exe）。好比<b>先写稿（编辑）、再翻译（编译）、最后装订成册（链接）</b>——没有链接这一步，printf 的实现代码还没“接上”，程序跑不起来。</p>",
+     "kp": "📎 知识点：编译与链接 · 程序生成流程",
+     "number": "第 7 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "main函数",
+      "编译与链接"
+     ],
+     "stem": "<span class=\"q-stem\">main 函数末尾的 <code>return 0;</code> 的作用是（　）。</span>",
+     "options": [
+      "A. 向操作系统报告程序正常结束",
+      "B. 把 0 输出到屏幕上",
+      "C. 让程序结束后再重新运行一遍",
+      "D. 定义一个值为 0 的变量"
+     ],
+     "answer": "<b>A</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>main 的返回值是给<b>操作系统</b>看的“任务回执”：return 0 表示程序正常结束；返回非零值（如 return 1）通常表示出错退出。它<b>不会</b>在屏幕上输出任何内容——想在屏幕上显示 0 得用 printf。好比<b>下班时在门禁上刷卡签退</b>：打卡记录（返回值）给公司（系统）看，不是喊给同事（屏幕）听。</p>",
+     "kp": "📎 知识点：main 函数 · return 0 的含义",
+     "number": "第 8 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "tags": [
+      "编译与链接"
+     ],
+     "stem": "<span class=\"q-stem\">编译生成的目标文件还必须经过 <span class=\"blank\">链接</span>，与库函数装配在一起，才能生成可执行文件。</span>",
+     "options": [],
+     "answer": "链接",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>目标文件只是“半成品”：printf、scanf 这些库函数的实现在函数库里，<b>链接器</b>负责把目标文件与库“装配”成完整的可执行程序。好比<b>自家房子装修完（编译），还得通上水、电、网（链接）才能入住</b>。</p>",
+     "kp": "📎 知识点：编译与链接",
+     "number": "第 9 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "tags": [
+      "转义字符"
+     ],
+     "stem": "<span class=\"q-stem\">要在 printf 输出的字符串中显示一个双引号，应写成转义字符 <span class=\"blank\">\\\"</span>。</span>",
+     "options": [],
+     "answer": "\\\"",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>双引号 \" 是字符串的“边界符号”，直接写进去编译器会以为字符串到此结束。<b>\\\" 相当于提前打招呼</b>：好比<b>说话时想引用别人的原话，先说一句“引号”提醒对方</b>，编译器看到 \\' 就知道这是内容里的引号，不是字符串结束。同类用法：\\' 输出单引号，\\\\ 输出反斜杠。例如 <code>printf(\"He said: \\\"hi\\\"\");</code> 输出 He said: \"hi\"。</p>",
+     "kp": "📎 知识点：转义字符 · 输出双引号",
+     "number": "第 10 题"
+    },
+    {
+     "type": "应用题",
+     "difficulty": "hard",
+     "tags": [
+      "程序阅读",
+      "转义字符"
+     ],
+     "stem": "<span class=\"q-stem\">阅读程序，回答：(1) 写出程序的完整输出；(2) 若想让它输出两行——第一行 A、第二行 B，printf 语句应改成什么？</span>\n                <div class=\"md\"><pre><code>#include &lt;stdio.h&gt;\nint main() {\n    printf(\"A\\\\nB\\n\");\n    return 0;\n}</code></pre></div>",
+     "options": [],
+     "answer": "(1) 输出一行 <code>A\\nB</code>（共 4 个字符：A、反斜杠、n、B），随后换行。(2) 改为 <code>printf(\"A\\nB\\n\");</code>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>先拆解 <code>\"A\\\\nB\\n\"</code> 里每个符号的分工：开头的 <code>\\\\</code> 是“转义的反斜杠”，只输出一个普通反斜杠字符；它后面的 n 是普通字母，原样输出；<b>最后的 <code>\\n</code> 才是真换行</b>。好比<b>替身演员：\\\\ 上场时只代表普通反斜杠，没有“指挥换行”的权力</b>。(2) 想输出两行，就要让 A、B 中间出现真换行——把 <code>\\\\</code> 换成单反斜杠，写成 <code>printf(\"A\\nB\\n\");</code>，两个 \\n 各负责一次换行。</p>",
+     "kp": "📎 知识点：转义字符 \\\\ 与 \\n 的区别",
+     "number": "第 11 题"
     }
    ]
   },
   {
    "chapter": "第二章",
    "title": "数据类型、常量与表达式",
-   "hint": "本章知识清单：基本数据类型 · = 与 == 区别 · 整数除法 · 取模 · 自增运算。以下 3 选择 + 1 填空 + 1 改错题覆盖全部知识点。",
+   "hint": "本章知识清单：基本数据类型 · = 与 == 区别 · 整数除法 · 取模 · 自增运算。以下 8 选择 + 3 填空 + 2 大题覆盖全部知识点。",
    "knowledgePoints": [
     "基本类型",
     "赋值与判等",
@@ -381,7 +554,7 @@
     {
      "type": "填空题",
      "difficulty": "mid",
-     "number": "第 1 题",
+     "number": "第 5 题",
      "tags": [
       "赋值与判等"
      ],
@@ -394,7 +567,7 @@
     {
      "type": "应用题",
      "difficulty": "mid",
-     "number": "第 1 题",
+     "number": "第 6 题",
      "tags": [
       "改错",
       "赋值与判等"
@@ -404,13 +577,128 @@
      "answer": "应把 if (a = 5) 改为 if (a == 5)。",
      "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>原代码中 a = 5 是<b>赋值</b>：先把 5 塞进 a，再判断“5 为真”，于是无论 a 原来是几都会输出 OK——bug 隐蔽。改为 a == 5 后才是真正判等：a=3 不满足，不输出。<b>记忆：判断相等永远写两个等号。</b></p>",
      "kp": "📎 知识点：= 与 == 混用排错"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "easy",
+     "tags": [
+      "基本类型"
+     ],
+     "stem": "<span class=\"q-stem\">要存放商品单价 12.75 元，变量应定义的类型是（　）。</span>",
+     "options": [
+      "A. int",
+      "B. double",
+      "C. char",
+      "D. 三种都可以，结果一样"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>12.75 带小数，必须用 <b>double</b>（双精度浮点型）：int 只能存整数，赋 12.75 会丢成 12；char 只存单个字符。好比<b>液体要用带刻度的量杯装，不能塞进只认整颗的糖果盒</b>。正确定义：<code>double price = 12.75;</code></p>",
+     "kp": "📎 知识点：基本数据类型 · double",
+     "number": "第 7 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "自增"
+     ],
+     "stem": "<span class=\"q-stem\">执行 <code>int i = 5, j;</code> 与 <code>j = i++;</code> 后，j 和 i 的值分别是（　）。</span>",
+     "options": [
+      "A. j=6, i=6",
+      "B. j=5, i=6",
+      "C. j=5, i=5",
+      "D. j=6, i=5"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p><b>i++ 是“后置自增”：先用旧值参加运算，再加 1</b>。j = i++ 拆开就是：先 j = i（j 拿到 5），再 i = i + 1（i 变 6）。好比<b>先复印一份给别人（j=5），自己再翻到下一页（i=6）</b>。对比：若写 j = ++i，则先加后用，j、i 都是 6。</p>",
+     "kp": "📎 知识点：自增运算符 i++ 与 ++i",
+     "number": "第 8 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "整数除法",
+      "取模"
+     ],
+     "stem": "<span class=\"q-stem\"><code>10 / 3</code> 与 <code>10 % 3</code> 的值分别是（　）。</span>",
+     "options": [
+      "A. 3 和 1",
+      "B. 3.33 和 1",
+      "C. 3 和 3",
+      "D. 1 和 3"
+     ],
+     "answer": "<b>A</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>两个 int 相除：<b>/ 取整份</b>——10 里有 3 个完整的 3，商 3；<b>% 取零头</b>——10 − 3×3 = 1，余 1。好比<b>10 个苹果装袋，每袋装 3 个能装满 3 袋，还剩 1 个散装</b>。验算口诀：商 × 除数 + 余数 = 被除数（3×3+1=10）。</p>",
+     "kp": "📎 知识点：整数除法 · 取模",
+     "number": "第 9 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "取模"
+     ],
+     "stem": "<span class=\"q-stem\">判断“变量 n 是偶数”的正确表达式是（　）。</span>",
+     "options": [
+      "A. n / 2 == 0",
+      "B. n % 2 == 0",
+      "C. n % 2 == 1",
+      "D. n * 2 == 0"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>偶数就是<b>能被 2 整除、余数为 0</b> 的数：n % 2 == 0。A 的 n/2 是整除取整份（18/2=9、19/2=9），根本判不出奇偶；C 判的是奇数；D 只有 n=0 才成立。好比<b>判断一队人能否两人一排，要看“落单的还有几个”（%2 的余数），而不是看“排成了几排”（/2 的商）</b>。</p>",
+     "kp": "📎 知识点：取模应用 · 奇偶判断",
+     "number": "第 10 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "tags": [
+      "赋值与判等"
+     ],
+     "stem": "<span class=\"q-stem\">执行 <code>int a = 2; a += 3;</code> 后，a 的值是 <span class=\"blank\">5</span>。</span>",
+     "options": [],
+     "answer": "5",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>a += 3 是<b>复合赋值</b>，等价于 a = a + 3：先取出抽屉里的旧值 2，加 3 得 5，再放回抽屉。同类还有 −=、*=、/=、%=。好比<b>“余额加 3 元再存回去”</b>——先看余额，加完更新。循环里常见的 s += i 就是同一套路。</p>",
+     "kp": "📎 知识点：复合赋值运算符 +=",
+     "number": "第 11 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "hard",
+     "tags": [
+      "整数除法",
+      "基本类型"
+     ],
+     "stem": "<span class=\"q-stem\">执行 <code>double x = 7 / 2;</code> 后，x 的值是 <span class=\"blank\">3.0</span>（注意不是 3.5）。</span>",
+     "options": [],
+     "answer": "3.0",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>陷阱在<b>运算顺序</b>：先算右边的 7 / 2——两个操作数都是 int，整数除法得 3；然后才把 3 存进 double 抽屉，变成 3.0。好比<b>先把零头截掉、再换大杯子装</b>，换了大杯子也变不回零头。想要 3.5，必须让除法里有小数参与：写成 7.0 / 2 或 (double)7 / 2。</p>",
+     "kp": "📎 知识点：整数除法 · 自动类型转换",
+     "number": "第 12 题"
+    },
+    {
+     "type": "应用题",
+     "difficulty": "hard",
+     "tags": [
+      "程序阅读",
+      "整数除法",
+      "取模"
+     ],
+     "stem": "<span class=\"q-stem\">阅读程序，写出输出结果，并说明 <code>t % 3600 / 60</code> 的计算顺序：</span>\n                <div class=\"md\"><pre><code>#include &lt;stdio.h&gt;\nint main() {\n    int t = 3725;\n    printf(\"%d时%d分%d秒\\n\", t / 3600, t % 3600 / 60, t % 60);\n    return 0;\n}</code></pre></div>",
+     "options": [],
+     "answer": "输出 <code>1时2分5秒</code>。t % 3600 / 60 中 % 与 / 同级、按从左到右计算，即先算 (t % 3600)，再除以 60。",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>t = 3725 秒。<b>t / 3600 = 1</b>：取整份，1 小时；<b>t % 3600 = 125</b>：剩下 125 秒；<b>(t % 3600) / 60 = 125 / 60 = 2</b>：2 分钟（% 与 / 优先级相同，从左到右算）；<b>t % 60 = 5</b>：零头 5 秒。验算：3600 + 120 + 5 = 3725 ✓。好比<b>兑零钱：先数最大面额，再数小面额，最后数硬币</b>。/ 取整份、% 取零头，两招配合就能完成“单位换算”。</p>",
+     "kp": "📎 知识点：整数除法与取模 · 单位换算",
+     "number": "第 13 题"
     }
    ]
   },
   {
    "chapter": "第三章",
    "title": "分支与循环",
-   "hint": "本章知识清单：if-else 配对 · switch 与 break · for 循环次数 · break 与 continue。以下 2 选择 + 1 填空 + 2 程序阅读题覆盖全部知识点。",
+   "hint": "本章知识清单：if-else 配对 · switch 与 break · for 循环次数 · break 与 continue。以下 6 选择 + 3 填空 + 3 大题覆盖全部知识点。",
    "knowledgePoints": [
     "if-else配对",
     "switch-break",
@@ -457,7 +745,7 @@
     {
      "type": "填空题",
      "difficulty": "mid",
-     "number": "第 1 题",
+     "number": "第 3 题",
      "tags": [
       "switch-break"
      ],
@@ -470,7 +758,7 @@
     {
      "type": "应用题",
      "difficulty": "mid",
-     "number": "第 1 题",
+     "number": "第 4 题",
      "tags": [
       "程序阅读",
       "for循环"
@@ -484,7 +772,7 @@
     {
      "type": "应用题",
      "difficulty": "hard",
-     "number": "第 2 题",
+     "number": "第 5 题",
      "tags": [
       "程序阅读",
       "break-continue"
@@ -494,13 +782,125 @@
      "answer": "输出 <code>1 2</code>。",
      "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>逐轮推演：i=1 输出 1；i=2 输出 2；<b>i=3 遇到 continue——跳过本轮 printf</b>，直接 i++ 进下一轮；i=4 遇到 <b>break——立刻跳出整个循环</b>，不再执行任何轮次。故只输出 1 2。<b>continue 是“跳过这题”，break 是“交卷走人”。</b></p>",
      "kp": "📎 知识点：continue 跳过 · break 跳出"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "easy",
+     "tags": [
+      "for次数"
+     ],
+     "stem": "<span class=\"q-stem\"><code>for (i = 5; i &gt; 0; i--)</code> 的循环体执行次数是（　）。</span>",
+     "options": [
+      "A. 4 次",
+      "B. 5 次",
+      "C. 6 次",
+      "D. 无限次"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>i 依次取 5、4、3、2、1，共 5 个值，每值执行一次——5 次。倒着数也一样：<b>把 i 会取到的值一个个列出来数</b>最可靠。注意条件是 i &gt; 0：i 减到 0 时条件不成立，循环停止；若写成 i &gt;= 0 就会执行 6 次。</p>",
+     "kp": "📎 知识点：for 循环执行次数 · 递减循环",
+     "number": "第 6 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "if-else配对"
+     ],
+     "stem": "<span class=\"q-stem\">执行以下程序段，输出结果是（　）。<br><code>int s = 76; if (s &gt;= 80) printf(\"优\"); else if (s &gt;= 60) printf(\"及格\"); else printf(\"不及格\");</code></span>",
+     "options": [
+      "A. 优",
+      "B. 及格",
+      "C. 不及格",
+      "D. 优及格"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>else-if 链<b>从上往下依次检查，命中即停</b>：76 &gt;= 80 不成立，往下走；76 &gt;= 60 成立，输出“及格”，后面的分支不再看。好比<b>评奖先看一等条件，不够再看二等，够上就领奖离场</b>。注意边界：76 落在 [60, 80) 区间，只有 80 以上才输出“优”。</p>",
+     "kp": "📎 知识点：if-else 分支 · else-if 链",
+     "number": "第 7 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "switch-break"
+     ],
+     "stem": "<span class=\"q-stem\">执行以下程序段，输出结果是（　）。</span>\n                <div class=\"md\"><pre><code>switch (2) {\ncase 1: printf(\"一\");\ncase 2: printf(\"二\");\ncase 3: printf(\"三\"); break;\ncase 4: printf(\"四\");\n}</code></pre></div>",
+     "options": [
+      "A. 二",
+      "B. 二三",
+      "C. 二三四",
+      "D. 一二三四"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>switch(2) 从 case 2 进门，输出“二”；case 2 后面<b>没有 break，发生穿透</b>——继续执行 case 3 的语句，输出“三”；case 3 有 break，跳出 switch。所以输出“二三”。好比<b>按票入座后发现通往下一座的门没关（无 break），顺手把下一座也参观了，直到碰上关着的门（break）才停</b>。</p>",
+     "kp": "📎 知识点：switch-case 穿透与 break",
+     "number": "第 8 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "hard",
+     "tags": [
+      "break-continue"
+     ],
+     "stem": "<span class=\"q-stem\">执行以下程序段，输出结果是（　）。</span>\n                <div class=\"md\"><pre><code>int s = 0, i;\nfor (i = 1; i &lt;= 100; i++) {\n    if (i % 10 == 0) continue;\n    s += i;\n}\nprintf(\"%d\", s);</code></pre></div>",
+     "options": [
+      "A. 5050",
+      "B. 4500",
+      "C. 4950",
+      "D. 4555"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>continue 让<b>所有 10 的倍数（10,20,…,100）被跳过、不累加</b>：1~100 的总和是 5050，10 的倍数之和 10+20+…+100 = 550，5050 − 550 = 4500。验算：10×(1+2+…+10) = 10×55 = 550 ✓。好比<b>点名时每逢整十号请假（continue 跳过本轮），其余全勤</b>。错选 A 是忘了扣掉整十号；选 C 是把 continue 误当成 break（那会停在 i=10，总和只有 45）。</p>",
+     "kp": "📎 知识点：continue 跳过本轮 · 累加",
+     "number": "第 9 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "tags": [
+      "if-else配对"
+     ],
+     "stem": "<span class=\"q-stem\">执行以下程序段，输出结果是 <span class=\"blank\">X</span>（注意 else 的配对对象）。</span>\n                <div class=\"md\"><pre><code>int a = 1, b = 2;\nif (a &gt; 0)\n    if (b &gt; 0) printf(\"X\");\n    else printf(\"Y\");</code></pre></div>",
+     "options": [],
+     "answer": "X",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>else 遵循<b>“就近配对”</b>：它属于内层的 if (b &gt; 0)，不是外层的 if (a &gt; 0)。a=1 &gt; 0 成立，进入外层；b=2 &gt; 0 成立，执行 printf(\"X\")，输出 X。好比<b>借东西先找离自己最近的主人</b>。推演变式：若 b = −1，内层 if 不成立，走 else 输出 Y；若 a = −1，外层不成立，什么都不输出。</p>",
+     "kp": "📎 知识点：if-else 就近配对 · 嵌套分支",
+     "number": "第 10 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "tags": [
+      "for次数"
+     ],
+     "stem": "<span class=\"q-stem\"><code>for (i = 2; i &lt;= 10; i += 2)</code> 的循环体执行 <span class=\"blank\">5</span> 次。</span>",
+     "options": [],
+     "answer": "5",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>i 依次取 2、4、6、8、10，共 5 次；i 变成 12 时超出条件，循环停止。步长为 2 时的次数公式：次数 =（末 − 首）/ 步长 + 1 =（10−2）/2 + 1 = 5。数循环次数的笨办法反而最可靠：<b>把 i 的取值一个一个列出来</b>。</p>",
+     "kp": "📎 知识点：for 循环次数 · 步长",
+     "number": "第 11 题"
+    },
+    {
+     "type": "应用题",
+     "difficulty": "hard",
+     "tags": [
+      "程序阅读",
+      "for次数"
+     ],
+     "stem": "<span class=\"q-stem\">阅读程序，写出完整输出（注意每行的换行位置）：</span>\n                <div class=\"md\"><pre><code>#include &lt;stdio.h&gt;\nint main() {\n    int i, j;\n    for (i = 1; i &lt;= 3; i++) {\n        for (j = 1; j &lt;= i; j++) {\n            printf(\"*\");\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}</code></pre></div>",
+     "options": [],
+     "answer": "<div class=\"md\"><pre><code>*\n**\n***</code></pre></div>\n共三行，第 i 行有 i 个星号。",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>外层 i 管<b>第几行</b>（1~3 共 3 行），内层 j 管<b>本行打几个星号</b>（第 i 行打 i 个）：i=1 打 1 个 * 后换行；i=2 打 2 个 * 后换行；i=3 打 3 个 * 后换行。好比<b>包饺子：外层数“第几排”，内层数“这排放几个”</b>。星号总数 = 1+2+3 = 6。这是嵌套循环打印图形的通用套路：外层控行数，内层控每行内容。</p>",
+     "kp": "📎 知识点：嵌套 for 循环 · 外层行内层列",
+     "number": "第 12 题"
     }
    ]
   },
   {
    "chapter": "第四章",
    "title": "数组与字符串",
-   "hint": "本章知识清单：下标从 0 开始 · 二维数组 · 字符串结束符 '\\0'。以下 1 选择 + 1 填空 + 1 程序阅读题覆盖全部知识点。",
+   "hint": "本章知识清单：下标从 0 开始 · 二维数组 · 字符串结束符 '\\0'。以下 6 选择 + 3 填空 + 2 大题覆盖全部知识点。",
    "knowledgePoints": [
     "下标从0",
     "二维数组",
@@ -546,7 +946,7 @@
     {
      "type": "填空题",
      "difficulty": "mid",
-     "number": "第 1 题",
+     "number": "第 3 题",
      "tags": [
       "结束符"
      ],
@@ -559,7 +959,7 @@
     {
      "type": "应用题",
      "difficulty": "mid",
-     "number": "第 1 题",
+     "number": "第 4 题",
      "tags": [
       "程序阅读",
       "数组遍历"
@@ -569,13 +969,126 @@
      "answer": "输出 <code>150</code>。",
      "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>循环把 a[0]~a[4] 逐个加进 s：10+20+30+40+50 = 150。<b>这是“批量数据求和”的标准套路</b>：下标从 0 开始、循环条件写 i&lt;5（不是 i&lt;=5，否则越界读 a[5]）。经管类比：5 个门店销售额存入数组，循环累加得总销售额。</p>",
      "kp": "📎 知识点：数组遍历 · 下标边界"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "easy",
+     "tags": [
+      "下标从0"
+     ],
+     "stem": "<span class=\"q-stem\">定义 <code>int a[4] = {1, 2, 3, 4};</code> 后，表达式 <code>a[0] + a[3]</code> 的值是（　）。</span>",
+     "options": [
+      "A. 5",
+      "B. 6",
+      "C. 4",
+      "D. 7"
+     ],
+     "answer": "<b>A</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>下标从 0 开始：a[0] 是第 1 个元素 1，a[3] 是第 4 个元素 4，相加得 5。好比<b>队伍里“0 号位”站的是第一个人</b>——下标和“第几个”永远差 1，这是数组最经典的错位点，做题时先把下标翻译成“第几个”再取值。</p>",
+     "kp": "📎 知识点：数组下标从 0 开始",
+     "number": "第 5 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "下标从0",
+      "数组初始化"
+     ],
+     "stem": "<span class=\"q-stem\">执行 <code>int a[5] = {1, 2};</code> 后，a[3] 的值是（　）。</span>",
+     "options": [
+      "A. 0",
+      "B. 随机数",
+      "C. 1",
+      "D. 编译报错"
+     ],
+     "answer": "<b>A</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p><b>部分初始化时，没给值的元素自动补 0</b>：a[0]=1、a[1]=2、a[2]=a[3]=a[4]=0。好比<b>一排 5 个抽屉只往前面 2 个放了东西，后面的抽屉出厂时已被清空</b>。注意区别：只写 <code>int a[5];</code> 不初始化时，各元素里是残留的随机数，不是 0。</p>",
+     "kp": "📎 知识点：数组初始化 · 未赋值元素补 0",
+     "number": "第 6 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "结束符"
+     ],
+     "stem": "<span class=\"q-stem\">执行 <code>char s[10] = \"ok\";</code> 后，<code>strlen(s)</code> 的值是（　）。</span>",
+     "options": [
+      "A. 2",
+      "B. 10",
+      "C. 3",
+      "D. 9"
+     ],
+     "answer": "<b>A</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>strlen 统计的是<b>结束符 '\\0' 之前的字符个数</b>，不是数组容量：s 里实际放的是 'o'、'k'、'\\0'，长度为 2。好比<b>宴会厅有 10 个座位，今晚只坐了 2 位客人</b>——容量是 10，人数是 2，strlen 数的是人数。</p>",
+     "kp": "📎 知识点：strlen · 容量与长度的区别",
+     "number": "第 7 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "hard",
+     "tags": [
+      "二维数组"
+     ],
+     "stem": "<span class=\"q-stem\">阅读程序段，输出结果是（　）。</span>\n                <div class=\"md\"><pre><code>int s[2][3] = {{1, 2, 3}, {4, 5, 6}};\nint i, j, t = 0;\nfor (i = 0; i &lt; 2; i++)\n    for (j = 0; j &lt; 3; j++)\n        t += s[i][j];\nprintf(\"%d\", t);</code></pre></div>",
+     "options": [
+      "A. 6",
+      "B. 15",
+      "C. 21",
+      "D. 12"
+     ],
+     "answer": "<b>C</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>外层走 2 行、内层走 3 列，把 6 个元素逐格累加：1+2+3+4+5+6 = 21。好比<b>2 个门店 × 3 种商品的销量表，逐格相加得总销量</b>。边界别写错：行是 i &lt; 2、列是 j &lt; 3，多写一个等号就会越界访问 s[2][0] 或 s[0][3]。</p>",
+     "kp": "📎 知识点：二维数组遍历 · 双重循环求和",
+     "number": "第 8 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "tags": [
+      "下标从0"
+     ],
+     "stem": "<span class=\"q-stem\">定义 <code>int a[6] = {2, 4, 6, 8, 10, 12};</code>，则 <code>a[2] + a[5]</code> 的值是 <span class=\"blank\">18</span>。</span>",
+     "options": [],
+     "answer": "18",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>a[2] 是第 3 个元素 6，a[5] 是第 6 个元素 12，6 + 12 = 18。口算前先把下标换算成“第几个”：<b>第几个 = 下标 + 1</b>，好比<b>有些影院把第一排叫 0 排</b>——先对齐编号再取值，就不会错位。</p>",
+     "kp": "📎 知识点：数组下标 · 下标与序号的错位",
+     "number": "第 9 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "tags": [
+      "结束符"
+     ],
+     "stem": "<span class=\"q-stem\"><code>char str[8] = \"abc\";</code> 在内存中实际占用 <span class=\"blank\">4</span> 个格子（含结束符 '\\0'）。</span>",
+     "options": [],
+     "answer": "4",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>\"abc\" 存入后内存为 'a'、'b'、'c'、'\\0'，共 4 格——3 个可见字符 + 1 个结束标记，剩下 4 格空着但也属于这个数组。好比<b>3 个字的招牌挂上门楣，还得留一个“挂到头了”的钉子位</b>。由此推出：要存 n 个字符的字符串，数组至少开 n+1 格。</p>",
+     "kp": "📎 知识点：字符串结束符 '\\0' · 存储空间",
+     "number": "第 10 题"
+    },
+    {
+     "type": "应用题",
+     "difficulty": "hard",
+     "tags": [
+      "程序阅读",
+      "数组遍历"
+     ],
+     "stem": "<span class=\"q-stem\">阅读程序，写出输出结果，并用一句话说明循环的作用：</span>\n                <div class=\"md\"><pre><code>#include &lt;stdio.h&gt;\nint main() {\n    int a[5] = {23, 78, 45, 91, 56};\n    int i, m = a[0];\n    for (i = 1; i &lt; 5; i++) {\n        if (a[i] &gt; m) m = a[i];\n    }\n    printf(\"%d\\n\", m);\n    return 0;\n}</code></pre></div>",
+     "options": [],
+     "answer": "输出 <code>91</code>。循环的作用：遍历 a[1]~a[4]，遇到比当前最大值更大的元素就更新 m——这是“打擂台”找最大值的套路。",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>逐步推演“擂台赛”：m = a[0] = 23 先当擂主；78 &gt; 23，m 更新为 78；45 &lt; 78，跳过；91 &gt; 78，m 更新为 91；56 &lt; 91，跳过。循环结束时擂主 m = 91，即最大值，输出 91。好比<b>5 个门店比销售额，赢的留在台上、输的被换下</b>。找最小值只需把 &gt; 改成 &lt;；这个“打擂台”框架还能顺手记录最大值的下标（m = a[i] 时记 imax = i）。</p>",
+     "kp": "📎 知识点：数组遍历 · 打擂台找最值",
+     "number": "第 11 题"
     }
    ]
   },
   {
    "chapter": "第五章",
    "title": "函数",
-   "hint": "本章知识清单：函数定义与调用 · 值传递 · 递归。以下 1 选择 + 1 填空 + 1 程序阅读题覆盖全部知识点。",
+   "hint": "本章知识清单：函数定义与调用 · 值传递 · 递归。以下 5 选择 + 3 填空 + 2 大题覆盖全部知识点。",
    "knowledgePoints": [
     "函数调用",
     "值传递",
@@ -603,7 +1116,7 @@
     {
      "type": "填空题",
      "difficulty": "mid",
-     "number": "第 1 题",
+     "number": "第 2 题",
      "tags": [
       "递归"
      ],
@@ -616,7 +1129,7 @@
     {
      "type": "应用题",
      "difficulty": "mid",
-     "number": "第 1 题",
+     "number": "第 3 题",
      "tags": [
       "程序阅读",
       "函数调用"
@@ -626,13 +1139,125 @@
      "answer": "输出 <code>7</code>。",
      "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>调用 max(3,7)：实参 3、7 交给形参 x=3、y=7；判断 3&gt;7 为假，return y=7；主程序拿到 7 输出。<b>函数像一台机器：进料（3,7）、加工（比大小）、出货（7）。</b></p>",
      "kp": "📎 知识点：函数的定义与调用"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "easy",
+     "tags": [
+      "函数调用"
+     ],
+     "stem": "<span class=\"q-stem\">定义函数 <code>int cube(int n) { return n * n * n; }</code> 时，括号里的 n 称为（　）。</span>",
+     "options": [
+      "A. 实参",
+      "B. 形参",
+      "C. 全局变量",
+      "D. 返回值"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p><b>定义处的 n 是形参（形式参数）</b>——一个“占位的抽屉”，等调用时才装进真正的数；调用处 cube(3) 里的 3 是实参（实际参数）。好比<b>合同模板上印着“甲方：____”（形参），正式签约时填进具体公司名（实参）</b>。</p>",
+     "kp": "📎 知识点：形参与实参",
+     "number": "第 4 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "函数调用"
+     ],
+     "stem": "<span class=\"q-stem\">下列函数定义中，<b>正确</b>的是（　）。</span>",
+     "options": [
+      "A. <code>int add(int x, y) { return x + y; }</code>",
+      "B. <code>int add(int x, int y) { return x + y; }</code>",
+      "C. <code>int add(x, y) { return x + y; }</code>",
+      "D. <code>int add(int x, int y);</code>（无函数体）"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>每个形参都要<b>单独写类型</b>：int x, y 不合法，必须写成 int x, int y，故 A、C 错。D 只写了函数头加分号，那是<b>函数声明（原型）</b>而不是定义——定义必须有函数体 { }。好比<b>介绍机器要写清每个进料口的规格</b>，不能说“进料口一：标准件，进料口二：随便”。</p>",
+     "kp": "📎 知识点：函数定义 · 形参声明",
+     "number": "第 5 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "函数调用"
+     ],
+     "stem": "<span class=\"q-stem\">已知 <code>int f(int x) { return x * 10 + 1; }</code>，则 <code>f(3) + f(4)</code> 的值是（　）。</span>",
+     "options": [
+      "A. 8",
+      "B. 71",
+      "C. 72",
+      "D. 73"
+     ],
+     "answer": "<b>C</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>f(3) = 3×10+1 = 31，f(4) = 4×10+1 = 41，31 + 41 = 72。函数调用就当“套公式”：<b>把实参代进函数体，算出 return 的值，返回值直接参与外层运算</b>。好比<b>两台同型号机器各加工一件半成品，再把两件成品合在一起</b>。</p>",
+     "kp": "📎 知识点：函数调用 · 返回值参与运算",
+     "number": "第 6 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "hard",
+     "tags": [
+      "递归"
+     ],
+     "stem": "<span class=\"q-stem\">阅读程序段，输出结果是（　）。</span>\n                <div class=\"md\"><pre><code>int m(int x) {\n    if (x &lt;= 1) return 1;\n    return x + m(x - 1);\n}\nint main() {\n    printf(\"%d\", m(4));\n    return 0;\n}</code></pre></div>",
+     "options": [
+      "A. 4",
+      "B. 7",
+      "C. 10",
+      "D. 24"
+     ],
+     "answer": "<b>C</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>层层展开：m(4) = 4 + m(3) = 4 + 3 + m(2) = 4 + 3 + 2 + m(1)；m(1) 触发出口（x &lt;= 1）返回 1，合计 4+3+2+1 = 10。这是<b>递归求 1+2+…+n</b>：好比<b>剥洋葱剥到芯（出口），再把各层从里往外加回来</b>。错选 D 是把它当成阶乘连乘 4×3×2×1——注意函数体里是加号不是乘号。</p>",
+     "kp": "📎 知识点：递归调用 · 递推展开",
+     "number": "第 7 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "tags": [
+      "函数调用"
+     ],
+     "stem": "<span class=\"q-stem\">已知 <code>int sqr(int n) { return n * n; }</code>，则 <code>sqr(5) + sqr(2)</code> 的值是 <span class=\"blank\">29</span>。</span>",
+     "options": [],
+     "answer": "29",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>sqr(5) = 25，sqr(2) = 4，25 + 4 = 29。两个调用各自“进机器加工”，再把两件成品相加——<b>函数调用的返回值可以像普通数字一样参与表达式运算</b>。</p>",
+     "kp": "📎 知识点：函数调用 · 返回值",
+     "number": "第 8 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "tags": [
+      "递归"
+     ],
+     "stem": "<span class=\"q-stem\">已知递归关系 f(n) = f(n-1) + 2 且出口 f(1) = 1，则 f(4) = <span class=\"blank\">7</span>。</span>",
+     "options": [],
+     "answer": "7",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>从出口顺推：f(2) = f(1)+2 = 3；f(3) = 3+2 = 5；f(4) = 5+2 = 7。递归推算两步法：<b>先找到出口，再从出口一层层往外推</b>。好比<b>排队报数：第 1 个人报 1，后面每个人比前一个多报 2</b>。</p>",
+     "kp": "📎 知识点：递归推算 · 边界条件",
+     "number": "第 9 题"
+    },
+    {
+     "type": "应用题",
+     "difficulty": "hard",
+     "tags": [
+      "编程",
+      "函数调用"
+     ],
+     "stem": "<span class=\"q-stem\">编程题：编写函数 <code>double avg(int a, int b, int c)</code>，返回三个整数的平均值；在 main 中调用它计算 1、2、4 的平均值并输出，保留两位小数。</span>",
+     "options": [],
+     "answer": "参考代码：\n                <div class=\"md\"><pre><code>#include &lt;stdio.h&gt;\ndouble avg(int a, int b, int c) {\n    return (a + b + c) / 3.0;\n}\nint main() {\n    printf(\"%.2f\\n\", avg(1, 2, 4));\n    return 0;\n}</code></pre></div>\n运行输出：<code>2.33</code>。",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p><b>两个关键点：</b>① 函数体里必须除以 <b>3.0</b> 而不是 3——(1+2+4)=7，7/3 是整数除法得 2，返回值就只能输出 2.00；写 /3.0 才得 2.333…。② printf 用 <b>%.2f</b> 保留两位小数，输出 2.33。好比<b>三人拼账：总价先精确均分（/3.0），结账时再四舍五入到分（%.2f）</b>——顺序不能反。</p>",
+     "kp": "📎 知识点：函数编程 · 整数除法陷阱 · 格式化输出",
+     "number": "第 10 题"
     }
    ]
   },
   {
    "chapter": "第六章",
    "title": "指针与文件初步",
-   "hint": "本章知识清单：指针（&amp; 与 *）· 文件操作三步曲。以下 1 选择 + 1 填空 + 1 简答题覆盖全部知识点。",
+   "hint": "本章知识清单：指针（&amp; 与 *）· 文件操作三步曲。以下 5 选择 + 3 填空 + 2 大题覆盖全部知识点。",
    "knowledgePoints": [
     "指针",
     "文件操作"
@@ -659,7 +1284,7 @@
     {
      "type": "填空题",
      "difficulty": "mid",
-     "number": "第 1 题",
+     "number": "第 2 题",
      "tags": [
       "文件操作"
      ],
@@ -672,7 +1297,7 @@
     {
      "type": "简答题",
      "difficulty": "hard",
-     "number": "第 1 题",
+     "number": "第 3 题",
      "tags": [
       "指针",
       "值传递"
@@ -682,6 +1307,118 @@
      "answer": "值传递函数改的只是实参的复印件；传指针时函数拿到主程序变量的地址，用 *p 直接操作“原件”，故能真正交换。",
      "explain": "<span class=\"ans-label\">详细解析</span>\n                <p><b>原理：</b>值传递把 a、b 复制进函数形参，函数里交换的是复印件——主程序的 a、b 原封不动。<b>传指针：</b>调用 swap(&amp;a, &amp;b) 把 a、b 的<b>地址</b>交给函数；函数内 int t = *p; *p = *q; *q = t; 通过地址直接改写主程序的内存。<b>类比：值传递是把合同复印给对方涂改，传指针是直接拿到了合同原件的钥匙。</b></p>",
      "kp": "📎 知识点：指针与值传递的关系"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "easy",
+     "tags": [
+      "指针"
+     ],
+     "stem": "<span class=\"q-stem\">语句 <code>double *pd;</code> 定义的是一个（　）。</span>",
+     "options": [
+      "A. double 型普通变量",
+      "B. 指向 double 型数据的指针变量",
+      "C. double 型数组",
+      "D. 返回 double 的函数"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>类型后带 * 定义的是<b>指针变量</b>：pd 里将来放的是某个 double 变量的<b>地址</b>，不是数本身。用法：<code>double d = 3.5; pd = &amp;d;</code> 之后 *pd 就是 d 的值 3.5。好比<b>pd 是一张写着门牌号的纸条，指向一间存放 double 的房间</b>。</p>",
+     "kp": "📎 知识点：指针变量定义",
+     "number": "第 4 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "指针"
+     ],
+     "stem": "<span class=\"q-stem\">阅读程序段，输出结果是（　）。</span>\n                <div class=\"md\"><pre><code>int a = 3, b = 9;\nint *p = &amp;a;\n*p = 7;\nprintf(\"%d\", a);</code></pre></div>",
+     "options": [
+      "A. 3",
+      "B. 7",
+      "C. 9",
+      "D. 程序出错"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>p 指向 a（p 里存着 a 的地址），所以 <b>*p 就是 a 的“别名”</b>：*p = 7 直接把 a 房间里的值改成 7，输出 a 即 7。变量 b 全程没被碰到，仍是 9 但没输出。好比<b>按门牌号进屋把旧家具换成新的</b>——房间没变，东西换了。</p>",
+     "kp": "📎 知识点：指针解引用 · 通过指针改值",
+     "number": "第 5 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "文件操作"
+     ],
+     "stem": "<span class=\"q-stem\"><code>fopen(\"sales.txt\", \"r\");</code> 中 \"r\" 的含义是（　）。</span>",
+     "options": [
+      "A. 以只读方式打开，文件必须已存在",
+      "B. 以写入方式打开，原内容会被清空",
+      "C. 以追加方式打开，从文件末尾接着写",
+      "D. 以二进制方式读写"
+     ],
+     "answer": "<b>A</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>打开模式三兄弟：<b>\"r\"（read）只读</b>，文件不存在则打开失败、返回 NULL；<b>\"w\"（write）只写</b>，新建文件或清空原内容后重写；<b>\"a\"（append）追加</b>，从末尾接着写、不碰旧内容。好比<b>进档案室的三种门禁：r 只准看，w 领一本空白卷宗重写，a 只准在卷宗后面贴新页</b>。稳妥写法：<code>if ((fp = fopen(\"sales.txt\", \"r\")) == NULL) { printf(\"文件不存在\"); return 1; }</code></p>",
+     "kp": "📎 知识点：文件打开模式 r / w / a",
+     "number": "第 6 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "hard",
+     "tags": [
+      "指针"
+     ],
+     "stem": "<span class=\"q-stem\">阅读程序段，输出结果是（　）。</span>\n                <div class=\"md\"><pre><code>int a[3] = {10, 20, 30};\nint *p = a;\nprintf(\"%d\", *(p + 2));</code></pre></div>",
+     "options": [
+      "A. 10",
+      "B. 20",
+      "C. 30",
+      "D. 22"
+     ],
+     "answer": "<b>C</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p><b>数组名 a 就是首元素的地址</b>，p = a 后 p 指向 a[0]；<b>p + 2 不是地址数值加 2，而是“跨过 2 个 int”指向 a[2]</b>，*(p+2) 即 a[2] = 30。好比<b>从 1 号房间往前走 2 间到 3 号房间</b>——步子大小由元素类型决定（int 每步 4 字节）。这也说明 *(p+i) 与 a[i] 完全等价。</p>",
+     "kp": "📎 知识点：指针与数组 · 指针加减",
+     "number": "第 7 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "tags": [
+      "指针"
+     ],
+     "stem": "<span class=\"q-stem\">执行 <code>int a = 5; int *p = &amp;a;</code> 后，表达式 <code>*p + 1</code> 的值是 <span class=\"blank\">6</span>。</span>",
+     "options": [],
+     "answer": "6",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>*p 取出 a 房间里的值 5，加 1 得 6。注意 <b>*p + 1 只是“取出再加”</b>，不会改动 a；真要给 a 加 1，得写 (*p)++ 或 *p = *p + 1。好比<b>照着门牌号看了一眼房间里的数，抄在手上加 1</b>——房间里的东西没动。</p>",
+     "kp": "📎 知识点：指针解引用 · 表达式求值",
+     "number": "第 8 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "tags": [
+      "文件操作"
+     ],
+     "stem": "<span class=\"q-stem\">文件读写结束后，应调用 <span class=\"blank\">fclose</span> 关闭文件，把缓冲区数据写回并释放资源。</span>",
+     "options": [],
+     "answer": "fclose",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>fopen 打开的文件像<b>从仓库借来的一条通道</b>：用完必须 fclose“关门归还”，否则缓冲区里还没落盘的数据可能丢失，文件句柄也会泄漏。三步曲完整记法：<b>fopen 打开 → fscanf / fprintf 读写 → fclose 关闭</b>。</p>",
+     "kp": "📎 知识点：fclose 关闭文件 · 文件操作三步曲",
+     "number": "第 9 题"
+    },
+    {
+     "type": "应用题",
+     "difficulty": "hard",
+     "tags": [
+      "编程",
+      "指针"
+     ],
+     "stem": "<span class=\"q-stem\">编程题：编写函数 <code>void swap(int *p, int *q)</code>，通过指针交换两个变量的值；在 main 中把 x=3、y=8 交换后输出。</span>",
+     "options": [],
+     "answer": "参考代码：\n                <div class=\"md\"><pre><code>#include &lt;stdio.h&gt;\nvoid swap(int *p, int *q) {\n    int t;\n    t = *p;\n    *p = *q;\n    *q = t;\n}\nint main() {\n    int x = 3, y = 8;\n    swap(&amp;x, &amp;y);\n    printf(\"x=%d, y=%d\\n\", x, y);\n    return 0;\n}</code></pre></div>\n运行输出：<code>x=8, y=3</code>。",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>换货三步：t = *p（先把 x 的值寄存）；*p = *q（把 y 的值搬进 x 房间）；*q = t（把寄存的值搬进 y 房间）。<b>关键是传地址</b>：swap(&amp;x, &amp;y) 交出的是“门牌号”，函数才能直接改写主程序的“原件”；若只传 x、y（值传递），交换的只是复印件，main 里纹丝不动。好比<b>凭钥匙进门换家具，而不是对着照片比划</b>。</p>",
+     "kp": "📎 知识点：指针作参数 · 交换两数",
+     "number": "第 10 题"
     }
    ]
   }
