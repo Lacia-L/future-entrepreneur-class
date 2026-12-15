@@ -12623,5 +12623,329 @@ DATA.push({
   }
 })();
 </script>
+<style id="ai-style">
+/* ===== 小助教 ===== */
+.ask-btn{display:inline-flex;align-items:center;gap:6px;margin:10px 0 2px;padding:6px 12px;border:1px solid #d8d1bf;border-radius:999px;background:#fffdf8;font-size:12.5px;color:#4c5158;cursor:pointer;transition:.15s}
+.ask-btn:hover{border-color:#2f6b5f;color:#2f6b5f;background:#f4f8f6}
+.q .ask-btn{margin-top:10px}
+#aiFab{position:fixed;right:18px;bottom:18px;z-index:120;width:58px;height:58px;border-radius:50%;background:#2f6b5f;color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px -12px rgba(47,107,95,.95);border:none;cursor:pointer}
+#aiFab .dot{position:absolute;top:6px;right:7px;width:9px;height:9px;border-radius:50%;background:#f0b429}
+#aiPanel{position:fixed;right:18px;bottom:88px;z-index:121;width:min(430px,calc(100vw - 24px));max-height:min(74vh,760px);display:none;flex-direction:column;background:#fffdf8;border:1px solid #e4ddcf;border-radius:16px;box-shadow:0 26px 64px -34px rgba(40,35,20,.6);overflow:hidden}
+#aiPanel.on{display:flex}
+#aiPanel header{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #ece6da;background:#f8f4ec}
+#aiPanel header b{font-size:14px;color:#22262c}
+#aiPanel header .who{font-size:11.5px;color:#8a8579}
+#aiPanel header .sp{flex:1}
+#aiPanel header button{padding:4px 8px;border-radius:8px;color:#8a8579;font-size:12px;border:1px solid transparent}
+#aiPanel header button:hover{border-color:#e4ddcf;color:#2f6b5f}
+#aiLog{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.7}
+.ai-msg{max-width:92%;padding:9px 12px;border-radius:12px;white-space:normal;word-break:break-word}
+.ai-msg.me{align-self:flex-end;background:#2f6b5f;color:#fff;border-bottom-right-radius:4px}
+.ai-msg.bot{align-self:flex-start;background:#f6f2e8;border:1px solid #ece6da;border-bottom-left-radius:4px}
+.ai-msg.bot h4{margin:6px 0 4px;font-size:13.5px;color:#2f6b5f}
+.ai-msg.bot p{margin:4px 0}
+.ai-msg.bot ol,.ai-msg.bot ul{margin:4px 0 4px 18px;padding:0}
+.ai-msg.bot code{background:#eae3d4;padding:1px 4px;border-radius:4px;font-size:12.5px}
+.ai-msg.bot b{color:#22262c}
+.ai-typing{display:inline-block;width:6px;height:14px;background:#2f6b5f;vertical-align:-2px;animation:aibl 1s steps(2) infinite}
+@keyframes aibl{50%{opacity:0}}
+#aiCtx{display:none;gap:6px;align-items:center;padding:8px 12px;border-top:1px solid #ece6da;background:#fbf8f1;font-size:12px;color:#8a8579}
+#aiCtx.on{display:flex}
+#aiCtx span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#aiCtx button{font-size:11.5px;color:#b3413a}
+#aiInRow{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #ece6da;background:#fffdf8;align-items:flex-end}
+#aiIn{flex:1;resize:none;height:44px;max-height:120px;padding:9px 10px;border:1px solid #ddd5c4;border-radius:10px;background:#fff;font-size:14px;line-height:1.5;outline:none}
+#aiIn:focus{border-color:#2f6b5f}
+#aiSend{padding:0 16px;height:44px;border-radius:10px;background:#2f6b5f;color:#fff;font-size:14px}
+#aiSend[disabled]{opacity:.5}
+#aiKeyRow{display:none;gap:8px;padding:0 12px 10px;background:#fffdf8}
+#aiKeyRow.on{display:flex}
+#aiKeyRow input{flex:1;padding:7px 9px;border:1px solid #ddd5c4;border-radius:8px;font-size:12.5px}
+@media(max-width:560px){#aiPanel{right:8px;left:8px;width:auto;bottom:80px;max-height:78vh}#aiFab{right:12px;bottom:12px}}
+</style>
+<button id="aiFab" title="小助教">💬<i class="dot"></i></button>
+<div id="aiPanel" role="dialog" aria-label="小助教">
+  <header>
+    <b>小助教</b><span class="who">按老师板书规范讲</span><span class="sp"></span>
+    <button id="aiKeyBtn" title="更换 Key">Key</button>
+    <button id="aiClear" title="清空对话">清空</button>
+    <button id="aiClose" title="收起">×</button>
+  </header>
+  <div id="aiLog"></div>
+  <div id="aiCtx"><span id="aiCtxTxt"></span><button id="aiCtxDrop">不用这段上下文</button></div>
+  <div id="aiInRow">
+    <textarea id="aiIn" placeholder="问点什么：这题为什么选X？帮我做个背诵提纲…"></textarea>
+    <button id="aiSend">发送</button>
+  </div>
+  <div id="aiKeyRow"><input id="aiKeyInput" type="password" placeholder="贴一个新的 DeepSeek Key（只存本机，覆盖内置的）"><button id="aiKeySave">保存</button></div>
+</div>
+<script>
+(function(){
+  var DEFAULT_KEY = "sk-c1946969f1c94ae2935db78c98d99c64";
+  var API = "https://api.deepseek.com/chat/completions";
+  var SYS = [
+    "你是杭州电子科技大学卓越学院未来企业家班（经管类）的助教，学生刘畅正在复习《公共关系学》《财务管理》《市场营销学》《企业战略管理》《人力资源管理》《Python》《概率论》等课程，考试题型以名词解释、问答（简答）、案例分析为主。",
+    "回答要求：",
+    "1. 简体中文，先给一句话结论，再分点展开，不要客套。",
+    "2. 名词解释：定义 + 要素/特征 + 作用，三句话能直接抄上卷面。",
+    "3. 简答：总述一句 + 分条 3—6 点 + 每点一句解释或例子。",
+    "4. 案例：先定理论框架，再对照材料找做法，再给正确做法，最后收尾。",
+    "5. 学生只要求解释概念时，用「书面表述 + 说人话 + 一个例子」三段讲。",
+    "6. 公式用纯文本符号（如 x1、σj），不要用 LaTeX 反斜杠命令。",
+    "7. 全文控制在 600 字以内；不确定的内容直说不确定，不要编。",
+    "输出用简单 Markdown：小标题用「### 」，条目用「- 」或「1. 」。"
+  ].join("\n");
+
+  var $ = function(id){ return document.getElementById(id); };
+  var panel = $("aiPanel"), log = $("aiLog"), input = $("aiIn"), sendBtn = $("aiSend");
+  var ctxBar = $("aiCtx"), ctxTxt = $("aiCtxTxt");
+  var ctxText = "", history = [], busy = false;
+
+  function getKey(){
+    try { return localStorage.getItem("ai_key_override") || DEFAULT_KEY; } catch(e){ return DEFAULT_KEY; }
+  }
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+
+  function md(src){
+    var lines = String(src || "").split(/\r?\n/), out = [], inList = false;
+    for(var i=0;i<lines.length;i++){
+      var L = lines[i];
+      var t = L.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+               .replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>")
+               .replace(/`([^`]+)`/g,"<code>$1</code>");
+      if(/^\s*#{2,4}\s+/.test(t)){
+        if(inList){ out.push("</ul>"); inList=false; }
+        out.push("<h4>" + t.replace(/^\s*#{2,4}\s+/,"") + "</h4>");
+      } else if(/^\s*[-*]\s+/.test(t)){
+        if(!inList){ out.push("<ul>"); inList=true; }
+        out.push("<li>" + t.replace(/^\s*[-*]\s+/,"") + "</li>");
+      } else if(/^\s*\d+[.、]\s+/.test(t)){
+        if(!inList){ out.push("<ul>"); inList=true; }
+        out.push("<li>" + t.replace(/^\s*\d+[.、]\s+/,"") + "</li>");
+      } else if(!t.trim()){
+        if(inList){ out.push("</ul>"); inList=false; }
+      } else {
+        if(inList){ out.push("</ul>"); inList=false; }
+        out.push("<p>" + t + "</p>");
+      }
+    }
+    if(inList) out.push("</ul>");
+    return out.join("");
+  }
+
+  function bubble(role, html){
+    var d = document.createElement("div");
+    d.className = "ai-msg " + (role === "me" ? "me" : "bot");
+    d.innerHTML = html;
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+    return d;
+  }
+
+  function open(){
+    panel.classList.add("on");
+    setTimeout(function(){ input.focus(); }, 60);
+  }
+
+  function setCtx(txt){
+    ctxText = txt || "";
+    if(ctxText){
+      ctxTxt.textContent = "上下文：" + ctxText.replace(/\s+/g," ").slice(0,60) + (ctxText.length > 60 ? "…" : "");
+      ctxBar.classList.add("on");
+    } else {
+      ctxBar.classList.remove("on");
+    }
+  }
+
+  function collectPoint(el){
+    var course = (document.querySelector(".hero h1") || {}).textContent || "";
+    var ch = el.closest(".chapter");
+    var chTitle = ch ? ((ch.querySelector(".ch-title h2") || {}).textContent || "") : "";
+    var title = ((el.querySelector("h3") || {}).textContent || "").trim();
+    var parts = [];
+    el.querySelectorAll(".blk").forEach(function(b){
+      var lab = ((b.querySelector(".lab") || {}).textContent || "").trim();
+      var tx = ((b.querySelector(".tx") || {}).textContent || "").trim();
+      if(tx) parts.push(lab + "：" + tx);
+    });
+    return { label: title, text: "课程：" + course + "\n章节：" + chTitle + "\n知识点：" + title + "\n" + parts.join("\n").slice(0, 2200) };
+  }
+
+  function collectQ(el){
+    var course = (document.querySelector(".hero h1") || {}).textContent || "";
+    var ch = el.closest(".chapter");
+    var chTitle = ch ? ((ch.querySelector(".ch-title h2") || {}).textContent || "") : "";
+    var qt = ((el.querySelector(".q-text") || {}).textContent || "").trim();
+    var opts = [];
+    el.querySelectorAll(".opt").forEach(function(b){ opts.push(b.textContent.trim()); });
+    var ans = ((el.querySelector(".ans") || {}).textContent || "").trim();
+    var ex = ((el.querySelector(".explain") || {}).textContent || "").trim();
+    var label = qt.slice(0, 40);
+    var text = "课程：" + course + "\n章节：" + chTitle + "\n题目：" + qt;
+    if(opts.length) text += "\n选项：" + opts.join(" | ");
+    if(ans) text += "\n参考答案：" + ans;
+    if(ex) text += "\n站内解析：" + ex;
+    return { label: label, text: text.slice(0, 2600) };
+  }
+
+  function decorate(){
+    var root = $("content");
+    if(!root) return;
+    root.querySelectorAll(".pt").forEach(function(el){
+      if(el.querySelector(".ask-btn")) return;
+      var b = document.createElement("button");
+      b.className = "ask-btn"; b.type = "button"; b.textContent = "💬 让助教讲讲这个知识点";
+      el.appendChild(b);
+    });
+    root.querySelectorAll(".q").forEach(function(el){
+      if(el.querySelector(".ask-btn")) return;
+      var b = document.createElement("button");
+      b.className = "ask-btn"; b.type = "button"; b.textContent = "💬 这题没懂，问助教";
+      el.appendChild(b);
+    });
+  }
+
+  document.addEventListener("click", function(e){
+    var btn = e.target.closest && e.target.closest(".ask-btn");
+    if(!btn) return;
+    var pt = btn.closest(".pt");
+    var q = btn.closest(".q");
+    var info = pt ? collectPoint(pt) : (q ? collectQ(q) : null);
+    if(!info) return;
+    open();
+    setCtx(info.text);
+    ask(pt ? "这个知识点帮我讲清楚：书面怎么写、人话怎么理解、考试会怎么问。" : "这道题我没看懂，帮我拆开讲讲：考点是什么、为什么选它、其他选项错在哪。", info.text);
+  });
+
+  function ask(text, ctx){
+    if(busy || !text.trim()) return;
+    busy = true; sendBtn.disabled = true;
+    var full = ctx ? (ctx + "\n\n学生问题：" + text) : text;
+    history.push({ role: "user", content: full });
+    if(history.length > 8) history = history.slice(-8);
+    bubble("me", esc(text));
+    var box = bubble("bot", '<span class="ai-typing"></span>');
+    var acc = "";
+
+    var payload = {
+      model: "deepseek-chat",
+      temperature: 0.3,
+      stream: true,
+      messages: [{ role: "system", content: SYS }].concat(history)
+    };
+
+    fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + getKey() },
+      body: JSON.stringify(payload)
+    }).then(function(resp){
+      if(!resp.ok){
+        return resp.text().then(function(t){
+          var msg = t;
+          try { msg = JSON.parse(t).error.message; } catch(e2){}
+          throw new Error("接口返回 " + resp.status + "：" + String(msg).slice(0, 160));
+        });
+      }
+      if(!resp.body || !resp.body.getReader) throw new Error("NOSTREAM");
+      var reader = resp.body.getReader(), dec = new TextDecoder(), buf = "";
+      function pump(){
+        return reader.read().then(function(r){
+          if(r.done){
+            finish();
+            return;
+          }
+          buf += dec.decode(r.value, { stream: true });
+          var idx;
+          while((idx = buf.indexOf("\n")) >= 0){
+            var line = buf.slice(0, idx).trim();
+            buf = buf.slice(idx + 1);
+            if(line.indexOf("data:") !== 0) continue;
+            var data = line.slice(5).trim();
+            if(!data || data === "[DONE]") continue;
+            try {
+              var j = JSON.parse(data);
+              var d = j.choices && j.choices[0] && j.choices[0].delta && j.choices[0].delta.content;
+              if(d){
+                acc += d;
+                box.innerHTML = md(acc) + '<span class="ai-typing"></span>';
+                log.scrollTop = log.scrollHeight;
+              }
+            } catch(e3){}
+          }
+          return pump();
+        });
+      }
+      return pump();
+    }).catch(function(err){
+      if(err && err.message === "NOSTREAM"){
+        return fetch(API, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + getKey() },
+          body: JSON.stringify({ model: "deepseek-chat", temperature: 0.3, messages: [{ role: "system", content: SYS }].concat(history) })
+        }).then(function(r){ return r.json(); }).then(function(d){
+          var c = d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
+          if(!c) throw new Error((d.error && d.error.message) || "模型没有返回内容");
+          acc = c;
+          finish();
+        });
+      }
+      throw err;
+    }).catch(function(err){
+      busy = false; sendBtn.disabled = false;
+      box.className = "ai-msg bot";
+      box.innerHTML = "<p><b>没成功：</b>" + esc(err.message || err) + "</p><p>如果是 401/402，点右上角「Key」换一个有效 Key；如果是网络错误，稍后再试一次。</p>";
+    });
+
+    function finish(){
+      busy = false; sendBtn.disabled = false;
+      box.innerHTML = md(acc || "（没收到内容，再发一次试试）");
+      log.scrollTop = log.scrollHeight;
+      history.push({ role: "assistant", content: acc });
+    }
+  }
+
+  sendBtn.addEventListener("click", function(){
+    var t = input.value.trim();
+    if(!t) return;
+    input.value = "";
+    ask(t, ctxText);
+  });
+  input.addEventListener("keydown", function(e){
+    if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); sendBtn.click(); }
+  });
+  $("aiFab").addEventListener("click", function(){
+    panel.classList.toggle("on");
+    if(panel.classList.contains("on")) input.focus();
+  });
+  $("aiClose").addEventListener("click", function(){ panel.classList.remove("on"); });
+  $("aiClear").addEventListener("click", function(){
+    log.innerHTML = ""; history = []; setCtx("");
+    bubble("bot", "<p>清空啦。想问哪门课、哪道题，直接说。</p>");
+  });
+  $("aiCtxDrop").addEventListener("click", function(){ setCtx(""); });
+  $("aiKeyBtn").addEventListener("click", function(){ $("aiKeyRow").classList.toggle("on"); });
+  $("aiKeySave").addEventListener("click", function(){
+    var v = $("aiKeyInput").value.trim();
+    if(!v) return;
+    try { localStorage.setItem("ai_key_override", v); } catch(e){}
+    $("aiKeyInput").value = "";
+    $("aiKeyRow").classList.remove("on");
+    bubble("bot", "<p>Key 已保存在这台设备。</p>");
+  });
+
+  // 首屏提示
+  bubble("bot", "<p>我是这门课的小助教。<br>点每个知识点或题目下面的「💬 让助教讲讲」，我就按老师的答题套路给你拆；也可以直接打字问。</p>");
+
+  var contentEl = $("content");
+  if(contentEl){
+    decorate();
+    new MutationObserver(function(){ decorate(); }).observe(contentEl, { childList: true, subtree: true });
+  }
+})();
+</script>
+
 </body>
 </html>
