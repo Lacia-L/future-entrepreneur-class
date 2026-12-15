@@ -7,7 +7,7 @@
   'use strict';
 
   var SLUG = new URLSearchParams(location.search).get('course') || '';
-  var BUILD_TAG = '20261214b';
+  var BUILD_TAG = '20261215a';
   function withV(u) { return u + (u.indexOf('?') >= 0 ? '&' : '?') + 'v=' + BUILD_TAG; }
   var META = (window.STUDY_INDEX || {})[SLUG];
   var PACK = null;
