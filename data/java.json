@@ -53,75 +53,138 @@
  "modules": [
   {
    "index": "一",
-   "title": "Java 语言入门与基础语法",
-   "sub": "装 JDK、写第一个 main：认识开发环境、基本数据类型与流程控制。",
+   "title": "Java 语言概述",
+   "sub": "从 Java 的出身讲到第一个程序跑起来：它凭什么「一次编译，到处运行」。",
    "sections": [
     {
-     "h4": "1. 第一个 Java 程序",
-     "body": "<div class=\"md\"><pre><code>public class HelloWorld {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, World!\");\n    }\n}</code></pre></div>"
+     "h4": "1. Java 的发展史",
+     "body": "<p>1991 年 Sun 公司的 Green 项目启动，詹姆斯·高斯林（James Gosling）团队为机顶盒设计的语言 Oak，因商标问题于 1995 年更名 <b>Java</b> 正式发布，1996 年推出 JDK 1.0。2010 年甲骨文（Oracle）收购 Sun，Java 由 Oracle 维护至今，主流的长期支持版本有 JDK 8、11、17 等。</p>\n<p>Java 按应用分为三大平台：<b>Java SE（标准版，本课程内容）</b>、Java EE（企业级 Web 开发）、Java ME（嵌入式微型版）。</p>"
     },
     {
-     "h4": "2. 基本数据类型与流程控制",
-     "body": "Java 有 8 种基本数据类型（byte/short/int/long/float/double/char/boolean）；变量先声明类型再赋值；if-else、switch、for/while 与 C 语言类似，每条语句以分号结尾。"
+     "h4": "2. Java 语言的特点",
+     "body": "<b>面向对象</b>：用类与对象组织代码，贴近人类思维方式；<b>跨平台性</b>：源程序编译成与平台无关的字节码（.class），由各平台自带的 JVM 执行——「一次编译，到处运行」；<b>健壮性与安全性</b>：强类型检查、自动垃圾回收（GC）、取消指针运算；<b>多线程</b>：语言级支持并发；<b>简单性</b>：去掉了 C++ 中指针、多重继承、运算符重载等复杂机制。"
     },
     {
-     "h4": "3. 分支、循环与跳转语句",
-     "body": "<b>分支</b>用 if-else / switch 按条件选路；<b>循环</b>用 for、while、do-while 重复执行；<b>跳转</b>用 break 跳出整个循环、continue 跳过本次。常见上机题型：switch 输出评语、阶乘连乘、奇数求和、年龄分段、嵌套循环打印图形、逐位拆分整数。"
+     "h4": "3. 环境搭建：JDK、JRE 与 JVM",
+     "body": "<b>JVM（Java 虚拟机）</b>负责把字节码解释成对应平台的机器指令；<b>JRE ＝ JVM ＋ 核心类库</b>，是运行环境；<b>JDK ＝ JRE ＋ 开发工具</b>（javac.exe、java.exe、javadoc.exe、jar.exe）。开发要装 JDK，只运行程序装 JRE 即可。\n安装后把 JDK 目录下 <b>bin 子目录加入系统环境变量 Path</b>，才能在任意目录编译运行；JDK 1.5 之后 classpath 一般不再需要配置。"
     },
     {
-     "h4": "4. 一维数组与二维数组",
-     "body": "数组是同一类型元素的连续集合：声明 `int[] a = new int[5];`，元素下标从 0 开始，长度用 `a.length`。一维数组常做遍历求和、求平均、统计个数、首尾交换；二维数组 `int[][] m = new int[n][m];` 常用于矩阵处理，如矩阵转置（行列互换）。注意：把数组 B 赋给数组 A（A = B）后，两个引用指向同一个数组，改一个另一个同步变。"
+     "h4": "4. 程序开发步骤与第一个程序",
+     "body": "<p>三步走：<b>编写源文件 → 编译 → 运行</b>。</p>\n<div class=\"md\"><pre><code>public class HelloWorld {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, World!\");\n    }\n}</code></pre></div>\n<p>保存为 <b>HelloWorld.java</b>（主文件名与 public 类名一致），命令行执行 javac HelloWorld.java 生成 HelloWorld.class，再执行 java HelloWorld 运行。</p>"
     },
     {
-     "h4": "老师课件考点补充（2026-12 采集）",
-     "body": "<p>老师在第2章课件里把标识符的规则讲得很细：标识符只能由字母、下划线、美元符开头，后面可以跟字母、数字、下划线、美元符，第一个字符不能是数字，区分大小写，长度不限，不能是关键字，也不能是 true、false、null。课件还专门提醒 Java 内部用 Unicode 字符集，所谓字母包括汉字、日文假名、朝鲜文等，所以「小狗」是合法标识符，而 2Sun、#myname、class 都不合法。</p><p>命名约定老师也列了：包名全小写（xxxyyyzzz），类名和接口名每个单词首字母大写（XxxYyyZzz），变量名和方法名第一个单词小写、后面单词首字母大写（xxxYyyZzz），常量名全大写、多单词用下划线连接（XXX_YYY）。课件还强调 true、false、null 严格说不是关键字只是符号，goto 和 const 是保留但无意义的关键字，Java 没有 sizeof 运算符，因为各数据类型长度固定、与平台无关。</p><p>第3章课件补了运算符的几条口径：整数除法直接舍掉小数部分而不是进位；取模 % 的操作数可以是浮点数，如 37.2%10=7.2；复合赋值 x+=10 等价于 x=(byte)(x+10)，即隐含强制类型转换；课件还提到加号 + 被重载（课件原文对这条的展开未完整展示）。</p><p>第1章课件交代了课程全貌：48 学时（讲课 33、上机 15），闭卷考试，参考书是耿祥义、张跃平的《JAVA2实用教程（第7版）》。安装课件里强调 JDK 的 javac.exe 和 java.exe 在安装目录的 bin 子目录下，要把 bin 路径加进系统变量 Path 才能在任何目录下编译运行；JDK1.5 之后 classpath 不是必须配置的。</p>\n<p>🎯 <b>老师课件考点提示：</b>标识符不能以数字开头，不能是关键字，不能是 true、false、null；true、false、null 严格说不是关键字，goto 和 const 是保留关键字；整数除法直接舍掉小数部分，不进位；% 的操作数可以是浮点数，如 37.2%10=7.2；javac.exe 是编译器，java.exe 是解释器，都在 JDK 的 bin 目录下。</p>"
+     "h4": "5. 老师课件考点补充（2026-12 采集）",
+     "body": "<p>第1章课件交代了课程全貌：48 学时（讲课 33、上机 15），闭卷考试，参考书是耿祥义、张跃平的《JAVA2实用教程（第7版）》。安装课件里强调 JDK 的 javac.exe 和 java.exe 在安装目录的 bin 子目录下，要把 bin 路径加进系统变量 Path 才能在任何目录下编译运行；JDK1.5 之后 classpath 不是必须配置的。</p>\n<p>🎯 <b>老师课件考点提示：</b>javac.exe 是编译器，java.exe 负责运行字节码，都在 JDK 的 bin 目录下；Java 程序的开发流程是「源文件 → 字节码 → JVM 执行」。</p>"
     }
    ],
    "terms": [
     {
      "name": "JDK / JRE / JVM",
-     "plain": "<b>JDK</b> 是开发工具箱（含编译器），<b>JRE</b> 是运行环境，<b>JVM</b> 是“Java 虚拟机”——负责把字节码跑起来。通俗说：<b>JDK 是“写作＋出版”的全套工具，JVM 是“翻译官”，让同一份 class 文件在 Windows、Mac 上都能跑。</b>",
+     "plain": "<b>JDK</b> 是开发工具箱（含编译器），<b>JRE</b> 是运行环境，<b>JVM</b> 是“Java 虚拟机”——负责把字节码跑起来。好比说：<b>JDK 是“写作＋出版”的全套工具，JVM 是“翻译官”，让同一份 class 文件在 Windows、Mac 上都能跑。</b>",
      "example": "写好 HelloWorld.java 后：javac HelloWorld.java 编译出 HelloWorld.class（靠 JDK），java HelloWorld 运行（靠 JRE/JVM）。"
     },
     {
      "name": "main 方法（程序入口）",
-     "plain": "Java 程序从 <b>public static void main(String[] args)</b> 这一行开始执行，一个类里有且只有一个 main。通俗说：<b>main 就是“总入口”，JVM 启动时第一个找它。</b>",
+     "plain": "Java 程序从 <b>public static void main(String[] args)</b> 这一行开始执行，一个类里有且只有一个 main。好比说：<b>main 就是“总入口”，JVM 启动时第一个找它。</b>",
      "example": "System.out.println(\"...\") 是打印输出，相当于 C 的 printf；args 是命令行参数。"
     },
     {
-     "name": "8 种基本数据类型",
-     "plain": "<b>整数 byte/short/int/long、小数 float/double、字符 char、布尔 boolean</b>——共 8 种“原始抽屉”。通俗说：<b>不同抽屉放不同东西，整数抽屉里不能放 true。</b>",
-     "example": "int age = 20; double price = 3.5; boolean ok = true; char c = 'A';。String 不是基本类型，它是类。"
+     "name": "字节码与跨平台",
+     "plain": "<b>字节码（.class）不是给某种 CPU 的机器码，而是给 JVM 看的「中间码」</b>，所以 Windows 上编译的字节码拷到 Mac 一样能跑。好比说：<b>字节码是「世界语」，各平台的 JVM 就是配好的「同声传译」。</b>",
+     "example": "在 Windows 编译出的 HelloWorld.class 拷贝到 macOS，直接 java HelloWorld 即可运行，无需重新编译。"
     },
     {
-     "name": "数组（Array）",
-     "plain": "一批同类型数据的“连续抽屉”，定义后<b>长度固定</b>，下标从 0 开始。通俗说：<b>一排编号的储物柜，第一个格子叫 0 号。</b>",
-     "example": "int[] a = new int[5]; 或 int[] a = {10,20,30,40,50}; 用 a[0] 访问第一个元素，a.length 得长度 5。"
-    },
-    {
-     "name": "JDK 常用工具命令",
-     "plain": "<b>javac.exe 编译</b>源文件成 .class；<b>java.exe 运行</b>字节码；<b>jar.exe 打包</b>成 jar 包；<b>javadoc.exe</b> 抽取注释生成 API 文档。通俗说：javac 是“翻译官”，java 是“跑起来的人”。",
+     "name": "javac 与 java 命令",
+     "plain": "<b>javac.exe 编译</b>源文件成 .class；<b>java.exe 运行</b>字节码；<b>jar.exe 打包</b>成 jar 包；<b>javadoc.exe</b> 抽取注释生成 API 文档。好比说：javac 是“翻译官”，java 是“跑起来的人”。",
      "example": "javac Hello.java 得到 Hello.class，再用 java Hello 运行。"
+    }
+   ]
+  },
+  {
+   "index": "二",
+   "title": "基本数据类型",
+   "sub": "8 种基本类型是 Java 的「元素周期表」：认清标识符，学会存数、转换与输入输出。",
+   "sections": [
+    {
+     "h4": "1. 标识符与关键字",
+     "body": "<p>标识符是给类、变量、方法起的名字，规则（老师课件）：<b>由字母、下划线、美元符开头</b>，后面可跟字母、数字、下划线、美元符；<b>第一个字符不能是数字</b>；区分大小写、长度不限；<b>不能是关键字</b>，也不能是 true、false、null。Java 内部用 Unicode 字符集，<b>汉字可以作标识符</b>：小狗 合法，2Sun、#myname、class 非法。</p>\n<p>命名约定：包名全小写（xxxyyy）；类名、接口名每个单词首字母大写（XxxYyy）；变量名、方法名第一个单词小写（xxxYyy）；<b>常量名全大写、单词间下划线</b>（XXX_YYY）。<b>goto 和 const 是保留关键字</b>；Java 没有 sizeof。</p>"
     },
     {
-     "name": "float / double 字面量后缀",
-     "plain": "带小数点的字面量<b>默认是 double</b>；把它直接赋给 float 会被当作向下转型而编译报错，必须加 <b>f/F</b> 后缀。通俗说：double 杯子大、float 杯子小，直接倒会洒，得标明这是小杯量。",
-     "example": "float a = 0.0f; 合法；float a = 0.0; 编译不通过。"
+     "h4": "2. 八种基本数据类型",
+     "body": "<p>整数型：<b>byte（1 字节）、short（2 字节）、int（4 字节，默认）、long（8 字节，字面量加 L）</b>；浮点型：<b>float（4 字节，字面量必须加 f）、double（8 字节，默认）</b>；字符型 <b>char（2 字节，Unicode，单引号单字符）</b>；逻辑型 <b>boolean（只有 true / false）</b>。</p>\n<div class=\"md\"><pre><code>int age = 20;\nlong big = 10000000000L;\ndouble price = 3.5;\nfloat f = 3.5f;\nchar c = '好';\nboolean ok = true;</code></pre></div>"
     },
     {
-     "name": "switch 分支语句",
-     "plain": "按表达式的值匹配 case 常量，匹配后执行对应语句，<b>break 跳出</b>；都不匹配走 default。适合“一个表达式对多个固定取值”的菜单式分支。",
-     "example": "输入等级 B，输出“很好！”；输入其他值走 default 提示不正确。"
+     "h4": "3. 类型转换（自动与强制）",
+     "body": "<b>自动转换</b>：低精度→高精度，byte→short→int→long→float→double，char 也可转 int，安全不丢数据。<b>强制转换</b>：高精度→低精度，必须写 (目标类型)，小数截断、大数溢出要自己兜底：int x = (int)3.99 得 3；byte b = (byte)128 得 -128。复合赋值运算符自带隐含强转（见第三章）。"
     },
     {
-     "name": "数组引用赋值",
-     "plain": "数组名存的是对象地址，`A = B` 复制的是地址，不是把元素复制一份。通俗说：两张便利贴贴到同一个盒子上，撕掉一张，盒子里的东西另一张仍看得到。",
-     "example": "B 赋给 A 后，把 B 第二个元素改成 4，再打印 A 也会跟着变。"
+     "h4": "4. 输入输出：print / println / printf 与 Scanner",
+     "body": "<p>输出三兄弟：<b>print 不换行、println 换行、printf 格式化</b>（%d 整数、%f 小数、%.2f 两位小数、%s 字符串）。</p>\n<p>输入用 Scanner：<b>先 import java.util.Scanner; 再 new Scanner(System.in)</b>，常用 nextInt()、nextDouble()、next() 读单词、nextLine() 读整行。</p>\n<div class=\"md\"><pre><code>import java.util.Scanner;\nScanner sc = new Scanner(System.in);\nint age = sc.nextInt();\nSystem.out.printf(\"你今年 %d 岁%n\", age);</code></pre></div>"
     },
+    {
+     "h4": "5. 老师课件考点补充（2026-12 采集）",
+     "body": "<p>老师在第2章课件里把标识符的规则讲得很细：标识符只能由字母、下划线、美元符开头，后面可以跟字母、数字、下划线、美元符，第一个字符不能是数字，区分大小写，长度不限，不能是关键字，也不能是 true、false、null。课件还专门提醒 Java 内部用 Unicode 字符集，所谓字母包括汉字、日文假名、朝鲜文等，所以「小狗」是合法标识符，而 2Sun、#myname、class 都不合法。</p><p>命名约定老师也列了：包名全小写（xxxyyyzzz），类名和接口名每个单词首字母大写（XxxYyyZzz），变量名和方法名第一个单词小写、后面单词首字母大写（xxxYyyZzz），常量名全大写、多单词用下划线连接（XXX_YYY）。课件还强调 true、false、null 严格说不是关键字只是符号，goto 和 const 是保留但无意义的关键字，Java 没有 sizeof 运算符，因为各数据类型长度固定、与平台无关。</p>\n<p>🎯 <b>老师课件考点提示：</b>标识符不能以数字开头，不能是关键字，不能是 true、false、null；true、false、null 严格说不是关键字，goto 和 const 是保留关键字；Java 没有 sizeof。</p>"
+    }
+   ],
+   "terms": [
     {
      "name": "标识符（Identifier）",
      "plain": "就是给类、变量、方法、数组起的名字，好比给人上户口取名，得守规矩：不能以数字开头，不能用关键字，也不能叫 true、false、null。",
      "example": "username、_sys_var1、$change、小狗 合法；2Sun、#myname、class 非法。"
+    },
+    {
+     "name": "8 种基本数据类型",
+     "plain": "<b>整数 byte/short/int/long、小数 float/double、字符 char、布尔 boolean</b>——共 8 种“原始抽屉”。好比说：<b>不同抽屉放不同东西，整数抽屉里不能放 true。</b>",
+     "example": "int age = 20; double price = 3.5; boolean ok = true; char c = 'A';。String 不是基本类型，它是类。"
+    },
+    {
+     "name": "float / double 字面量后缀",
+     "plain": "带小数点的字面量<b>默认是 double</b>；把它直接赋给 float 会被当作向下转型而编译报错，必须加 <b>f/F</b> 后缀。好比说：double 杯子大、float 杯子小，直接倒会洒，得标明这是小杯量。",
+     "example": "float a = 0.0f; 合法；float a = 0.0; 编译不通过。"
+    },
+    {
+     "name": "自动类型转换与强制类型转换",
+     "plain": "好比<b>小杯的水倒进大杯，自动完成不洒一滴（自动转换）；大杯往小杯倒就要「声明」并自己承担溢出后果（强制转换）。</b>转换方向：byte→short→int→long→float→double。",
+     "example": "long x = 100; 自动；int y = (int)3.99 得 3（截断小数）；byte b = (byte)128 得 -128（溢出变号）。"
+    },
+    {
+     "name": "Scanner 输入",
+     "plain": "好比程序的「收银窗口」：先 import java.util.Scanner，再 new Scanner(System.in)，然后用 nextInt() 等方法把键盘输入收进来。",
+     "example": "Scanner sc = new Scanner(System.in); int age = sc.nextInt(); 输入 20 回车，age 就是 20。"
+    }
+   ]
+  },
+  {
+   "index": "三",
+   "title": "运算符与表达式",
+   "sub": "算术、关系、逻辑、赋值、移位、条件——表达式算错一位，结果天差地别。",
+   "sections": [
+    {
+     "h4": "1. 算术运算符与自增自减",
+     "body": "<p>双目算术：+、-、*、/、%。<b>两个整数相除直接舍去小数</b>（5/2=2）；<b>% 取余的操作数可以是浮点数</b>（37.2%10=7.2）；+ 遇到字符串是<b>拼接</b>：\"1+1=\" + 1 + 1 得 \"1+1=11\"。</p>\n<p><b>自增自减</b>：++、-- 是单目运算符。++x 先加后用，x++ 先用后加：int x=3; y = x++ + ++x; 得 y=8、x=5。</p>"
+    },
+    {
+     "h4": "2. 关系运算与逻辑运算",
+     "body": "<p>关系运算符 &gt;、&lt;、&gt;=、&lt;=、==、!= 的结果是 <b>boolean</b>。<b>逻辑运算符</b>：!（非）、&amp;&amp;（短路与）、||（短路或）、&amp;、|。</p>\n<p><b>短路</b>：&amp;&amp; 左边为 false 右边不算，|| 左边为 true 右边不算——常用来防错：(n != 0) &amp;&amp; (10/n &gt; 1) 不会除零。</p>"
+    },
+    {
+     "h4": "3. 赋值运算与复合赋值",
+     "body": "= 把右边表达式的值存进左边变量（右边先算）；<b>复合赋值 x op= y 等价于 x = (x的类型)(x op y)</b>，隐含强制转换：byte x=3; x+=10; 得 13，而 x = x + 10 编译报错。"
+    },
+    {
+     "h4": "4. 移位、位运算、条件运算与 instanceof",
+     "body": "<b>移位</b>：&lt;&lt; 左移一位乘 2（2&lt;&lt;3=16）、&gt;&gt; 右移一位除 2、&gt;&gt;&gt; 无符号右移；<b>位运算</b>：&amp;、|、^（异或）、~（取反）按二进制位运算；<b>条件运算符</b>：条件 ? 值1 : 值2（唯一的三目运算符）；<b>instanceof</b>：判断对象是否某类（或其父类/接口）的实例，结果 boolean，强转前先检查防 ClassCastException。"
+    },
+    {
+     "h4": "5. 老师课件考点补充（2026-12 采集）",
+     "body": "<p>第3章课件补了运算符的几条口径：整数除法直接舍掉小数部分而不是进位；取模 % 的操作数可以是浮点数，如 37.2%10=7.2；复合赋值 x+=10 等价于 x=(byte)(x+10)，即隐含强制类型转换；课件还提到加号 + 被重载。</p>\n<p>🎯 <b>老师课件考点提示：</b>整数除法直接舍掉小数部分，不进位；% 的操作数可以是浮点数，如 37.2%10=7.2；x+=10 自带强制类型转换。</p>"
+    }
+   ],
+   "terms": [
+    {
+     "name": "自增自减运算符",
+     "plain": "++ 和 -- 是单目运算符，像「先加后用」和「先用后加」两种节奏，放在变量前面和后面效果不一样。",
+     "example": "int x=3; 则 ++x 后 x 为 4 且表达式值也是 4；x++ 表达式值仍是 3，之后 x 才变 4。"
     },
     {
      "name": "复合赋值运算符",
@@ -129,15 +192,123 @@
      "example": "byte x=3; x+=10; 合法且 x 变成 13；但写成 x=x+10 会因 int 赋给 byte 而编译报错。"
     },
     {
-     "name": "自增自减运算符",
-     "plain": "++ 和 -- 是单目运算符，像「先加后用」和「先用后加」两种节奏，放在变量前面和后面效果不一样。",
-     "example": "int x=3; 则 ++x 后 x 为 4 且表达式值也是 4；x++ 表达式值仍是 3，之后 x 才变 4。"
+     "name": "整数除法与取余",
+     "plain": "<b>两个整数相除，小数部分直接扔掉</b>，不四舍五入也不进位；% 取余数，操作数还能是浮点数。好比分苹果：7 个苹果分给 2 个人，每人 3 个（整除扔掉小数），剩下 1 个就是余数。",
+     "example": "5/2=2；5%2=1；37.2%10=7.2（老师课件原例）。"
+    },
+    {
+     "name": "条件运算符",
+     "plain": "Java 唯一的三目运算符：条件 ? 值1 : 值2——「条件成立取值1，否则取值2」，是 if-else 赋值的简写。好比走到岔路口，看条件（红绿灯）决定走哪条道。",
+     "example": "int max = (a &gt; b) ? a : b;；判断奇偶：(n % 2 == 0) ? \"偶数\" : \"奇数\"。"
+    },
+    {
+     "name": "instanceof 运算符",
+     "plain": "检查「这个对象是不是某类（或其父类、接口）的实例」，结果是 boolean，常在强制类型转换前当「安检门」用。好比进门先核身份：确认对方确实是这个类型，才放心放行（转换）。",
+     "example": "Person p = new Student(); 则 p instanceof Student 为 true；强转前先 if (p instanceof Student) {...} 防止 ClassCastException。"
     }
    ]
   },
   {
-   "index": "二",
-   "title": "面向对象基础",
+   "index": "四",
+   "title": "语句",
+   "sub": "程序的四条「路」：顺序、分支、循环、跳转——期末流程控制大题的主产区。",
+   "sections": [
+    {
+     "h4": "1. 分支语句：if 与 if-else",
+     "body": "<p>单分支 if(条件){...}、双分支 if-else、多分支 if-else if-…-else。<b>条件必须是 boolean 表达式</b>；else 与最近的、尚未配对的 if 配对，用大括号 {} 明确归属。</p>\n<p>典型分段判断：年龄分段（少年/青年/中年/老年）、成绩等级、奇偶判断。</p>"
+    },
+    {
+     "h4": "2. switch 语句",
+     "body": "<p>switch(表达式) { case 常量1: ... break; ... default: ... }。表达式允许 <b>byte、short、char、int、枚举、String</b>（Java 7 起），<b>不允许 long、float、double、boolean</b>；case 常量不能重复；<b>忘写 break 会「case 穿透」</b>继续执行后面的 case；都不匹配走 default。</p>\n<div class=\"md\"><pre><code>switch (level) {\n    case 'A': System.out.println(\"非常棒！\"); break;\n    default:  System.out.println(\"输入不正确\");\n}</code></pre></div>"
+    },
+    {
+     "h4": "3. 循环语句：for、while、do-while",
+     "body": "<p><b>for</b>（初始化; 条件; 更新）适合已知次数；<b>while</b> 先判断后执行；<b>do-while</b> 先执行一次再判断，末尾分号不能少。三种循环可以互换，选最顺手的。</p>\n<p>经典套路：累加器（sum 先清 0）、连乘器（jc 初始 1）、拆数字（n%10 取个位、n/10 去掉个位）、嵌套循环打印图形（外层控行、内层控列）。<b>增强 for：for (int x : arr) {...}</b> 逐个取元素，第五章数组常用。</p>"
+    },
+    {
+     "h4": "4. 跳转语句：break 与 continue",
+     "body": "<b>break</b> 跳出当前整层循环（也用于 switch 结束 case）；<b>continue</b> 跳过本次循环体剩余部分，直接进入下一次条件判断。嵌套循环里它们都只管自己所在的那一层。"
+    },
+    {
+     "h4": "5. 常见上机题型（老师课件提示）",
+     "body": "switch 输出评语、阶乘连乘、奇数求和、年龄分段、嵌套循环打印星号三角形、逐位拆分整数求各位和——这些题型覆盖了分支、循环、跳转语句的全部组合。"
+    }
+   ],
+   "terms": [
+    {
+     "name": "if-else 分支",
+     "plain": "好比站台闸机：条件满足放行走 A 通道，否则走 B 通道；else 总跟着最近一个还没配对的 if。",
+     "example": "if (age &gt;= 18) System.out.println(\"成年\"); else System.out.println(\"未成年\");"
+    },
+    {
+     "name": "switch 分支语句",
+     "plain": "按表达式的值匹配 case 常量，匹配后执行对应语句，<b>break 跳出</b>；都不匹配走 default。适合“一个表达式对多个固定取值”的菜单式分支。好比饭店报套餐号：报几号就上对应的菜，吃完离席（break）不再往下点。",
+     "example": "输入等级 B，输出“很好！”；输入其他值走 default 提示不正确。"
+    },
+    {
+     "name": "for / while / do-while",
+     "plain": "好比三种「跑步机」：for 是圈数已知的操场（跑 100 圈）；while 是先看红绿灯再决定跑不跑；do-while 是先跑一圈再问「还继续吗」。",
+     "example": "for (int i = 1; i &lt;= 100; i++) sum += i;；while (n &gt; 0) { n /= 10; }；do { i++; } while (i &lt; 5);"
+    },
+    {
+     "name": "break 与 continue",
+     "plain": "好比<b>break 是「整场电影提前退场」</b>，<b>continue 是「跳过这一集接着看下一集」</b>——一个结束整层循环，一个只结束本次。",
+     "example": "for (int i = 1; i &lt;= 100; i++) { if (i % 2 == 0) continue; sum += i; } 只累加奇数。"
+    }
+   ]
+  },
+  {
+   "index": "五",
+   "title": "数组",
+   "sub": "一排编号从 0 开始的储物柜：批量存成绩、算平均、转矩阵全靠它。",
+   "sections": [
+    {
+     "h4": "1. 声明与创建",
+     "body": "<p>两种写法等价：int[] a; 或 int a[];。<b>创建必须 new：a = new int[5];</b>，长度创建后固定。new 出的元素自动取默认值：整型 0、浮点 0.0、boolean false、char 空字符、引用类型 null。</p>\n<div class=\"md\"><pre><code>int[] a = new int[5];\nint[] b = {10, 20, 30, 40, 50};\nint[] c = new int[]{1, 2, 3};</code></pre></div>"
+    },
+    {
+     "h4": "2. length 与遍历",
+     "body": "元素个数用 <b>a.length（属性，不加括号）</b>；合法下标 0 ~ a.length-1，越界抛 ArrayIndexOutOfBoundsException。遍历用普通 for（需要下标时）或增强 for（只读元素时）。<b>累加器</b>：s 先清 0 循环加；<b>打擂台求最值</b>：max 先取第 0 个元素，逐个比较替换。"
+    },
+    {
+     "h4": "3. 数组引用赋值",
+     "body": "数组变量存的是<b>对象地址</b>：b = a 后两个引用指向同一个数组，改 b[0] 则 a[0] 同步变。想复制内容要用循环逐个赋值或 Arrays.copyOf。方法传数组传的也是地址副本——方法内改元素，外面看得到。"
+    },
+    {
+     "h4": "4. 二维数组",
+     "body": "<p>本质是「数组的数组」：int[][] m = new int[3][4]; 3 行 4 列；可以只给行数 new int[3][]（各行再单独 new），<b>不能只给列数</b> new int[][3]。<b>m.length 是行数，m[i].length 是第 i 行列数</b>；静态初始化 int[][] m = {{1,2},{3,4}};。</p>\n<div class=\"md\"><pre><code>for (int i = 0; i &lt; m.length; i++) {\n    for (int j = 0; j &lt; m[i].length; j++) {\n        System.out.print(m[i][j] + \" \");\n    }\n    System.out.println();\n}</code></pre></div>"
+    },
+    {
+     "h4": "5. 典型应用",
+     "body": "遍历求和/平均、统计大于平均值的个数、求最值、首尾交换逆置、二维矩阵转置（行列互换：b[j][i] = a[i][j]）——都是期末编程大题的高频题型。"
+    }
+   ],
+   "terms": [
+    {
+     "name": "数组（Array）",
+     "plain": "一批同类型数据的“连续抽屉”，定义后<b>长度固定</b>，下标从 0 开始。好比说：<b>一排编号的储物柜，第一个格子叫 0 号。</b>",
+     "example": "int[] a = new int[5]; 或 int[] a = {10,20,30,40,50}; 用 a[0] 访问第一个元素，a.length 得长度 5。"
+    },
+    {
+     "name": "数组下标与越界",
+     "plain": "<b>下标从 0 开始</b>，像楼层从 0 层算起；长度为 n 的数组合法下标是 0 ~ n-1，越界访问程序当场抛异常。",
+     "example": "int[] a = new int[5]; 合法下标 0~4；访问 a[5] 抛 ArrayIndexOutOfBoundsException。"
+    },
+    {
+     "name": "数组引用赋值",
+     "plain": "数组名存的是对象地址，`A = B` 复制的是地址，不是把元素复制一份。好比说：两张便利贴贴到同一个盒子上，撕掉一张，盒子里的东西另一张仍看得到。",
+     "example": "B 赋给 A 后，把 B 第二个元素改成 4，再打印 A 也会跟着变。"
+    },
+    {
+     "name": "二维数组",
+     "plain": "好比一排柜子里每格又是一个小柜子——「表格」结构，先行号再列号。",
+     "example": "int[][] s = new int[3][4]; 相当于 3 个班每班 4 个小组；s[1][2] 是第 2 班第 3 组（都从 0 数起）。"
+    }
+   ]
+  },
+  {
+   "index": "六",
+   "title": "类与对象",
    "sub": "类是图纸，对象是按图纸造出来的实物：学会封装、构造方法与 this/static。",
    "sections": [
     {
@@ -157,6 +328,10 @@
      "body": "Java 只有<b>值传递</b>，分三种情况对比：<br>① <b>基本类型传值</b>：传的是变量副本，方法内交换/修改副本，外面的原变量不变（如 swap 交换 int）。<br>② <b>引用类型改成员</b>：传的是对象地址的副本，副本和原件指向同一个对象，通过副本改对象成员，外面看到的就是改后的值。<br>③ <b>引用类型方法内 new 重定向</b>：方法里让副本指向一个全新对象，此后对副本的修改都作用在新对象上，外面的原引用仍指向原来的对象，不受影响。"
     },
     {
+     "h4": "5. 包与访问权限",
+     "body": "<p><b>package 语句</b>把类分门别类放进包（对应磁盘目录），必须写在源文件第一行；跨包使用类要 <b>import</b>（java.lang 包自动导入，所以 System 不用导）。</p>\n<p><b>四种访问权限</b>：<b>public</b> 任何类可访问；<b>protected</b> 本类、同包、其他包的子类可访问；<b>默认（不写修饰符，友好）</b>仅同包可访问；<b>private</b> 仅本类可访问。封装惯例：字段 private、常用方法 public。</p>"
+    },
+    {
      "h4": "老师课件考点补充（2026-12 采集）",
      "body": "<p>第4章课件用「说明书和胶囊」的比喻讲类和对象：说明书是类，药品名是类名，成份是变量（名词），功能是方法是（动词），类定义了某一类事物的「型」，是抽象的；胶囊是对象，是实际存在的实体，有明确属性，功能要靠对象调用才实现。反过来，类也不是天生就有的，是把一类实体共同的属性和行为抽象出来的结果。</p><p>课件反复强调类和对象的区别：类是概念模型，定义对象共有的属性和行为，是实体的抽象；对象是真实的模型，是实际的实体。收银员、顾客的例子就是：姓名、年龄、性别是属性，收款、打印帐单、购买商品是行为。老师还配了一道选择题，四个选项全错——类是实际存在的实体、对象是实体的抽象、共同属性抽象成方法、共同行为抽象成变量，这四条都是反的。</p><p>面向对象和面向过程的区别，老师用「IT大饭店点鱼香肉丝」来讲：面向过程是自己备菜、切菜、炒菜、装盘，一步步写进 main；面向对象是实例化配菜员 A 和厨师 B，然后 A.备菜、A.切菜、B.炒菜、B.装盘。两者都是一种思想，面向过程强调过程即功能行为，面向对象把过程封装进对象，强调具备了功能的对象。</p><p>课件点出面向对象三大特性里的封装：把数据（变量）和对数据的操作（方法）封装在一起，通过抽象从具体实例中抽取共同性质形成类。好处有三条——隐藏实现细节（点菜就行，不用懂菜怎么做）、提高代码复用性（别的顾客点同一道菜，后厨照做）、提高安全性（配菜员和厨师只听领导命令，别人不能随意改变它们的工作内容）。</p>\n<p>🎯 <b>老师课件考点提示：</b>类是概念模型、是抽象；对象是真实模型、是实际实体；实体共同的属性抽象成变量，共同的行为抽象成方法，别记反；封装的好处：隐藏实现细节、提高复用性、提高安全性；面向对象把过程封装进对象，强调具备功能的对象。</p>"
     }
@@ -164,37 +339,37 @@
    "terms": [
     {
      "name": "类与对象（Class & Object）",
-     "plain": "<b>类是“图纸”，对象是按图纸造出来的“实物”</b>。class 里定义属性（字段）和行为（方法）；new 一个对象就是照图纸造出一个具体的人。通俗说：<b>Student 类是“学生图纸”，new 出来的 s 是一个叫贾天福的具体学生。</b>",
+     "plain": "<b>类是“图纸”，对象是按图纸造出来的“实物”</b>。class 里定义属性（字段）和行为（方法）；new 一个对象就是照图纸造出一个具体的人。好比说：<b>Student 类是“学生图纸”，new 出来的 s 是一个叫贾天福的具体学生。</b>",
      "example": "Student s = new Student(); 之后 s.name、s.sayHi() 访问这个具体学生；再 new 一次就是另一个学生。"
     },
     {
      "name": "构造方法（Constructor）",
-     "plain": "与类同名、<b>没有返回值类型</b>的方法，在 new 对象时自动调用，用来给属性赋初值。通俗说：<b>造对象时“顺手填好个人信息”的初始化步骤。</b>",
+     "plain": "与类同名、<b>没有返回值类型</b>的方法，在 new 对象时自动调用，用来给属性赋初值。好比说：<b>造对象时“顺手填好个人信息”的初始化步骤。</b>",
      "example": "public Student(String n) { name = n; }，new Student(\"贾天福\") 一造出来 name 就是贾天福。"
     },
     {
      "name": "封装（private + getter/setter）",
-     "plain": "把字段用 <b>private 藏起来</b>，只留 public 的 get/set 方法供外部读写——防止外部乱改数据。通俗说：<b>把抽屉锁进柜子，只留一个登记窗口。</b>",
+     "plain": "把字段用 <b>private 藏起来</b>，只留 public 的 get/set 方法供外部读写——防止外部乱改数据。好比说：<b>把抽屉锁进柜子，只留一个登记窗口。</b>",
      "example": "private int age; 外面想改年龄必须调 setAge(int a)，方法里可以校验 a&gt;0，避免出现 -5 岁。"
     },
     {
      "name": "this 与 static",
-     "plain": "<b>this 代表“当前对象自己”</b>（解决参数与字段同名的混淆）；<b>static 成员属于类</b>，所有对象共享一份，用 类名.成员 调用。通俗说：<b>this 是“我本人”，static 是“全班共用的那块黑板”。</b>",
+     "plain": "<b>this 代表“当前对象自己”</b>（解决参数与字段同名的混淆）；<b>static 成员属于类</b>，所有对象共享一份，用 类名.成员 调用。好比说：<b>this 是“我本人”，static 是“全班共用的那块黑板”。</b>",
      "example": "setAge(int age) { this.age = age; }；static int count 统计全班人数，任何对象加一，大家看到的都变。"
     },
     {
      "name": "方法重载构造（多个构造器）",
-     "plain": "同一个类可以写多个构造方法，<b>参数个数或类型不同</b>，new 时按传入参数自动匹配。通俗说：造对象提供“全套填写 / 只填姓名学号 / 填部分信息”几种填表方式。",
+     "plain": "同一个类可以写多个构造方法，<b>参数个数或类型不同</b>，new 时按传入参数自动匹配。好比说：造对象提供“全套填写 / 只填姓名学号 / 填部分信息”几种填表方式。",
      "example": "Student(String name,String sno)、Student(String name,String sex,String sno)、五参数构造并存。"
     },
     {
      "name": "值传递（Pass by Value）",
-     "plain": "调用方法时，传进方法的永远是<b>一份副本</b>：基本类型复制数值，引用类型复制地址。方法拿不到外面变量本身，只能拿到副本。通俗说：你把钥匙复印件给别人，他配的新锁换不了你家里的锁。",
+     "plain": "调用方法时，传进方法的永远是<b>一份副本</b>：基本类型复制数值，引用类型复制地址。方法拿不到外面变量本身，只能拿到副本。好比说：你把钥匙复印件给别人，他配的新锁换不了你家里的锁。",
      "example": "swap(int x,int y) 里 x、y 是副本，main 里的 a、b 不会被交换。"
     },
     {
      "name": "final 关键字",
-     "plain": "修饰<b>变量</b>→值变成常量不能再改；修饰<b>方法</b>→子类不能重写；修饰<b>类</b>→不能被继承。通俗说：final 就是“封条”，贴上就不许动。",
+     "plain": "修饰<b>变量</b>→值变成常量不能再改；修饰<b>方法</b>→子类不能重写；修饰<b>类</b>→不能被继承。好比说：final 就是“封条”，贴上就不许动。",
      "example": "static final double PI = 3.14; 程序里再给 PI 赋值会编译报错。"
     },
     {
@@ -203,147 +378,114 @@
      "example": "面向过程写 main 里依次调用备菜、切菜、炒菜、装盘；面向对象写 配菜员A.备菜()、厨师B.炒菜()。"
     },
     {
-     "name": "对象的组合",
-     "plain": "一个对象里可以装别的对象当成员，就像一台电脑由 CPU、内存、硬盘这些对象组合而成，而不是把所有零件摊在外面。",
-     "example": "第4章目录里单列了「对象的组合」一节，讲的就是类里再放其他类的对象作为成员变量。"
+     "name": "访问权限修饰符",
+     "plain": "好比四个级别的「门禁卡」：public 是全楼通用卡，protected 是家属卡（同包＋子类），默认是本楼层卡（同包），private 是自家钥匙（只有本类）。",
+     "example": "private int age; 只能在本类里读写；别的类想动它，得走 public 的 setAge(int a) 窗口。"
     }
    ]
   },
   {
-   "index": "三",
-   "title": "继承、多态与接口",
-   "sub": "子类复用父类，重写方法表现个性：面向对象最强大的一章。",
+   "index": "七",
+   "title": "继承、接口与泛型",
+   "sub": "子类复用父类的家产再展现个性：继承、多态、抽象类、接口、内部类与泛型类。",
    "sections": [
     {
      "h4": "1. 继承与方法重写",
      "body": "<div class=\"md\"><pre><code>class Person {\n    String name;\n    void sayHi() { System.out.println(\"Hi, \" + name); }\n}\nclass Student extends Person {\n    void study() { System.out.println(name + \" 在学习\"); }\n}</code></pre></div>"
     },
     {
-     "h4": "2. 抽象类与接口",
-     "body": "<b>抽象类</b>用 abstract 修饰，不能 new，可有抽象方法；<b>接口</b>用 interface 定义，类用 implements 实现，Java 类只能单继承一个父类，但可实现多个接口。"
+     "h4": "2. super、构造过程与成员隐藏",
+     "body": "<p><b>super.成员</b> 访问父类被隐藏的变量或被重写的方法；<b>super(参数)</b> 调用父类构造方法，<b>必须是子类构造的第一句</b>（不写则自动补 super()）——所以构造顺序总是<b>先父后子</b>。</p>\n<p>子类定义与父类<b>同名的成员变量</b>称为<b>成员隐藏</b>，子类对象操作的是自己的变量。被 <b>final 修饰的类是最终类</b>，不能被继承（如 String）。</p>"
+    },
+    {
+     "h4": "3. 上转型对象与多态",
+     "body": "<p><b>父类引用指向子类对象</b>叫上转型（自动完成）：Person p = new Student(); 上转型对象<b>能调用重写的方法（执行子类版本）</b>，但不能调用子类新增的方法——需要时用 instanceof 判断后强转还原。</p>\n<p><b>多态</b> = 继承 + 重写 + 上转型：同一句 p.sayHi()，学生、老师各有各的回答，程序可统一处理一批不同子类对象。</p>"
+    },
+    {
+     "h4": "4. 抽象类、接口、内部类与泛型类",
+     "body": "<p><b>抽象类</b>（abstract）是半成品图纸，可以有抽象方法，不能 new；<b>接口</b>（interface）是行为契约，类用 implements 实现并必须重写全部抽象方法，一个类可实现多个接口（弥补单继承）。<b>内部类</b>写在类里面，能直接使用外部类的成员，外部创建要 Outer.Inner in = new Outer().new Inner();。</p>\n<p><b>泛型类</b>：class Box&lt;T&gt; { T value; }——类名后尖括号声明类型参数，new Box&lt;String&gt;() 时替换为具体类型，编译期查类型、取出不强转。</p>"
     }
    ],
    "terms": [
     {
      "name": "继承（extends）",
-     "plain": "子类用 extends 拿到父类所有的非 private 成员，<b>一份代码复用多次</b>。通俗说：<b>子类“白嫖”了父类的家产，还能自己添新本事。</b>注意 Java 是<b>单继承</b>：一个类只能有一个亲爹。",
+     "plain": "子类用 extends 拿到父类所有的非 private 成员，<b>一份代码复用多次</b>。好比说：<b>子类“白嫖”了父类的家产，还能自己添新本事。</b>注意 Java 是<b>单继承</b>：一个类只能有一个亲爹。",
      "example": "Student extends Person，于是 Student 对象直接就有 name 属性和 sayHi() 方法，不用重写一遍。"
     },
     {
      "name": "方法重写（@Override）",
-     "plain": "子类定义一个<b>与父类同名、同参数</b>的方法，覆盖父类版本。通俗说：<b>同一个招牌，儿子把里面的做法换成自己的。</b>注意区分“重载（同名不同参数）”。",
+     "plain": "子类定义一个<b>与父类同名、同参数</b>的方法，覆盖父类版本。好比说：<b>同一个招牌，儿子把里面的做法换成自己的。</b>注意区分“重载（同名不同参数）”。",
      "example": "父类 sayHi() 说“Hi”，子类重写后说“学生你好”——调用时以子类版本为准。"
     },
     {
      "name": "多态（Polymorphism）",
-     "plain": "<b>父类引用指向子类对象</b>，调用重写方法时表现出子类的行为。通俗说：<b>同一句“叫一声”，学生叫、老师叫，声音不一样。</b>",
+     "plain": "<b>父类引用指向子类对象</b>，调用重写方法时表现出子类的行为。好比说：<b>同一句“叫一声”，学生叫、老师叫，声音不一样。</b>",
      "example": "Person p = new Student(); p.sayHi(); 实际执行的是 Student 重写后的版本——这就是向上转型的多态。"
     },
     {
      "name": "抽象类与接口",
      "plain": "<b>抽象类</b>是“半成品图纸”，含只有签名没有实现的抽象方法，不能直接 new；<b>接口</b>是“行为契约”，implements 后必须实现里面所有方法。通俗说：<b>抽象类像“半成品模板”，接口像“必须遵守的岗位守则”。</b>",
      "example": "interface Runner { void run(); }；class Student implements Runner { public void run(){...} }——学生就“会跑”了。"
+    },
+    {
+     "name": "super 关键字",
+     "plain": "好比super 是「我爹的那一份」：super.x 拿父类变量，super(参数) 调父类构造，super.f() 调被重写前的父类方法。",
+     "example": "子类构造 public Student(String n) { super(n); ... } 先把父类部分造好；this 是「我本人」，super 是「我爸」。"
+    },
+    {
+     "name": "内部类",
+     "plain": "类里再定义的类，像「公司里的项目部」：天生能访问外部类的所有成员，外部世界要用它得先通过外部类对象。",
+     "example": "class Outer { class Inner { void hi() { System.out.println(name); } } } 内部类直接用外部类的 name；外部创建：Outer.Inner in = new Outer().new Inner();"
+    },
+    {
+     "name": "泛型类（Generic Class）",
+     "plain": "好比定义类时先「占个类型坑」&lt;T&gt;，用的时候再把坑填成具体类型——一个类适配多种类型且编译期查错。",
+     "example": "class Box&lt;T&gt; { T value; }；new Box&lt;String&gt;() 装字符串，new Box&lt;Double&gt;() 装小数，取出不用强转。"
     }
    ]
   },
   {
-   "index": "四",
-   "title": "异常处理与常用类",
-   "sub": "程序出错别崩溃：try-catch 接住异常；String、包装类是天天要用的工具。",
+   "index": "八",
+   "title": "异常处理与输入输出",
+   "sub": "程序生病别硬崩：try-catch 把异常接住；流是接通硬盘的「水管」。",
    "sections": [
     {
-     "h4": "1. 异常处理",
-     "body": "<div class=\"md\"><pre><code>try {\n    int a = 10 / 0;\n} catch (ArithmeticException e) {\n    System.out.println(\"除数不能为 0\");\n} finally {\n    System.out.println(\"无论是否出错都执行\");\n}</code></pre></div>"
+     "h4": "1. 异常的概念与体系",
+     "body": "<p>异常是程序运行中发生的不正常事件（除零、下标越界、文件不存在…），会打断正常流程。老祖宗 <b>Throwable</b> 分两支：<b>Error</b>（系统级灾难，程序员管不了）和 <b>Exception</b>（程序异常，可以处理）。</p>\n<p>Exception 又分：<b>运行时异常</b>（RuntimeException 及其子类：ArithmeticException、ArrayIndexOutOfBoundsException、NumberFormatException、NullPointerException，编译器不强制处理）和<b>检查型异常</b>（如 IOException，编译器强制 try-catch 或 throws）。</p>"
     },
     {
-     "h4": "2. String 与 StringBuilder",
-     "body": "<b>String 不可变</b>，拼接大量字符串时用 StringBuilder 更高效；包装类（Integer、Double）把基本类型包成对象。"
+     "h4": "2. 异常的处理方法",
+     "body": "<p>五种手段：<b>try-catch 捕获</b>；<b>finally 收尾</b>（无论是否出异常都执行，常用来关资源）；<b>throw</b> 方法体内手动抛出异常对象；<b>throws</b> 方法头声明抛出交给调用者；<b>自定义异常</b>继承 Exception（或 RuntimeException），构造里 super(msg)。</p>\n<div class=\"md\"><pre><code>try {\n    int a = 10 / 0;\n} catch (ArithmeticException e) {\n    System.out.println(\"除数不能为 0：\" + e.getMessage());\n} finally {\n    System.out.println(\"收尾\");\n}</code></pre></div>\n<p>多个 catch 时<b>子类异常在前、父类在后</b>。</p>"
+    },
+    {
+     "h4": "3. 输入输出类库与流",
+     "body": "java.io 包。<b>File 类</b>代表文件/目录路径（exists()、createNewFile()、length()）。<b>字节流</b>抽象父类 InputStream/OutputStream，文件实现 FileInputStream/FileOutputStream，以字节为单位什么文件都能读写；<b>字符流</b> Reader/Writer，文件实现 FileReader/FileWriter，按字符处理文本、对中文友好。"
+    },
+    {
+     "h4": "4. 文件处理",
+     "body": "<div class=\"md\"><pre><code>FileWriter fw = new FileWriter(\"score.txt\");\nfw.write(\"88,95,60\");\nfw.close();\nFileReader fr = new FileReader(\"score.txt\");\nchar[] buf = new char[100];\nint len = fr.read(buf);\nSystem.out.println(new String(buf, 0, len));\nfr.close();</code></pre></div>\n流是「水管」，<b>用完必须 close()</b>，否则资源泄漏、数据可能没有真正写盘。"
     }
    ],
    "terms": [
     {
      "name": "异常体系（Throwable）",
-     "plain": "所有异常的老祖宗是 <b>Throwable</b>，下面分两支：<b>Error</b>（系统级灾难，管不了）和 <b>Exception</b>（程序错误，可以 try-catch）。通俗说：<b>Exception 是“感冒发烧，能治”；Error 是“大厦塌了，程序员救不了”。</b>",
+     "plain": "所有异常的老祖宗是 <b>Throwable</b>，下面分两支：<b>Error</b>（系统级灾难，管不了）和 <b>Exception</b>（程序错误，可以 try-catch）。好比说：<b>Exception 是“感冒发烧，能治”；Error 是“大厦塌了，程序员救不了”。</b>",
      "example": "10/0 抛 ArithmeticException（算数异常）；数组下标越界抛 ArrayIndexOutOfBoundsException。"
     },
     {
      "name": "try-catch-finally",
-     "plain": "<b>try 里放可能出错的代码，catch 抓住对应异常并处理，finally 无论出不出错都执行</b>（常用来关文件、释放资源）。通俗说：<b>try 是“试一下”，catch 是“出事了这么救”，finally 是“不管怎样都要收尾”。</b>",
+     "plain": "<b>try 里放可能出错的代码，catch 抓住对应异常并处理，finally 无论出不出错都执行</b>（常用来关文件、释放资源）。好比说：<b>try 是“试一下”，catch 是“出事了这么救”，finally 是“不管怎样都要收尾”。</b>",
      "example": "即使 try 里 return 了，finally 也会先执行；只有 JVM 退出（System.exit）才挡得住 finally。"
     },
     {
-     "name": "String 与 StringBuilder",
-     "plain": "<b>String 一旦创建内容就不能改</b>，每次 “+” 拼接都会造新对象；<b>StringBuilder</b> 是可变的字符串容器，循环拼接效率高得多。通俗说：<b>String 是“写完不能改的贺卡”，StringBuilder 是“可反复涂改的草稿纸”。</b>",
-     "example": "循环拼 1 万次字符串用 StringBuilder sb.append(...)；若用 String s+=... 会疯狂造对象，慢且占内存。"
+     "name": "自定义异常",
+     "plain": "好比自己注册一个「错误类型名牌」：继承 Exception 写个类，业务代码里 throw new 它，调用方照样 try-catch——错误信息一看就知道是哪类业务出了问题。",
+     "example": "class AgeException extends Exception { public AgeException(String m) { super(m); } }；throw new AgeException(\"年龄不合法\"); catch 后 e.getMessage() 得到信息。"
     },
     {
-     "name": "包装类（Wrapper）",
-     "plain": "把 8 种基本类型<b>包成类</b>：int→Integer、double→Double、boolean→Boolean。有了类就能调用方法、放进集合。通俗说：<b>把“裸数据”装进“对象盒子”，好跟集合框架打交道。</b>",
-     "example": "Integer.parseInt(\"123\") 把字符串转成整数；集合里只能放对象，所以装数字要用 Integer。"
-    }
-   ]
-  },
-  {
-   "index": "五",
-   "title": "集合框架",
-   "sub": "数组长度死板，集合能长能短：List 有序、Set 去重、Map 按名取值。",
-   "sections": [
-    {
-     "h4": "1. List / Set / Map",
-     "body": "<div class=\"md\"><pre><code>ArrayList&lt;String&gt; list = new ArrayList&lt;&gt;();\nlist.add(\"苹果\");\nlist.add(\"香蕉\");\nHashMap&lt;String, Integer&gt; map = new HashMap&lt;&gt;();\nmap.put(\"苹果\", 5);\nint n = map.get(\"苹果\");   // n = 5</code></pre></div>"
-    },
-    {
-     "h4": "2. 遍历集合",
-     "body": "for-each 循环 `for (String x : list) {...}` 逐个取出元素；泛型 &lt;String&gt; 指定集合里放什么类型，编译期防错。"
-    }
-   ],
-   "terms": [
-    {
-     "name": "ArrayList（List 实现）",
-     "plain": "<b>有序、可重复、长度可变</b>的“动态数组”，用 add 加、get(i) 取、size() 看个数。通俗说：<b>“能自动变长的数组”，排队进场，谁先来谁在前。</b>",
-     "example": "list.add(\"苹果\"); list.add(\"苹果\"); 两个苹果都在，list.get(0) 是第一个苹果。"
-    },
-    {
-     "name": "HashSet（Set 实现）",
-     "plain": "<b>不重复、无序</b>的集合，重复元素自动只留一份。通俗说：<b>“签到表”——同一个人签一百次也只记一个名字。</b>",
-     "example": "往 HashSet 里 add 三次同一个学号，最后 size() 仍然是 1——天然去重，适合统计“有多少个不同客户”。"
-    },
-    {
-     "name": "HashMap（Map 实现）",
-     "plain": "<b>键值对（key-value）容器</b>：用 put(键, 值) 存、get(键) 取值，键不重复。通俗说：<b>“字典/通讯录”——按名字直接翻到号码，不用一页页找。</b>",
-     "example": "map.put(\"苹果\", 5); map.put(\"香蕉\", 3); 想知道苹果销量直接 map.get(\"苹果\") 得 5。"
-    },
-    {
-     "name": "泛型（Generic &lt;T&gt;）",
-     "plain": "在 <b>&lt;尖括号&gt;</b>里指定集合里放什么类型，编译器帮你把关。通俗说：<b>“这个抽屉只许放苹果，放香蕉就报错”。</b>",
-     "example": "ArrayList&lt;String&gt; 只能装字符串；不写泛型则默认为 Object，取出要强转，容易出错。"
-    }
-   ]
-  },
-  {
-   "index": "六",
-   "title": "多线程与输入输出",
-   "sub": "让程序“同时干几件事”，并能读写硬盘上的真实经管数据文件。",
-   "sections": [
-    {
-     "h4": "1. 多线程两种实现方式",
-     "body": "<div class=\"md\"><pre><code>class MyThread extends Thread {\n    public void run() {\n        System.out.println(\"子线程跑起来了\");\n    }\n}\nnew MyThread().start();   // 启动线程，自动调用 run()</code></pre></div>"
-    },
-    {
-     "h4": "2. 文件与流",
-     "body": "<b>File</b> 类代表文件/目录路径；读字节用 FileInputStream、写字节用 FileOutputStream；按字符读写文本文件用 FileReader/FileWriter。流用完要 close。"
-    }
-   ],
-   "terms": [
-    {
-     "name": "Thread 与 Runnable",
-     "plain": "写线程两条路：<b>继承 Thread 类</b>重写 run()，或<b>实现 Runnable 接口</b>再交给 Thread。run() 里写线程要干的活。通俗说：<b>run 是“干活内容”，start 才是“真的开工”。</b>",
-     "example": "直接调 run() 只是普通方法调用，不新开线程；必须 new MyThread().start() 才会并发执行。"
-    },
-    {
-     "name": "synchronized 同步",
-     "plain": "多个线程抢同一个数据时会出错，<b>synchronized 给方法/代码块“上锁”，同一时刻只放一个线程进来</b>。通俗说：<b>“公共厕所门”——一个人进去反锁，出来才放行下一个。</b>",
-     "example": "两个线程同时给 count++ 可能丢更新；加 synchronized 后排队执行，count 才准确。"
+     "name": "throw 与 throws",
+     "plain": "好比<b>throw 是「扔出去」（方法体内抛一个异常对象），throws 是「挂个牌子」（方法头声明我可能抛什么）</b>——一个动嘴扔，一个动嘴喊。",
+     "example": "if (age &lt; 0) throw new AgeException(\"年龄不合法\");；void checkAge(int age) throws AgeException {...}"
     },
     {
      "name": "File 与流（Stream）",
@@ -357,27 +499,59 @@
  "chapters": [
   {
    "chapter": "第一章",
-   "title": "Java 语言入门与基础语法",
-   "hint": "本章知识清单：JDK/JRE/JVM · main 方法入口 · 8 种基本数据类型 · 数组与下标。以下 3 选择 + 1 填空 + 1 程序阅读题 + 1 编程题覆盖全部知识点。",
+   "title": "Java 语言概述",
+   "hint": "本章知识清单：Java 发展史 · 语言特点（面向对象/跨平台）· JDK/JRE/JVM · 编译运行命令 · 字节码 · 源文件命名。以下 5 选择 + 3 填空 + 1 编程大题覆盖全部知识点。",
    "knowledgePoints": [
+    "发展史",
+    "语言特点",
     "JDK/JRE/JVM",
     "main方法",
-    "基本数据类型",
-    "数组下标",
-    "分支语句",
-    "循环语句",
-    "跳转语句",
-    "一维数组",
-    "二维数组",
-    "字面量后缀",
-    "switch",
-    "数组交换"
+    "字节码",
+    "环境搭建",
+    "源文件命名",
+    "程序开发步骤"
    ],
    "questions": [
     {
      "type": "选择题",
      "difficulty": "easy",
-     "number": "第 1 题",
+     "tags": [
+      "发展史"
+     ],
+     "stem": "<span class=\"q-stem\">Java 语言于 1995 年由 Sun 公司正式推出，其主要创始人被尊称为「Java 之父」，他是（　）。</span>",
+     "options": [
+      "A. 詹姆斯·高斯林（James Gosling）",
+      "B. 丹尼斯·里奇（Dennis Ritchie）",
+      "C. 比尔·盖茨（Bill Gates）",
+      "D. 蒂姆·伯纳斯-李（Tim Berners-Lee）"
+     ],
+     "answer": "<b>A</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><b>詹姆斯·高斯林</b>1991 年在 Sun 公司启动 Green 项目（语言前身叫 Oak），1995 年更名 Java 正式发布；丹尼斯·里奇是 C 语言之父；比尔·盖茨是微软创始人；蒂姆·伯纳斯-李是万维网（WWW）发明人。<b>2010 年甲骨文（Oracle）收购 Sun，Java 现由 Oracle 维护。</b></p>",
+     "kp": "📎 知识点：Java 发展史",
+     "number": "第 1 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "easy",
+     "tags": [
+      "语言特点"
+     ],
+     "stem": "<span class=\"q-stem\">下列不属于 Java 语言特点的是（　）。</span>",
+     "options": [
+      "A. 面向对象",
+      "B. 跨平台：一次编译，到处运行",
+      "C. 支持多线程",
+      "D. 需要程序员手工释放内存"
+     ],
+     "answer": "<b>D</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>Java 有<b>自动垃圾回收（GC）</b>，无用对象由 JVM 自动回收，不需要像 C 语言那样手工 free 内存。面向对象、跨平台、多线程、健壮性、安全性都是 Java 的典型特点。</p>",
+     "kp": "📎 知识点：Java 语言特点",
+     "number": "第 2 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "easy",
+     "number": "第 3 题",
      "tags": [
       "JDK/JRE/JVM"
      ],
@@ -395,7 +569,7 @@
     {
      "type": "选择题",
      "difficulty": "easy",
-     "number": "第 2 题",
+     "number": "第 4 题",
      "tags": [
       "main方法"
      ],
@@ -413,7 +587,115 @@
     {
      "type": "选择题",
      "difficulty": "mid",
-     "number": "第 3 题",
+     "tags": [
+      "JDK/JRE/JVM"
+     ],
+     "stem": "<span class=\"q-stem\">关于 JDK、JRE、JVM 三者的包含关系，正确的是（　）。</span>",
+     "options": [
+      "A. JDK 包含 JRE，JRE 包含 JVM",
+      "B. JVM 包含 JRE，JRE 包含 JDK",
+      "C. JRE 包含 JDK，JDK 包含 JVM",
+      "D. 三者互不包含，各管一摊"
+     ],
+     "answer": "<b>A</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><b>JDK（开发工具包）＝ JRE ＋ 开发工具</b>（javac、javadoc、jar 等）；<b>JRE（运行环境）＝ JVM ＋ 核心类库</b>。装了 JDK 既能开发又能运行；只装 JRE 只能运行。通俗说：JDK 是全家桶，JRE 是「只播放不剪辑」的播放器，JVM 是播放器里核心的解码芯片。</p>",
+     "kp": "📎 知识点：JDK、JRE 与 JVM 的关系",
+     "number": "第 5 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "easy",
+     "tags": [
+      "字节码"
+     ],
+     "stem": "<span class=\"q-stem\">源文件 HelloWorld.java 经编译后生成的字节码文件名是 <span class=\"blank\">HelloWorld.class</span>。</span>",
+     "options": [],
+     "answer": "HelloWorld.class",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>javac 把 .java 源文件编译成 <b>.class 字节码</b>；字节码与平台无关，交给各平台的 JVM 执行，这就是「一次编译，到处运行」。</p>",
+     "kp": "📎 知识点：字节码文件",
+     "number": "第 6 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "tags": [
+      "环境搭建"
+     ],
+     "stem": "<span class=\"q-stem\">想在任何目录下都能直接执行 javac、java 命令，需要把 JDK 安装目录下 <span class=\"blank\">bin</span> 子目录的路径添加到系统环境变量 Path 中。</span>",
+     "options": [],
+     "answer": "bin",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><b>javac.exe 和 java.exe 都在 JDK 安装目录的 bin 子目录里</b>（老师课件原话）。把 bin 路径加入 Path 后，命令行在任意位置都能找到这两个命令；JDK 1.5 之后 classpath 一般不再必须配置。</p>",
+     "kp": "📎 知识点：环境搭建 · Path 配置",
+     "number": "第 7 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "tags": [
+      "源文件命名"
+     ],
+     "stem": "<span class=\"q-stem\">如果一个源文件中有 public 类，那么源文件的主文件名必须与 <span class=\"blank\">该 public 类的类名</span> 完全相同（区分大小写），扩展名为 .java。</span>",
+     "options": [],
+     "answer": "该 public 类的类名",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>public 类是「对外公开的主类」，Java 规定<b>文件主名必须与其完全一致</b>：public class HelloWorld 就必须存成 HelloWorld.java。一个源文件中可以没有 public 类，但至多一个。</p>",
+     "kp": "📎 知识点：源文件命名规则",
+     "number": "第 8 题"
+    },
+    {
+     "type": "应用题",
+     "difficulty": "mid",
+     "tags": [
+      "程序开发步骤"
+     ],
+     "stem": "<span class=\"q-stem\">编写完整的 Java 应用程序 HelloWorld：在控制台输出两行，第一行是 Hello, World!，第二行是 Java，你好！再依次写出把源文件编译为字节码、运行字节码的两条命令。</span>",
+     "options": [],
+     "answer": "<div class=\"md\"><pre><code>public class HelloWorld {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, World!\");\n        System.out.println(\"Java，你好！\");\n    }\n}</code></pre></div>\n<p>编译、运行命令：</p>\n<div class=\"md\"><pre><code>javac HelloWorld.java\njava HelloWorld</code></pre></div>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>开发一个 Java 程序分三步：<b>①编写源文件（.java），主文件名与 public 类名一致；②javac 编译生成字节码（.class）；③java 命令启动 JVM 运行字节码（运行时不写 .class 后缀）。</b>main 方法是程序入口，签名固定为 public static void main(String[] args)。</p>",
+     "kp": "📎 知识点：程序开发步骤 · 编译与运行",
+     "number": "第 9 题"
+    }
+   ]
+  },
+  {
+   "chapter": "第二章",
+   "title": "基本数据类型",
+   "hint": "本章知识清单：标识符与关键字 · 8 种基本数据类型 · 类型转换 · print/println/printf 与 Scanner。以下 5 选择 + 4 填空 + 1 程序阅读大题覆盖全部知识点。",
+   "knowledgePoints": [
+    "标识符",
+    "关键字",
+    "基本数据类型",
+    "字符类型",
+    "逻辑类型",
+    "字面量后缀",
+    "类型转换",
+    "Scanner输入",
+    "输出语句",
+    "print/println/printf"
+   ],
+   "questions": [
+    {
+     "type": "选择题",
+     "difficulty": "easy",
+     "tags": [
+      "字符类型",
+      "逻辑类型"
+     ],
+     "stem": "<span class=\"q-stem\">关于 char 与 boolean 类型，下列写法正确的是（　）。</span>",
+     "options": [
+      "A. char c = \"A\";",
+      "B. char c = '好';",
+      "C. boolean b = 1;",
+      "D. boolean b = \"true\";"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>char 字面量用<b>单引号</b>且只能是一个字符，\"A\" 是字符串；Java 的 char 用 Unicode 编码、占 2 字节，<b>能存一个汉字</b>（'好' 合法）。boolean 只能取 true 或 false，<b>不能与 0/1 或字符串互相赋值</b>——这一点与 C 语言不同。</p>",
+     "kp": "📎 知识点：字符类型 · 逻辑类型",
+     "number": "第 1 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "number": "第 2 题",
      "tags": [
       "基本数据类型"
      ],
@@ -429,63 +711,40 @@
      "kp": "📎 知识点：8 种基本数据类型"
     },
     {
-     "type": "填空题",
+     "type": "选择题",
      "difficulty": "mid",
-     "number": "第 1 题",
      "tags": [
-      "数组下标"
+      "标识符"
      ],
-     "stem": "<span class=\"q-stem\">定义 int[] a = new int[5]; 后，数组下标的合法范围是 0 到 <span class=\"blank\">4</span>，a.length 的值是 5。</span>",
-     "options": [],
-     "answer": "4",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>长度为 5 的数组，下标从 0 开始，合法下标是 0,1,2,3,4——“第一号抽屉叫 0 号”。访问 a[5] 会抛 ArrayIndexOutOfBoundsException（下标越界异常）。</p>",
-     "kp": "📎 知识点：数组下标从 0 开始"
-    },
-    {
-     "type": "应用题",
-     "difficulty": "mid",
-     "number": "第 1 题",
-     "tags": [
-      "程序阅读",
-      "数组遍历"
+     "stem": "<span class=\"q-stem\">下列标识符中不合法的是（　）。</span>",
+     "options": [
+      "A. 小狗",
+      "B. _sys_var1",
+      "C. 2Sun",
+      "D. $change"
      ],
-     "stem": "<span class=\"q-stem\">阅读程序，写出输出结果：</span>\n                <div class=\"md\"><pre><code>int[] a = {10, 20, 30, 40, 50};\nint s = 0;\nfor (int i = 0; i &lt; a.length; i++) {\n    s = s + a[i];\n}\nSystem.out.println(s);</code></pre></div>",
-     "options": [],
-     "answer": "输出 <code>150</code>。",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>循环把 a[0]~a[4] 逐个累加：10+20+30+40+50 = 150。<b>累加器套路：s 先清 0，循环条件 i &lt; a.length（不是 &lt;=，否则越界）。</b>经管类比：5 个门店销售额存入数组，循环累加得总额。</p>",
-     "kp": "📎 知识点：数组遍历 · 累加器"
-    },
-    {
-     "type": "应用题",
-     "difficulty": "hard",
-     "number": "第 2 题",
-     "tags": [
-      "编程",
-      "流程控制"
-     ],
-     "stem": "<span class=\"q-stem\">编写程序：定义一个含 5 个成绩的数组 {85, 92, 78, 90, 66}，遍历求平均分并输出（结果保留整数即可）。</span>",
-     "options": [],
-     "answer": "<div class=\"md\"><pre><code>public class Avg {\n    public static void main(String[] args) {\n        int[] scores = {85, 92, 78, 90, 66};\n        int sum = 0;\n        for (int i = 0; i &lt; scores.length; i++) {\n            sum = sum + scores[i];\n        }\n        System.out.println(sum / scores.length);\n    }\n}</code></pre></div>",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>三步：<b>①累加器 sum 清 0；②for 循环把每个成绩加进 sum（总和 411）；③总和除以个数 5 得 82（整数除法截断）。</b>注意数组长度用 scores.length，不是写死 5——换数据不用改代码。</p>",
-     "kp": "📎 知识点：数组遍历求和 · 编程题"
+     "answer": "<b>C</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>标识符<b>第一个字符不能是数字</b>，2Sun 以数字开头，非法。Java 内部采用 Unicode 字符集，<b>汉字、日文假名等都可以作标识符</b>，所以「小狗」合法（老师课件原例）；下划线、美元符开头也合法。另外标识符不能是关键字，也不能是 true、false、null。</p>",
+     "kp": "📎 知识点：标识符规则",
+     "number": "第 3 题"
     },
     {
      "type": "选择题",
      "difficulty": "mid",
-     "number": "第 4 题",
      "tags": [
-      "JDK工具"
+      "关键字"
      ],
-     "stem": "<span class=\"q-stem\">下列 JDK 命令中，负责把 <code>.java</code> 源文件编译为 <code>.class</code> 字节码文件的是（　）。</span>",
+     "stem": "<span class=\"q-stem\">下列单词中，不是 Java 关键字的是（　）。</span>",
      "options": [
-      "A. java.exe（运行字节码）",
-      "B. javac.exe（编译源文件）",
-      "C. jar.exe（打包成 jar）",
-      "D. javadoc.exe（生成 API 文档）"
+      "A. class",
+      "B. public",
+      "C. sizeof",
+      "D. static"
      ],
-     "answer": "<b>B</b>",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><b>javac</b> 即 Java compiler，把源文件编译成字节码；<b>java</b> 启动 JVM 运行 class；<b>jar</b> 打包；<b>javadoc</b> 抽取注释生成 API 文档。</p>",
-     "kp": "📎 知识点：JDK 常用工具命令"
+     "answer": "<b>C</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><b>Java 没有 sizeof</b>——因为各基本数据类型所占字节数固定、与平台无关，不需要 sizeof 去测量（老师课件原话）。goto 和 const 是保留关键字（保留但当前无用途）；true、false、null 严格说不是关键字，只是字面常量。</p>",
+     "kp": "📎 知识点：关键字与保留字",
+     "number": "第 4 题"
     },
     {
      "type": "选择题",
@@ -508,22 +767,21 @@
     },
     {
      "type": "填空题",
-     "difficulty": "mid",
-     "number": "第 2 题",
+     "difficulty": "easy",
      "tags": [
-      "Scanner",
-      "import"
+      "print/println/printf"
      ],
-     "stem": "<span class=\"q-stem\">从键盘读取输入，需要在程序顶部导入包：<span class=\"blank\">java.util.Scanner</span>。</span>",
+     "stem": "<span class=\"q-stem\">按「保留两位小数」格式化输出平均分：<span class=\"blank\">System.out.printf(\"平均分：%.2f\", avg);</span>；其中 print 输出不换行，println 输出后换行。</span>",
      "options": [],
-     "answer": "java.util.Scanner",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>Scanner 不在 java.lang 包下，必须显式 <code>import java.util.Scanner;</code> 才能使用。</p>",
-     "kp": "📎 知识点：Scanner 输入 · import 导入"
+     "answer": "System.out.printf(\"平均分：%.2f\", avg);",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>printf 是<b>格式化输出</b>：%d 整数、%f 小数、%.2f 保留两位小数、%s 字符串。print 与 println 的唯一区别是<b>是否换行</b>。</p>",
+     "kp": "📎 知识点：print · println · printf",
+     "number": "第 6 题"
     },
     {
      "type": "填空题",
      "difficulty": "mid",
-     "number": "第 3 题",
+     "number": "第 7 题",
      "tags": [
       "输出语句"
      ],
@@ -534,23 +792,370 @@
      "kp": "📎 知识点：输出语句 println"
     },
     {
-     "type": "应用题",
+     "type": "填空题",
      "difficulty": "mid",
-     "number": "第 3 题",
+     "number": "第 8 题",
      "tags": [
-      "分支条件",
-      "三元运算符"
+      "Scanner输入"
      ],
-     "stem": "<span class=\"q-stem\">补全程序：输入整数 x，若 x 能被 3 或 5 整除，则判断它是否大于 10，结果存入布尔变量 isBig 并输出对应结论。</span><div class=\"md\"><pre><code>Scanner sc = new Scanner(System.in);\nint x = sc.nextInt();\nboolean isBig;\nif( <空1> ){\n    isBig = <空2>;\n    if(isBig){ System.out.println(\"大于10\"); }\n    else{ System.out.println(\"小于10\"); }\n}</code></pre></div>",
+     "stem": "<span class=\"q-stem\">从键盘读取输入，需要在程序顶部导入包：<span class=\"blank\">java.util.Scanner</span>。</span>",
      "options": [],
-     "answer": "<p>空1：<code>x % 3 == 0 || x % 5 == 0</code><br>空2：<code>x &gt; 10 ? true : false;</code>（等价于直接写 <code>x &gt; 10</code>）</p>",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><code>%</code> 取余判断整除；<code>||</code> 逻辑或；三元运算符 <code>条件 ? 真值 : 假值</code>，布尔变量可直接赋条件表达式。</p>",
-     "kp": "📎 知识点：分支条件 · 三元运算符"
+     "answer": "java.util.Scanner",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>Scanner 不在 java.lang 包下，必须显式 <code>import java.util.Scanner;</code> 才能使用。</p>",
+     "kp": "📎 知识点：Scanner 输入 · import 导入"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "tags": [
+      "类型转换"
+     ],
+     "stem": "<span class=\"q-stem\">把 double 赋给 int 必须 <span class=\"blank\">强制类型转换</span>，如 int x = (int)3.99; 结果 x 为 3；而 int 赋给 long 可以自动完成。</span>",
+     "options": [],
+     "answer": "强制类型转换",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>类型转换两条路：<b>自动转换</b>低精度→高精度（byte→short→int→long→float→double），安全不丢数据；<b>强制转换</b>高精度→低精度要写 (目标类型)，并承担丢失精度的后果——3.99 强转 int 后小数被直接截掉得 3（不四舍五入）。</p>",
+     "kp": "📎 知识点：强制类型转换",
+     "number": "第 9 题"
     },
     {
      "type": "应用题",
      "difficulty": "mid",
-     "number": "第 4 题",
+     "tags": [
+      "类型转换",
+      "字符类型"
+     ],
+     "stem": "<span class=\"q-stem\">阅读程序，写出输出结果：</span>\n<div class=\"md\"><pre><code>public class Convert {\n    public static void main(String[] args) {\n        double d = 3.99;\n        int x = (int) d;\n        System.out.println(x);\n        char c = 'A';\n        int y = c + 1;\n        System.out.println(y);\n        System.out.println((char) (c + 1));\n        long big = 100;\n        int small = (int) big;\n        System.out.println(small);\n    }\n}</code></pre></div>",
+     "options": [],
+     "answer": "<p>依次输出：</p>\n<div class=\"md\"><pre><code>3\n66\nB\n100</code></pre></div>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>①double 强转 int <b>直接截断小数</b>：3.99 → 3；②char 参与算术运算时<b>自动提升为 int</b>，'A' 的 Unicode 码值是 65，c+1 得 66；③把 66 强转回 char 就是 'B'——字符与整数可以互相转换；④long 赋给 int 同样需要强转，100 在 int 范围内，结果 100。</p>",
+     "kp": "📎 知识点：强制类型转换 · char 与 int 互转",
+     "number": "第 10 题"
+    }
+   ]
+  },
+  {
+   "chapter": "第三章",
+   "title": "运算符与表达式",
+   "hint": "本章知识清单：算术与自增自减 · 关系/逻辑（短路）· 赋值与复合赋值 · 移位位运算 · 条件运算 · instanceof。以下 5 选择 + 3 填空 + 1 补全程序大题覆盖全部知识点。",
+   "knowledgePoints": [
+    "算术运算符",
+    "自增自减",
+    "逻辑运算符",
+    "短路",
+    "移位运算",
+    "instanceof",
+    "关系运算符",
+    "条件运算符",
+    "复合赋值"
+   ],
+   "questions": [
+    {
+     "type": "选择题",
+     "difficulty": "easy",
+     "tags": [
+      "算术运算符"
+     ],
+     "stem": "<span class=\"q-stem\">下列表达式的值正确的是（　）。</span>",
+     "options": [
+      "A. 5 / 2 的值是 2.5",
+      "B. 5 % 2 的值是 2.5",
+      "C. 5 / 2 的值是 2",
+      "D. 37.2 % 10 无法计算"
+     ],
+     "answer": "<b>C</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>两个整数相除<b>直接舍去小数部分</b>（不四舍五入、不进位），5/2=2；% 是取余，5%2=1；<b>% 的操作数也可以是浮点数</b>：37.2%10=7.2（老师课件原例）。</p>",
+     "kp": "📎 知识点：整数除法与取余",
+     "number": "第 1 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "自增自减"
+     ],
+     "stem": "<span class=\"q-stem\">阅读程序，写出输出（先心算再选）：</span>\n<div class=\"md\"><pre><code>int x = 3;\nint y = x++ + ++x;\nSystem.out.println(y);\nSystem.out.println(x);</code></pre></div>",
+     "options": [
+      "A. 8 和 5",
+      "B. 9 和 5",
+      "C. 8 和 4",
+      "D. 7 和 4"
+     ],
+     "answer": "<b>A</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>x++ <b>先取值再自增</b>：表达式取 3，x 变 4；++x <b>先自增再取值</b>：x 从 4 变 5，表达式取 5；y = 3 + 5 = 8，最终 x = 5。口诀：++ 在前先加后用，++ 在后先用后加。</p>",
+     "kp": "📎 知识点：自增自减运算符",
+     "number": "第 2 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "逻辑运算符",
+      "短路"
+     ],
+     "stem": "<span class=\"q-stem\">阅读程序，运行结果是（　）。</span>\n<div class=\"md\"><pre><code>int n = 0;\nboolean r = (n != 0) &amp;&amp; (10 / n &gt; 1);\nSystem.out.println(r);</code></pre></div>",
+     "options": [
+      "A. 输出 false，且不会发生除零异常",
+      "B. 抛出 ArithmeticException",
+      "C. 输出 true",
+      "D. 编译错误"
+     ],
+     "answer": "<b>A</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><b>&amp;&amp; 具有短路功能：左边为 false 时右边不再计算</b>——10/n 根本没执行，所以不会除零异常，r 为 false。若把 &amp;&amp; 换成不短路的 &amp;，右边会执行并抛出算术异常。同理 || 左边为 true 时右边短路。</p>",
+     "kp": "📎 知识点：逻辑运算符 · 短路求值",
+     "number": "第 3 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "移位运算"
+     ],
+     "stem": "<span class=\"q-stem\">表达式 2 &lt;&lt; 3 的值是（　）。</span>",
+     "options": [
+      "A. 6",
+      "B. 8",
+      "C. 16",
+      "D. 64"
+     ],
+     "answer": "<b>C</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>左移一位相当于乘 2：<b>2&lt;&lt;3 = 2×2³ = 16</b>。右移 &gt;&gt; 相当于除以 2 的 n 次方（往小取整）。位运算 &amp;、|、^、~ 按二进制位运算，比乘除法快。</p>",
+     "kp": "📎 知识点：移位与位运算",
+     "number": "第 4 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "instanceof"
+     ],
+     "stem": "<span class=\"q-stem\">关于 instanceof 运算符，下列说法正确的是（　）。</span>",
+     "options": [
+      "A. 判断对象是否是某个类（或其父类、接口）的实例，结果是 boolean",
+      "B. 比较两个对象的内容是否相等",
+      "C. 判断两个引用是否指向同一个对象",
+      "D. 只能用于基本数据类型"
+     ],
+     "answer": "<b>A</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>用法：对象 instanceof 类型。如 Person p = new Student(); 时，p instanceof Student 为 true，p instanceof Person 也为 true（子类实例当然也是父类类型）。<b>常在强制类型转换前先用 instanceof 检查，防止 ClassCastException</b>。</p>",
+     "kp": "📎 知识点：instanceof 运算符",
+     "number": "第 5 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "easy",
+     "tags": [
+      "关系运算符"
+     ],
+     "stem": "<span class=\"q-stem\">关系运算符（&gt;、&lt;、==、!= 等）的运算结果是 <span class=\"blank\">boolean</span> 类型，值只能是 true 或 false。</span>",
+     "options": [],
+     "answer": "boolean",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>关系运算的结果是布尔值，只能交给 boolean 变量或作 if/while 的条件。注意 <b>== 才是「相等」判断</b>，别误写成 =（赋值）。</p>",
+     "kp": "📎 知识点：关系运算符",
+     "number": "第 6 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "easy",
+     "tags": [
+      "条件运算符"
+     ],
+     "stem": "<span class=\"q-stem\">用条件运算符求较大值：int max = (a &gt; b) <span class=\"blank\">?</span> a <span class=\"blank\">:</span> b;。</span>",
+     "options": [],
+     "answer": "? 和 :（条件运算符的两个符号）",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>条件运算符是 Java 唯一的三目运算符：<b>条件 ? 值1 : 值2</b>，条件为 true 取值1，否则取值2，等价于 if-else 赋值的简写。</p>",
+     "kp": "📎 知识点：条件运算符",
+     "number": "第 7 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "tags": [
+      "复合赋值"
+     ],
+     "stem": "<span class=\"q-stem\">byte x = 3; 执行 x += 10; 后 x 的值是 <span class=\"blank\">13</span>；复合赋值隐含强制类型转换，等价于 x = (byte)(x + 10)，而写成 x = x + 10 反而编译报错。</span>",
+     "options": [],
+     "answer": "13",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>x += 10 不是简单展开成 x = x + 10，而是<b>自带一次强制类型转换</b>：x = (byte)(x+10)。x+10 是 int，直接赋给 byte 会报错，但复合赋值帮转了（老师课件考点）。常见复合赋值还有 -=、*=、/=、%=。</p>",
+     "kp": "📎 知识点：复合赋值运算符",
+     "number": "第 8 题"
+    },
+    {
+     "type": "应用题",
+     "difficulty": "mid",
+     "number": "第 9 题",
+     "tags": [
+      "条件运算符",
+      "关系运算符",
+      "分支条件"
+     ],
+     "stem": "<span class=\"q-stem\">补全程序：输入整数 x，若 x 能被 3 或 5 整除，则判断它是否大于 10，结果存入布尔变量 isBig 并输出对应结论。</span><div class=\"md\"><pre><code>Scanner sc = new Scanner(System.in);\nint x = sc.nextInt();\nboolean isBig;\nif( &lt;空1&gt; ){\n    isBig = &lt;空2&gt;;\n    if(isBig){ System.out.println(\"大于10\"); }\n    else{ System.out.println(\"小于10\"); }\n}</code></pre></div>",
+     "options": [],
+     "answer": "<p>空1：<code>x % 3 == 0 || x % 5 == 0</code><br>空2：<code>x &gt; 10 ? true : false;</code>（等价于直接写 <code>x &gt; 10</code>）</p>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><code>%</code> 取余判断整除；<code>||</code> 逻辑或；三元运算符 <code>条件 ? 真值 : 假值</code>，布尔变量可直接赋条件表达式。</p>",
+     "kp": "📎 知识点：分支条件 · 三元运算符"
+    }
+   ]
+  },
+  {
+   "chapter": "第四章",
+   "title": "语句",
+   "hint": "本章知识清单：if/switch 分支 · for/while/do-while 循环 · break/continue 跳转。以下 5 选择 + 3 填空 + 3 编程大题覆盖全部知识点。",
+   "knowledgePoints": [
+    "if-else",
+    "switch",
+    "for循环",
+    "while与do-while",
+    "break与continue",
+    "嵌套循环"
+   ],
+   "questions": [
+    {
+     "type": "选择题",
+     "difficulty": "easy",
+     "tags": [
+      "if-else"
+     ],
+     "stem": "<span class=\"q-stem\">关于 if-else 语句，下列说法正确的是（　）。</span>",
+     "options": [
+      "A. else 总是与它前面最近的、尚未配对的 if 配对",
+      "B. if 的条件表达式结果是 int 类型",
+      "C. else 可以脱离 if 单独使用",
+      "D. if-else 不允许嵌套"
+     ],
+     "answer": "<b>A</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>if 的条件必须是 <b>boolean 表达式</b>（不能像 C 语言那样用整数当条件）；else 就近配对——需要改变配对关系时用大括号 {} 明确范围；if-else 可以多层嵌套，实现分段判断。</p>",
+     "kp": "📎 知识点：if-else 分支",
+     "number": "第 1 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "easy",
+     "tags": [
+      "break与continue"
+     ],
+     "stem": "<span class=\"q-stem\">break 与 continue 的区别是（　）。</span>",
+     "options": [
+      "A. 没有区别，可以互换",
+      "B. break 结束整个循环，continue 跳过本次循环体进入下一次",
+      "C. continue 结束整个循环",
+      "D. break 只能用于循环，continue 只能用于 switch"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><b>break 跳出当前整层循环</b>（也可用于 switch 结束某个 case）；<b>continue 只结束本次循环体</b>，回到条件判断继续下一轮。通俗说：break 是「提前退场」，continue 是「跳过这一集接着看下一集」。</p>",
+     "kp": "📎 知识点：break 与 continue",
+     "number": "第 2 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "switch"
+     ],
+     "stem": "<span class=\"q-stem\">关于 switch 语句，下列说法错误的是（　）。</span>",
+     "options": [
+      "A. 各 case 后的常量值不能重复",
+      "B. 匹配的 case 若没有 break，会继续执行后面的 case（穿透）",
+      "C. switch 表达式可以是 double 类型",
+      "D. default 在所有 case 都不匹配时执行"
+     ],
+     "answer": "<b>C</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>switch 表达式允许 <b>byte、short、char、int 及其包装类、枚举和 String（Java 7 起）</b>，<b>不允许 long、float、double、boolean</b>。case 不写 break 就会「穿透」到下一个 case 继续执行——有时故意利用穿透连写多个 case。</p>",
+     "kp": "📎 知识点：switch 分支",
+     "number": "第 3 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "while与do-while"
+     ],
+     "stem": "<span class=\"q-stem\">关于 while 与 do-while，下列说法正确的是（　）。</span>",
+     "options": [
+      "A. 两者完全等价，可以随意互换",
+      "B. do-while 的循环体至少执行一次，while 可能一次都不执行",
+      "C. while 的循环体至少执行一次",
+      "D. do-while 的 while(条件) 后面的分号可以省略"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>while <b>先判断后执行</b>，条件一开始就不成立则一次都不跑；do-while <b>先执行一次再判断</b>，至少跑一遍，且末尾 <b>while(条件); 的分号不能少</b>。</p>",
+     "kp": "📎 知识点：while 与 do-while",
+     "number": "第 4 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "for循环"
+     ],
+     "stem": "<span class=\"q-stem\">执行 for (int i = 0; i &lt; 10; i += 3) { count++; } 后，循环体共执行（　）次。</span>",
+     "options": [
+      "A. 3 次",
+      "B. 4 次",
+      "C. 9 次",
+      "D. 10 次"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>把 i 的取值序列列出来：0、3、6、9，各执行一次；i 变 12 时 12&lt;10 不成立，循环结束——共 <b>4 次</b>。数循环次数别靠感觉，把变量取值一个个列出来最稳。</p>",
+     "kp": "📎 知识点：for 循环执行次数",
+     "number": "第 5 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "easy",
+     "tags": [
+      "while与do-while"
+     ],
+     "stem": "<span class=\"q-stem\">do-while 循环的循环体至少执行 <span class=\"blank\">1</span> 次，且末尾 while(条件) 后的分号不能省略。</span>",
+     "options": [],
+     "answer": "1（一）次",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>do-while 结构是 do { 循环体 } while(条件);——「先斩后奏」，先干一遍再问「还要继续吗」。</p>",
+     "kp": "📎 知识点：do-while 至少执行一次",
+     "number": "第 6 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "tags": [
+      "for循环"
+     ],
+     "stem": "<span class=\"q-stem\">for 循环括号内用两个分号分成三部分，依次是：初始化表达式、<span class=\"blank\">循环条件</span>（boolean 型）、更新表达式。</span>",
+     "options": [],
+     "answer": "循环条件",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>for (初始化; 条件; 更新) { 循环体 }：先初始化一次，再反复「判断条件 → 执行循环体 → 更新」，条件为 false 时退出。</p>",
+     "kp": "📎 知识点：for 循环结构",
+     "number": "第 7 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "tags": [
+      "switch"
+     ],
+     "stem": "<span class=\"q-stem\">switch 中匹配的 case 里若没有 <span class=\"blank\">break</span>，程序会继续向下执行后续 case 的语句，直到遇到 break 或 switch 结束（即「case 穿透」）。</span>",
+     "options": [],
+     "answer": "break",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>穿透有时是 bug（忘写 break），有时是技巧——多个 case 共用一段代码时故意连写：case 3: case 4: case 5: System.out.println(\"春季\"); break;</p>",
+     "kp": "📎 知识点：case 穿透",
+     "number": "第 8 题"
+    },
+    {
+     "type": "应用题",
+     "difficulty": "mid",
+     "number": "第 9 题",
+     "tags": [
+      "if-else",
+      "分支语句"
+     ],
+     "stem": "<span class=\"q-stem\">输入年龄，输出少年(0-19)/青年(20-39)/中年(40-59)/老年(60+)；小于 1 或大于 120 输出“用户输入的年龄有误。”例：25→这个人是青年。-5→用户输入的年龄有误。</span>",
+     "options": [],
+     "answer": "<div class=\"md\"><pre><code>import java.util.Scanner;\npublic class Age {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int age = sc.nextInt();\n        if (age &lt; 1 || age &gt; 120) {\n            System.out.println(\"用户输入的年龄有误。\");\n        } else if (age &lt;= 19) {\n            System.out.println(\"这个人是少年。\");\n        } else if (age &lt;= 39) {\n            System.out.println(\"这个人是青年。\");\n        } else if (age &lt;= 59) {\n            System.out.println(\"这个人是中年。\");\n        } else {\n            System.out.println(\"这个人是老年。\");\n        }\n    }\n}</code></pre></div>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>先用 <code>||</code> 拦截非法年龄；再用 if-else if 按区间分段，区间从上到下依次缩小，避免重复判断下界。</p>",
+     "kp": "📎 知识点：if-else 分支"
+    },
+    {
+     "type": "应用题",
+     "difficulty": "mid",
+     "number": "第 10 题",
      "tags": [
       "switch",
       "分支语句"
@@ -564,131 +1169,225 @@
     {
      "type": "应用题",
      "difficulty": "mid",
-     "number": "第 5 题",
-     "tags": [
-      "循环语句",
-      "阶乘"
-     ],
-     "stem": "<span class=\"q-stem\">计算 2!、4!、6!、10!，结果每行输出一个，无输入。预期输出：2 / 24 / 720 / 3628800。</span>",
-     "options": [],
-     "answer": "<div class=\"md\"><pre><code>public class Factorial {\n    public static void main(String[] args) {\n        int[] nums = {2, 4, 6, 10};\n        for (int n : nums) {\n            long jc = 1;\n            for (int i = 1; i <= n; i++) jc *= i;\n            System.out.println(jc);\n        }\n    }\n}</code></pre></div>",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>阶乘 n!=1×2×…×n；外层遍历待求的数，内层从 1 累乘到 n。结果较大用 <code>long</code> 防止溢出。</p>",
-     "kp": "📎 知识点：循环语句 · 阶乘"
-    },
-    {
-     "type": "应用题",
-     "difficulty": "mid",
-     "number": "第 6 题",
-     "tags": [
-      "循环",
-      "跳转语句"
-     ],
-     "stem": "<span class=\"q-stem\">用循环与跳转语句求 1~100 中所有奇数之和（1+3+5+…+99）并打印。结果为 2500。</span>",
-     "options": [],
-     "answer": "<div class=\"md\"><pre><code>public class OddSum {\n    public static void main(String[] args) {\n        int sum = 0;\n        for (int i = 1; i <= 100; i++) {\n            if (i % 2 == 0) continue;   // 偶数跳过本次\n            sum += i;\n        }\n        System.out.println(sum);\n    }\n}</code></pre></div>",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><code>continue</code> 跳过本次循环进入下一次；遇到偶数不累加，只把奇数加入 sum。也可直接步长为 2 累加。</p>",
-     "kp": "📎 知识点：循环 · 跳转语句 continue"
-    },
-    {
-     "type": "应用题",
-     "difficulty": "mid",
-     "number": "第 7 题",
-     "tags": [
-      "if-else",
-      "分支语句"
-     ],
-     "stem": "<span class=\"q-stem\">输入年龄，输出少年(0-19)/青年(20-39)/中年(40-59)/老年(60+)；小于 1 或大于 120 输出“用户输入的年龄有误。”例：25→这个人是青年。-5→用户输入的年龄有误。</span>",
-     "options": [],
-     "answer": "<div class=\"md\"><pre><code>import java.util.Scanner;\npublic class Age {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int age = sc.nextInt();\n        if (age < 1 || age > 120) {\n            System.out.println(\"用户输入的年龄有误。\");\n        } else if (age <= 19) {\n            System.out.println(\"这个人是少年。\");\n        } else if (age <= 39) {\n            System.out.println(\"这个人是青年。\");\n        } else if (age <= 59) {\n            System.out.println(\"这个人是中年。\");\n        } else {\n            System.out.println(\"这个人是老年。\");\n        }\n    }\n}</code></pre></div>",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>先用 <code>||</code> 拦截非法年龄；再用 if-else if 按区间分段，区间从上到下依次缩小，避免重复判断下界。</p>",
-     "kp": "📎 知识点：if-else 分支"
-    },
-    {
-     "type": "应用题",
-     "difficulty": "mid",
-     "number": "第 8 题",
+     "number": "第 11 题",
      "tags": [
       "嵌套循环"
      ],
      "stem": "<span class=\"q-stem\">用嵌套循环输出 5 行星号等边三角形（每行先打印前导空格，再打印 <code>* </code>）。</span>",
      "options": [],
-     "answer": "<div class=\"md\"><pre><code>public class Triangle {\n    public static void main(String[] args) {\n        for (int i = 1; i <= 5; i++) {\n            for (int j = 1; j <= 5 - i; j++) System.out.print(\" \");\n            for (int k = 1; k <= i; k++) System.out.print(\"* \");\n            System.out.println();\n        }\n    }\n}</code></pre></div>",
+     "answer": "<div class=\"md\"><pre><code>public class Triangle {\n    public static void main(String[] args) {\n        for (int i = 1; i &lt;= 5; i++) {\n            for (int j = 1; j &lt;= 5 - i; j++) System.out.print(\" \");\n            for (int k = 1; k &lt;= i; k++) System.out.print(\"* \");\n            System.out.println();\n        }\n    }\n}</code></pre></div>",
      "explain": "<span class=\"ans-label\">详细解析</span>\n<p>外层控制行号 i；内层第一个循环补前导空格（越靠上空格越多），第二个循环打印星号；每行结束换行。</p>",
      "kp": "📎 知识点：嵌套循环"
+    }
+   ]
+  },
+  {
+   "chapter": "第五章",
+   "title": "数组",
+   "hint": "本章知识清单：声明创建 · 初始化与默认值 · length 与遍历 · 引用赋值 · 二维数组 · 矩阵转置。以下 5 选择 + 3 填空 + 3 大题覆盖全部知识点。",
+   "knowledgePoints": [
+    "数组声明与创建",
+    "数组初始化",
+    "数组默认值",
+    "数组长度",
+    "数组下标",
+    "数组引用赋值",
+    "二维数组",
+    "数组遍历",
+    "数组统计",
+    "矩阵转置"
+   ],
+   "questions": [
+    {
+     "type": "选择题",
+     "difficulty": "easy",
+     "tags": [
+      "数组声明与创建"
+     ],
+     "stem": "<span class=\"q-stem\">下列数组的声明与创建正确的是（　）。</span>",
+     "options": [
+      "A. int a[5];",
+      "B. int[] a = new int[5];",
+      "C. int[5] a = new int[];",
+      "D. int[] a = new int[5]{1,2,3,4,5};"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>Java 的方括号里<b>不能写长度</b>（int a[5] 是 C 语言写法，Java 编译不过）；创建用 new int[5] 指定长度；D 既写长度又给元素，非法——静态初始化要么 new int[]{1,2,3}，要么直接 {1,2,3}（仅限声明的同时）。</p>",
+     "kp": "📎 知识点：数组的声明与创建",
+     "number": "第 1 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "easy",
+     "tags": [
+      "数组默认值"
+     ],
+     "stem": "<span class=\"q-stem\">执行 int[] a = new int[3]; 后，a[0] 的值是（　）。</span>",
+     "options": [
+      "A. 不确定",
+      "B. 0",
+      "C. null",
+      "D. 编译错误"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>new 出来的数组元素自动取<b>默认值</b>：整型 0、浮点 0.0、boolean false、char 空字符、引用类型 null。所以 a[0] 是 0。</p>",
+     "kp": "📎 知识点：数组元素默认值",
+     "number": "第 2 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "easy",
+     "tags": [
+      "数组长度"
+     ],
+     "stem": "<span class=\"q-stem\">求数组 int[] a = new int[7]; 的元素个数，正确写法是（　）。</span>",
+     "options": [
+      "A. a.length()",
+      "B. a.length",
+      "C. a.size()",
+      "D. length(a)"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>数组的 length 是<b>属性，不加括号</b>；String 的 length() 是<b>方法，要加括号</b>；集合（如 ArrayList）用 size()。三兄弟长得像，别混。</p>",
+     "kp": "📎 知识点：数组长度 length",
+     "number": "第 3 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "数组初始化"
+     ],
+     "stem": "<span class=\"q-stem\">下列数组初始化写法正确的是（　）。</span>",
+     "options": [
+      "A. int[] a = new int[3]{1,2,3};",
+      "B. int[] a; a = {1,2,3};",
+      "C. int[] a = new int[]{1,2,3};",
+      "D. int[] a = new int[];"
+     ],
+     "answer": "<b>C</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>A 既写长度又写元素，非法；B 的 {1,2,3} 简写<b>只能在声明的同时用</b>，先声明后赋值必须写 a = new int[]{1,2,3};；D 什么都没给，非法。</p>",
+     "kp": "📎 知识点：数组静态初始化",
+     "number": "第 4 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "hard",
+     "tags": [
+      "二维数组"
+     ],
+     "stem": "<span class=\"q-stem\">下列二维数组声明中，编译不能通过的是（　）。</span>",
+     "options": [
+      "A. int[][] m = new int[3][];",
+      "B. int[][] m = new int[3][2];",
+      "C. int[][] m = new int[][3];",
+      "D. int[][] m = {{1,2},{3,4}};"
+     ],
+     "answer": "<b>C</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>二维数组是「数组的数组」，可以只指定行数（A 合法，各行之后单独 new），<b>但不能只指定列数</b>，new int[][3] 编译报错。B 指定 3 行 2 列；D 是静态初始化。m.length 得行数 3，m[0].length 得第 0 行的列数。</p>",
+     "kp": "📎 知识点：二维数组声明",
+     "number": "第 5 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "number": "第 6 题",
+     "tags": [
+      "数组下标"
+     ],
+     "stem": "<span class=\"q-stem\">定义 int[] a = new int[5]; 后，数组下标的合法范围是 0 到 <span class=\"blank\">4</span>，a.length 的值是 5。</span>",
+     "options": [],
+     "answer": "4",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>长度为 5 的数组，下标从 0 开始，合法下标是 0,1,2,3,4——“第一号抽屉叫 0 号”。访问 a[5] 会抛 ArrayIndexOutOfBoundsException（下标越界异常）。</p>",
+     "kp": "📎 知识点：数组下标从 0 开始"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "tags": [
+      "二维数组",
+      "数组长度"
+     ],
+     "stem": "<span class=\"q-stem\">int[][] m = new int[4][6]; 则 m.length 的值是 <span class=\"blank\">4</span>，m[1].length 的值是 6。</span>",
+     "options": [],
+     "answer": "4",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>二维数组的 m.length 是<b>行数</b>，m[i].length 是第 i 行的<b>列数</b>——因为每一行本身就是一个一维数组。</p>",
+     "kp": "📎 知识点：二维数组的 length",
+     "number": "第 7 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "tags": [
+      "数组引用赋值"
+     ],
+     "stem": "<span class=\"q-stem\">数组变量保存的是数组对象的地址：执行 int[] b = a; 后修改 b[0]，a[0] 会 <span class=\"blank\">随之改变</span>，因为两个引用指向同一个数组。</span>",
+     "options": [],
+     "answer": "随之改变（一并被修改）",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>b = a 复制的是<b>地址</b>，不是元素。好比两张便利贴贴在同一个盒子上：从 b 这张贴纸打开盒子改了东西，从 a 打开看到的也是改过的。</p>",
+     "kp": "📎 知识点：数组引用赋值",
+     "number": "第 8 题"
     },
     {
      "type": "应用题",
      "difficulty": "mid",
      "number": "第 9 题",
      "tags": [
-      "循环",
-      "运算符"
+      "程序阅读",
+      "数组遍历"
      ],
-     "stem": "<span class=\"q-stem\">输入任意正整数，计算其各位数字之和并输出。例：23456 → 20。</span>",
+     "stem": "<span class=\"q-stem\">阅读程序，写出输出结果：</span>\n                <div class=\"md\"><pre><code>int[] a = {10, 20, 30, 40, 50};\nint s = 0;\nfor (int i = 0; i &lt; a.length; i++) {\n    s = s + a[i];\n}\nSystem.out.println(s);</code></pre></div>",
      "options": [],
-     "answer": "<div class=\"md\"><pre><code>import java.util.Scanner;\npublic class DigitSum {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int sum = 0;\n        while (n > 0) {\n            sum += n % 10;   // 取个位\n            n /= 10;         // 去掉个位\n        }\n        System.out.println(sum);\n    }\n}</code></pre></div>",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><code>n % 10</code> 取出个位数字累加，<code>n / 10</code> 把数右移一位；循环到 n 为 0 即拆完所有位。</p>",
-     "kp": "📎 知识点：循环 · 运算符（%10 取位、/10 去位）"
+     "answer": "输出 <code>150</code>。",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>循环把 a[0]~a[4] 逐个累加：10+20+30+40+50 = 150。<b>累加器套路：s 先清 0，循环条件 i &lt; a.length（不是 &lt;=，否则越界）。</b>经管类比：5 个门店销售额存入数组，循环累加得总额。</p>",
+     "kp": "📎 知识点：数组遍历 · 累加器"
     },
     {
      "type": "应用题",
      "difficulty": "mid",
      "number": "第 10 题",
      "tags": [
-      "一维数组",
-      "遍历统计"
+      "数组遍历",
+      "数组统计"
      ],
      "stem": "<span class=\"q-stem\">数组 {1,4,6,2,8,3,5,9,7}，输出平均值及大于该平均值的元素个数。格式：“平均值为：X”“大于该平均值的元素个数：X”。</span>",
      "options": [],
-     "answer": "<div class=\"md\"><pre><code>public class ArrAvg {\n    public static void main(String[] args) {\n        int[] arr = {1, 4, 6, 2, 8, 3, 5, 9, 7};\n        int sum = 0, count = 0;\n        for (int v : arr) sum += v;\n        double avg = (double) sum / arr.length;\n        for (int v : arr) if (v > avg) count++;\n        System.out.println(\"平均值为：\" + avg);\n        System.out.println(\"大于该平均值的元素个数：\" + count);\n    }\n}</code></pre></div>",
+     "answer": "<div class=\"md\"><pre><code>public class ArrAvg {\n    public static void main(String[] args) {\n        int[] arr = {1, 4, 6, 2, 8, 3, 5, 9, 7};\n        int sum = 0, count = 0;\n        for (int v : arr) sum += v;\n        double avg = (double) sum / arr.length;\n        for (int v : arr) if (v &gt; avg) count++;\n        System.out.println(\"平均值为：\" + avg);\n        System.out.println(\"大于该平均值的元素个数：\" + count);\n    }\n}</code></pre></div>",
      "explain": "<span class=\"ans-label\">详细解析</span>\n<p>第一遍遍历求和，转 double 求平均；第二遍遍历统计大于平均值的个数。注意整数除法会截断，要先强制转 double。</p>",
      "kp": "📎 知识点：一维数组遍历统计"
     },
     {
      "type": "应用题",
-     "difficulty": "mid",
-     "number": "第 11 题",
-     "tags": [
-      "一维数组",
-      "数组交换",
-      "Arrays"
-     ],
-     "stem": "<span class=\"q-stem\">输入 7 个 int，将数组首尾两两交换（第 1 个与最后 1 个交换，依此类推），用 <code>Arrays.toString()</code> 输出。例：1 2 3 4 5 6 7 → [7, 6, 5, 4, 3, 2, 1]。</span>",
-     "options": [],
-     "answer": "<div class=\"md\"><pre><code>import java.util.Scanner;\nimport java.util.Arrays;\npublic class ReverseArr {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int[] arr = new int[7];\n        for (int i = 0; i < 7; i++) arr[i] = sc.nextInt();\n        for (int i = 0; i < arr.length / 2; i++) {\n            int t = arr[i];\n            arr[i] = arr[arr.length - 1 - i];\n            arr[arr.length - 1 - i] = t;\n        }\n        System.out.println(\"交换后的数组：\" + Arrays.toString(arr));\n    }\n}</code></pre></div>",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>只需遍历到数组一半，对称位置 <code>i</code> 与 <code>len-1-i</code> 交换；<code>Arrays.toString(arr)</code> 直接把数组转成 [a, b, c] 形式字符串。</p>",
-     "kp": "📎 知识点：一维数组交换 · Arrays.toString"
-    },
-    {
-     "type": "应用题",
      "difficulty": "hard",
-     "number": "第 12 题",
+     "number": "第 11 题",
      "tags": [
       "二维数组",
       "矩阵转置"
      ],
      "stem": "<span class=\"q-stem\">输入 n、m 及 n×m 整数矩阵，输出其转置矩阵，值用空格隔开。样例：3 行 2 列输入 → 2 行 3 列输出。</span>",
      "options": [],
-     "answer": "<div class=\"md\"><pre><code>import java.util.Scanner;\npublic class Transpose {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), m = sc.nextInt();\n        int[][] mat = new int[n][m];\n        for (int i = 0; i < n; i++)\n            for (int j = 0; j < m; j++) mat[i][j] = sc.nextInt();\n        for (int j = 0; j < m; j++) {\n            for (int i = 0; i < n; i++) System.out.print(mat[i][j] + \" \");\n            System.out.println();\n        }\n    }\n}</code></pre></div>",
+     "answer": "<div class=\"md\"><pre><code>import java.util.Scanner;\npublic class Transpose {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), m = sc.nextInt();\n        int[][] mat = new int[n][m];\n        for (int i = 0; i &lt; n; i++)\n            for (int j = 0; j &lt; m; j++) mat[i][j] = sc.nextInt();\n        for (int j = 0; j &lt; m; j++) {\n            for (int i = 0; i &lt; n; i++) System.out.print(mat[i][j] + \" \");\n            System.out.println();\n        }\n    }\n}</code></pre></div>",
      "explain": "<span class=\"ans-label\">详细解析</span>\n<p>转置就是行列互换：原 mat[i][j] 放到新矩阵的 (j, i) 位置。输出时外层遍历原列号 j、内层遍历原行号 i 即可。</p>",
      "kp": "📎 知识点：二维数组 · 矩阵转置"
     }
    ]
   },
   {
-   "chapter": "第二章",
-   "title": "面向对象基础",
-   "hint": "本章知识清单：类与对象 · 构造方法 · 封装 private · this 引用 · static。以下 3 选择 + 1 填空 + 1 程序阅读题 + 1 简答题覆盖全部知识点。",
+   "chapter": "第六章",
+   "title": "类与对象",
+   "hint": "本章知识清单：类与对象 · 三大特性 · 构造方法 · 封装与访问权限 · this/static/final · 方法重载 · 参数传值。以下 5 选择 + 3 填空 + 6 大题覆盖全部知识点。",
    "knowledgePoints": [
     "类与对象",
+    "面向对象三大特性",
     "构造方法",
     "封装",
+    "方法重载",
     "this引用",
     "static",
-    "方法重载",
-    "static final常量",
-    "值传递",
-    "final"
+    "final",
+    "参数传值",
+    "引用与实体",
+    "访问权限修饰符"
    ],
    "questions": [
     {
@@ -714,24 +1413,6 @@
      "difficulty": "mid",
      "number": "第 2 题",
      "tags": [
-      "构造方法"
-     ],
-     "stem": "<span class=\"q-stem\">关于构造方法，下列说法错误的是（　）。</span>",
-     "options": [
-      "A. 方法名必须与类名完全相同",
-      "B. 没有返回值类型（连 void 都不写）",
-      "C. 在 new 对象时自动调用",
-      "D. 必须手动调用才能执行"
-     ],
-     "answer": "<b>D</b>",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>构造方法<b>在 new 对象时自动调用</b>，不用手动调，也不能手动调。它与类同名、无返回值类型，作用是给对象属性赋初值。D 说反了。</p>",
-     "kp": "📎 知识点：构造方法特征"
-    },
-    {
-     "type": "选择题",
-     "difficulty": "mid",
-     "number": "第 3 题",
-     "tags": [
       "封装"
      ],
      "stem": "<span class=\"q-stem\">把类的字段声明为 private，再提供 public 的 get/set 方法，这体现了面向对象的（　）。</span>",
@@ -746,49 +1427,9 @@
      "kp": "📎 知识点：封装 private + getter/setter"
     },
     {
-     "type": "填空题",
-     "difficulty": "mid",
-     "number": "第 1 题",
-     "tags": [
-      "static"
-     ],
-     "stem": "<span class=\"q-stem\">被 <span class=\"blank\">static</span> 修饰的成员属于类本身，被所有对象共享，可用“类名.成员”直接访问。</span>",
-     "options": [],
-     "answer": "static",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>static 成员存在“方法区”，全班共用一份。经典用途：static int count 统计一共 new 了多少个对象。main 方法本身就是 static——因为 JVM 不 new 对象就想调它。</p>",
-     "kp": "📎 知识点：static 成员属于类"
-    },
-    {
-     "type": "应用题",
-     "difficulty": "mid",
-     "number": "第 1 题",
-     "tags": [
-      "程序阅读",
-      "构造方法"
-     ],
-     "stem": "<span class=\"q-stem\">阅读程序，写出输出：</span>\n                <div class=\"md\"><pre><code>class Student {\n    String name;\n    public Student(String n) { name = n; }\n    void sayHi() { System.out.println(\"我叫\" + name); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Student s = new Student(\"贾天福\");\n        s.sayHi();\n    }\n}</code></pre></div>",
-     "options": [],
-     "answer": "输出 <code>我叫贾天福</code>。",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>new Student(\"贾天福\") 时自动调用构造方法，把 name 初始化为“贾天福”；再调 s.sayHi() 打印。<b>构造方法就是“造对象时顺手填好信息”的初始化步骤。</b></p>",
-     "kp": "📎 知识点：构造方法初始化对象"
-    },
-    {
-     "type": "简答题",
-     "difficulty": "hard",
-     "number": "第 1 题",
-     "tags": [
-      "this引用"
-     ],
-     "stem": "<span class=\"q-stem\">为什么 setAge 方法里常写成 this.age = age;？请说明 this 的含义。</span>",
-     "options": [],
-     "answer": "this 代表“当前对象自己”；当方法参数名与字段名同名时，this.age 指对象的字段，age 指参数，用 this 区分两者。",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>private int age; setAge(int age) { this.age = age; } 里，<b>age 是参数，this.age 是这个对象自己的字段</b>。若不写 this，两边都等于参数自己赋值给自己，字段没变。通俗说：this 就是“我本人”，“我本人的年龄＝传进来的年龄”。</p>",
-     "kp": "📎 知识点：this 引用区分字段与参数"
-    },
-    {
      "type": "选择题",
      "difficulty": "mid",
-     "number": "第 4 题",
+     "number": "第 3 题",
      "tags": [
       "构造方法"
      ],
@@ -804,11 +1445,47 @@
      "kp": "📎 知识点：构造方法辨析"
     },
     {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "访问权限修饰符"
+     ],
+     "stem": "<span class=\"q-stem\">Java 的访问权限修饰符按「可访问范围由宽到严」排列，正确的是（　）。</span>",
+     "options": [
+      "A. public &gt; protected &gt; 默认（友好） &gt; private",
+      "B. public &gt; 默认（友好） &gt; protected &gt; private",
+      "C. private &gt; protected &gt; public &gt; 默认（友好）",
+      "D. protected &gt; public &gt; private &gt; 默认（友好）"
+     ],
+     "answer": "<b>A</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><b>public</b> 任何类都可访问；<b>protected</b> 本类、同包、其他包的子类可访问；<b>不写修饰符（默认/友好）</b>只有同包可访问；<b>private</b> 只有本类可访问。封装惯例：字段 private，对外提供 public 的 get/set。</p>",
+     "kp": "📎 知识点：访问权限修饰符",
+     "number": "第 4 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "方法重载"
+     ],
+     "stem": "<span class=\"q-stem\">同一个类中构成方法重载（Overload）的条件是（　）。</span>",
+     "options": [
+      "A. 方法名相同，参数的个数或类型不同",
+      "B. 方法名、参数列表都相同，仅返回值类型不同",
+      "C. 方法名不同，参数列表相同",
+      "D. 必须同时加 static 修饰"
+     ],
+     "answer": "<b>A</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>重载＝<b>同名不同参</b>（个数、类型、顺序不同均可），<b>与返回值无关</b>——只改返回值不构成重载，编译报错。构造方法也可以重载，new 时按实参自动匹配。</p>",
+     "kp": "📎 知识点：方法重载",
+     "number": "第 5 题"
+    },
+    {
      "type": "填空题",
      "difficulty": "easy",
-     "number": "第 2 题",
+     "number": "第 6 题",
      "tags": [
-      "三大特性"
+      "面向对象三大特性"
      ],
      "stem": "<span class=\"q-stem\">面向对象的三大基本特性是 <span class=\"blank\">封装</span>、<span class=\"blank\">继承</span>、<span class=\"blank\">多态</span>。</span>",
      "options": [],
@@ -819,7 +1496,20 @@
     {
      "type": "填空题",
      "difficulty": "mid",
-     "number": "第 3 题",
+     "number": "第 7 题",
+     "tags": [
+      "static"
+     ],
+     "stem": "<span class=\"q-stem\">被 <span class=\"blank\">static</span> 修饰的成员属于类本身，被所有对象共享，可用“类名.成员”直接访问。</span>",
+     "options": [],
+     "answer": "static",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>static 成员存在“方法区”，全班共用一份。经典用途：static int count 统计一共 new 了多少个对象。main 方法本身就是 static——因为 JVM 不 new 对象就想调它。</p>",
+     "kp": "📎 知识点：static 成员属于类"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "number": "第 8 题",
      "tags": [
       "final"
      ],
@@ -832,65 +1522,35 @@
     {
      "type": "应用题",
      "difficulty": "mid",
-     "number": "第 2 题",
+     "number": "第 9 题",
      "tags": [
       "类与对象",
-      "重载构造",
-      "getter/setter",
-      "方法重载"
+      "构造方法"
      ],
-     "stem": "<span class=\"q-stem\">定义 Student 类，字段 name/sex/sno/age/dep；为每个字段配 get/set；提供 2、3、4、5 参数四个重载构造方法；speak() 用英文逗号隔开打印全部属性。主类 A 创建：s1 张三,202201；s2 李四,男,202202；s3 王五,女,202203,19；s4 周六,女,202204,20,信息管理与信息系统；分别 speak()。</span>",
+     "stem": "<span class=\"q-stem\">阅读程序，写出输出：</span>\n                <div class=\"md\"><pre><code>class Student {\n    String name;\n    public Student(String n) { name = n; }\n    void sayHi() { System.out.println(\"我叫\" + name); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Student s = new Student(\"贾天福\");\n        s.sayHi();\n    }\n}</code></pre></div>",
      "options": [],
-     "answer": "<div class=\"md\"><pre><code>class Student {\n    private String name, sex, sno, dep;\n    private int age;\n    public Student(String name, String sno) { this.name = name; this.sno = sno; }\n    public Student(String name, String sex, String sno) {\n        this.name = name; this.sex = sex; this.sno = sno;\n    }\n    public Student(String name, String sex, String sno, int age) {\n        this.name = name; this.sex = sex; this.sno = sno; this.age = age;\n    }\n    public Student(String name, String sex, String sno, int age, String dep) {\n        this.name = name; this.sex = sex; this.sno = sno;\n        this.age = age; this.dep = dep;\n    }\n    // 各字段按相同模式补全 getName/setName、getSex/setSex 等\n    public void speak() {\n        System.out.println(name + \",\" + sex + \",\" + sno + \",\" + age + \",\" + dep);\n    }\n}\npublic class A {\n    public static void main(String[] args) {\n        Student s1 = new Student(\"张三\", \"202201\");\n        Student s2 = new Student(\"李四\", \"男\", \"202202\");\n        Student s3 = new Student(\"王五\", \"女\", \"202203\", 19);\n        Student s4 = new Student(\"周六\", \"女\", \"202204\", 20, \"信息管理与信息系统\");\n        s1.speak(); s2.speak(); s3.speak(); s4.speak();\n    }\n}</code></pre></div>",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>重载构造靠参数个数/类型区分，new 时自动匹配；字段建议 private 隐藏，通过 get/set 访问，这就是封装。</p>",
-     "kp": "📎 知识点：类与对象 · 重载构造 · getter/setter"
+     "answer": "输出 <code>我叫贾天福</code>。",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>new Student(\"贾天福\") 时自动调用构造方法，把 name 初始化为“贾天福”；再调 s.sayHi() 打印。<b>构造方法就是“造对象时顺手填好信息”的初始化步骤。</b></p>",
+     "kp": "📎 知识点：构造方法初始化对象"
     },
     {
      "type": "应用题",
      "difficulty": "mid",
-     "number": "第 3 题",
-     "tags": [
-      "类方法",
-      "封装数据"
-     ],
-     "stem": "<span class=\"q-stem\">定义 Student 类，字段 name/score1/score2/score3，构造初始化全部；<code>getTotal()</code> 返回总分，<code>getAverage()</code> 返回平均分。主类 Test3 创建张三（88,92,79），按“姓名：xxx / 总分：xxx / 平均分：xxx”输出。</span>",
-     "options": [],
-     "answer": "<div class=\"md\"><pre><code>class Student {\n    String name;\n    int score1, score2, score3;\n    public Student(String name, int s1, int s2, int s3) {\n        this.name = name; score1 = s1; score2 = s2; score3 = s3;\n    }\n    public double getTotal() { return score1 + score2 + score3; }\n    public double getAverage() { return getTotal() / 3.0; }\n}\npublic class Test3 {\n    public static void main(String[] args) {\n        Student s = new Student(\"张三\", 88, 92, 79);\n        System.out.println(\"姓名：\" + s.name);\n        System.out.println(\"总分：\" + s.getTotal());\n        System.out.println(\"平均分：\" + s.getAverage());\n    }\n}</code></pre></div>",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>平均分方法内部复用 getTotal()，避免重复写求和；除以 3.0 保证得到小数结果。</p>",
-     "kp": "📎 知识点：类方法 · 封装数据"
-    },
-    {
-     "type": "应用题",
-     "difficulty": "mid",
-     "number": "第 4 题",
+     "number": "第 10 题",
      "tags": [
       "成员方法",
       "条件判断"
      ],
      "stem": "<span class=\"q-stem\">定义 Account 类，字段 owner/balance；构造初始化；<code>deposit(money)</code> 存款后提示“存款成功，余额：xxx”；<code>withdraw(money)</code> 余额不足提示“余额不足！”，否则“取款成功，余额：xxx”；<code>show()</code> 提示“xxx的余额：xxx”。主类 Test4：李四 1000 → show → 存 500 → 取 2000（不足）→ 取 300 → 再 show。</span>",
      "options": [],
-     "answer": "<div class=\"md\"><pre><code>class Account {\n    private String owner;\n    private double balance;\n    public Account(String owner, double balance) { this.owner = owner; this.balance = balance; }\n    public void deposit(double money) {\n        balance += money;\n        System.out.println(\"存款成功，余额：\" + balance);\n    }\n    public void withdraw(double money) {\n        if (money > balance) System.out.println(\"余额不足！\");\n        else { balance -= money; System.out.println(\"取款成功，余额：\" + balance); }\n    }\n    public void show() { System.out.println(owner + \"的余额：\" + balance); }\n}\npublic class Test4 {\n    public static void main(String[] args) {\n        Account a = new Account(\"李四\", 1000);\n        a.show();\n        a.deposit(500);\n        a.withdraw(2000);\n        a.withdraw(300);\n        a.show();\n    }\n}</code></pre></div>",
+     "answer": "<div class=\"md\"><pre><code>class Account {\n    private String owner;\n    private double balance;\n    public Account(String owner, double balance) { this.owner = owner; this.balance = balance; }\n    public void deposit(double money) {\n        balance += money;\n        System.out.println(\"存款成功，余额：\" + balance);\n    }\n    public void withdraw(double money) {\n        if (money &gt; balance) System.out.println(\"余额不足！\");\n        else { balance -= money; System.out.println(\"取款成功，余额：\" + balance); }\n    }\n    public void show() { System.out.println(owner + \"的余额：\" + balance); }\n}\npublic class Test4 {\n    public static void main(String[] args) {\n        Account a = new Account(\"李四\", 1000);\n        a.show();\n        a.deposit(500);\n        a.withdraw(2000);\n        a.withdraw(300);\n        a.show();\n    }\n}</code></pre></div>",
      "explain": "<span class=\"ans-label\">详细解析</span>\n<p>取款前先判断 money 是否超过余额；不足只提示不扣款，成功才减余额。余额是对象内部状态，由方法维护。</p>",
      "kp": "📎 知识点：类的成员方法 · 条件判断"
     },
     {
      "type": "应用题",
      "difficulty": "mid",
-     "number": "第 5 题",
-     "tags": [
-      "状态与行为",
-      "boolean标志"
-     ],
-     "stem": "<span class=\"q-stem\">定义 Book 类，字段 title/author/isBorrowed(boolean，默认 false)；<code>borrow()</code> 已借提示“《xxx》已被借出！”，否则置 true 提示“成功借阅《xxx》”；<code>returnBook()</code> 未借提示“《xxx》未被借出，无需归还。”，否则置 false 提示“成功归还《xxx》”。主类 Test5：《JAVA语言程序设计》王五，借 2 次、还 2 次。</span>",
-     "options": [],
-     "answer": "<div class=\"md\"><pre><code>class Book {\n    private String title, author;\n    private boolean isBorrowed;\n    public Book(String title, String author) {\n        this.title = title; this.author = author; isBorrowed = false;\n    }\n    public void borrow() {\n        if (isBorrowed) System.out.println(\"《\" + title + \"》已被借出！\");\n        else { isBorrowed = true; System.out.println(\"成功借阅《\" + title + \"》\"); }\n    }\n    public void returnBook() {\n        if (!isBorrowed) System.out.println(\"《\" + title + \"》未被借出，无需归还。\");\n        else { isBorrowed = false; System.out.println(\"成功归还《\" + title + \"》\"); }\n    }\n}\npublic class Test5 {\n    public static void main(String[] args) {\n        Book b = new Book(\"JAVA语言程序设计\", \"王五\");\n        b.borrow(); b.borrow();\n        b.returnBook(); b.returnBook();\n    }\n}</code></pre></div>",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>用 boolean 标志记录图书状态；借书/还书前先检查当前状态，避免重复借出或重复归还。</p>",
-     "kp": "📎 知识点：类的状态与行为 · boolean 标志"
-    },
-    {
-     "type": "应用题",
-     "difficulty": "mid",
-     "number": "第 6 题",
+     "number": "第 11 题",
      "tags": [
       "static",
       "类变量",
@@ -904,28 +1564,25 @@
      "kp": "📎 知识点：static 类变量 · 类方法 · 实例计数"
     },
     {
-     "type": "应用题",
-     "difficulty": "mid",
-     "number": "第 7 题",
+     "type": "简答题",
+     "difficulty": "hard",
+     "number": "第 12 题",
      "tags": [
-      "static final",
-      "静态方法",
-      "实例方法",
-      "static final常量"
+      "this引用"
      ],
-     "stem": "<span class=\"q-stem\">定义 Compute 类：<code>static final double PI = 3.14</code>；实例 double x,y；构造赋值；静态方法 <code>circumference(r)</code> 返回圆周长；实例 add/sub/mul/div 输出“x+y=z / x-y=z / x*y=z / x/y=z”。主类 E：类名调 circumference(10) 输出“圆的周长为：...”；new Compute(2.0,3.0) 做四则。</span>",
+     "stem": "<span class=\"q-stem\">为什么 setAge 方法里常写成 this.age = age;？请说明 this 的含义。</span>",
      "options": [],
-     "answer": "<div class=\"md\"><pre><code>class Compute {\n    static final double PI = 3.14;\n    double x, y;\n    public Compute(double x, double y) { this.x = x; this.y = y; }\n    static double circumference(double r) { return 2 * PI * r; }\n    void add() { System.out.println(\"x+y=\" + (x + y)); }\n    void sub() { System.out.println(\"x-y=\" + (x - y)); }\n    void mul() { System.out.println(\"x*y=\" + (x * y)); }\n    void div() { System.out.println(\"x/y=\" + (x / y)); }\n}\npublic class E {\n    public static void main(String[] args) {\n        double cir = Compute.circumference(10);\n        System.out.println(\"圆的周长为：\" + cir);\n        Compute c = new Compute(2.0, 3.0);\n        c.add(); c.sub(); c.mul(); c.div();\n    }\n}</code></pre></div>",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>PI 用 static final 修饰，全类共享且不可改；周长方法不依赖对象，声明为 static，用类名调用；加减乘除依赖具体对象的 x、y，是实例方法，必须 new 出对象再调。浮点直接运算可能有二进制尾差，属正常现象。</p>",
-     "kp": "📎 知识点：static final 常量 · 静态方法 · 实例方法"
+     "answer": "this 代表“当前对象自己”；当方法参数名与字段名同名时，this.age 指对象的字段，age 指参数，用 this 区分两者。",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>private int age; setAge(int age) { this.age = age; } 里，<b>age 是参数，this.age 是这个对象自己的字段</b>。若不写 this，两边都等于参数自己赋值给自己，字段没变。通俗说：this 就是“我本人”，“我本人的年龄＝传进来的年龄”。</p>",
+     "kp": "📎 知识点：this 引用区分字段与参数"
     },
     {
      "type": "应用题",
      "difficulty": "hard",
-     "number": "第 8 题",
+     "number": "第 13 题",
      "tags": [
-      "值传递",
-      "基本类型"
+      "参数传值",
+      "值传递"
      ],
      "stem": "<span class=\"q-stem\">阅读程序，写出输出结果：</span><div class=\"md\"><pre><code>public class B {\n    public static void swap(int x, int y) {\n        System.out.println(\"交换前x,y的值为：x=\" + x + \",y=\" + y);\n        int temp = x; x = y; y = temp;\n        System.out.println(\"交换后x,y的值为：x=\" + x + \",y=\" + y);\n    }\n    public static void main(String[] args) {\n        int a = 12, b = 30;\n        System.out.println(\"a,b的值为：a=\" + a + \",b=\" + b);\n        swap(a, b);\n        System.out.println(\"a,b的值为：a=\" + a + \",b=\" + b);\n    }\n}</code></pre></div>",
      "options": [],
@@ -936,24 +1593,10 @@
     {
      "type": "应用题",
      "difficulty": "hard",
-     "number": "第 9 题",
+     "number": "第 14 题",
      "tags": [
-      "值传递",
-      "引用类型改属性"
-     ],
-     "stem": "<span class=\"q-stem\">阅读程序，写出输出结果：</span><div class=\"md\"><pre><code>class Employee {\n    String name;\n    String gender;\n    public Employee(String name, String gender) {\n        this.name = name; this.gender = gender;\n    }\n}\npublic class C {\n    public void changeName(Employee e1, String n) {\n        System.out.println(\"e1的姓名为：\" + e1.name);\n        e1.name = n;\n        System.out.println(\"e1的姓名为：\" + e1.name);\n    }\n    public static void main(String[] args) {\n        Employee e = new Employee(\"赵一\", \"女\");\n        System.out.println(\"e的姓名为：\" + e.name);\n        C c = new C();\n        c.changeName(e, \"赵依依\");\n        System.out.println(\"e的姓名为：\" + e.name);\n    }\n}</code></pre></div>",
-     "options": [],
-     "answer": "<div class=\"md\"><pre><code>e的姓名为：赵一\ne1的姓名为：赵一\ne1的姓名为：赵依依\ne的姓名为：赵依依</code></pre></div>",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>引用类型传的是对象地址的副本，副本和原件指向同一个对象；通过副本 e1 修改对象成员 name，外面那个引用看到的就是改后的值，所以 e.name 变成赵依依。</p>",
-     "kp": "📎 知识点：值传递 · 引用类型改属性"
-    },
-    {
-     "type": "应用题",
-     "difficulty": "hard",
-     "number": "第 10 题",
-     "tags": [
-      "值传递",
-      "引用重定向"
+      "参数传值",
+      "引用与实体"
      ],
      "stem": "<span class=\"q-stem\">阅读程序，写出输出结果：</span><div class=\"md\"><pre><code>class Employee {\n    String name;\n    String gender;\n    public Employee(String name, String gender) {\n        this.name = name; this.gender = gender;\n    }\n}\npublic class D {\n    public void changeName(Employee e1, String n) {\n        e1 = new Employee(\"孙武\", \"男\");\n        System.out.println(\"e1的姓名为：\" + e1.name);\n        e1.name = n;\n        System.out.println(\"e1的姓名为：\" + e1.name);\n    }\n    public static void main(String[] args) {\n        Employee e = new Employee(\"赵一\", \"女\");\n        System.out.println(\"e的姓名为：\" + e.name);\n        D d = new D();\n        d.changeName(e, \"赵依依\");\n        System.out.println(\"e的姓名为：\" + e.name);\n    }\n}</code></pre></div>",
      "options": [],
@@ -964,15 +1607,22 @@
    ]
   },
   {
-   "chapter": "第三章",
-   "title": "继承、多态与接口",
-   "hint": "本章知识清单：继承 extends · 方法重写 · 多态向上转型 · 抽象类 · 接口 implements。以下 3 选择 + 1 填空 + 1 程序阅读题 + 1 简答题覆盖全部知识点。",
+   "chapter": "第七章",
+   "title": "继承、接口与泛型",
+   "hint": "本章知识清单：继承 · super 与构造过程 · 成员隐藏 · final 类 · 上转型与多态 · 抽象类 · 接口 · 内部类 · 泛型类。以下 6 选择 + 4 填空 + 3 大题覆盖全部知识点。",
    "knowledgePoints": [
     "继承",
     "方法重写",
+    "super",
+    "构造过程",
+    "成员隐藏",
+    "final类",
+    "上转型对象",
     "多态",
     "抽象类",
-    "接口"
+    "接口",
+    "内部类",
+    "泛型类"
    ],
    "questions": [
     {
@@ -1030,10 +1680,79 @@
      "kp": "📎 知识点：接口与 implements"
     },
     {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "super",
+      "构造过程"
+     ],
+     "stem": "<span class=\"q-stem\">关于子类对象的构造过程，下列说法正确的是（　）。</span>",
+     "options": [
+      "A. 只执行子类的构造方法",
+      "B. 先执行父类的构造方法，再执行子类构造方法的剩余部分",
+      "C. 先执行子类构造方法，再执行父类构造方法",
+      "D. 子类构造方法中必须手写 super() 才能调用父类构造"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>子类构造方法若第一句没写 super(...)，编译器<b>自动补一句 super()</b> 调父类无参构造——所以顺序总是<b>先父后子</b>。若父类没有无参构造，子类构造就必须显式写 super(参数)，否则编译错误。</p>",
+     "kp": "📎 知识点：构造过程 · super",
+     "number": "第 4 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "内部类"
+     ],
+     "stem": "<span class=\"q-stem\">类 Outer 中定义了成员内部类 Inner，在 Outer 之外的类中创建 Inner 对象，正确的写法是（　）。</span>",
+     "options": [
+      "A. Inner in = new Inner();",
+      "B. Outer.Inner in = new Outer().new Inner();",
+      "C. Outer in = new Inner();",
+      "D. Inner in = new Outer.Inner();"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>成员内部类依附于外部类对象：先有外部对象，再 new 内部类——<b>外部类.内部类 变量 = new 外部类().new 内部类()</b>。内部类可以直接访问外部类的成员变量和方法，这是它最方便的地方。</p>",
+     "kp": "📎 知识点：内部类",
+     "number": "第 5 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "number": "第 6 题",
+     "tags": [
+      "泛型类"
+     ],
+     "stem": "<span class=\"q-stem\">ArrayList&lt;String&gt; 中 &lt;String&gt; 的作用是（　）。</span>",
+     "options": [
+      "A. 指定集合里只能存放字符串，编译期类型检查",
+      "B. 提高运行速度",
+      "C. 让集合长度可变",
+      "D. 没有实际作用"
+     ],
+     "answer": "<b>A</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p><b>泛型 &lt;String&gt; 规定这个集合只装字符串</b>，编译器帮你把关，取出时不用强转。通俗说：“这个抽屉只许放苹果，放香蕉就报错”。</p>",
+     "kp": "📎 知识点：泛型 &lt;T&gt; 类型检查"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "easy",
+     "tags": [
+      "final类"
+     ],
+     "stem": "<span class=\"q-stem\">被关键字 <span class=\"blank\">final</span> 修饰的类是最终类，不能再被继承，例如 String 类就是 final 类。</span>",
+     "options": [],
+     "answer": "final",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>final 三件套：<b>变量→常量、方法→不能被重写、类→不能被继承</b>。设计上不希望被改动的类（如 String）就声明为 final 类。</p>",
+     "kp": "📎 知识点：final 类",
+     "number": "第 7 题"
+    },
+    {
      "type": "填空题",
      "difficulty": "mid",
-     "number": "第 1 题",
+     "number": "第 8 题",
      "tags": [
+      "上转型对象",
       "多态"
      ],
      "stem": "<span class=\"q-stem\">Person p = new Student(); 这种“父类引用指向子类对象”的写法称为多态中的 <span class=\"blank\">向上转型</span>。</span>",
@@ -1043,9 +1762,35 @@
      "kp": "📎 知识点：多态 · 向上转型"
     },
     {
+     "type": "填空题",
+     "difficulty": "mid",
+     "tags": [
+      "成员隐藏"
+     ],
+     "stem": "<span class=\"q-stem\">子类中定义了与父类同名的成员变量时，父类的成员变量在子类中被 <span class=\"blank\">隐藏</span>，子类对象操作的是自己定义的变量。</span>",
+     "options": [],
+     "answer": "隐藏",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>成员隐藏：子类同名变量「挡住」了继承来的父类变量；想访问被隐藏的父类变量可用 <b>super.x</b>。注意与「方法重写」区分：重写是子类换掉父类方法的实现，隐藏是子类变量盖住父类变量。</p>",
+     "kp": "📎 知识点：成员隐藏 · super 访问父类成员",
+     "number": "第 9 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "tags": [
+      "泛型类"
+     ],
+     "stem": "<span class=\"q-stem\">声明泛型类：class Box&lt;T&gt; 中，T 称为 <span class=\"blank\">类型参数</span>；使用 new Box&lt;String&gt;() 时，T 被 String 替换。</span>",
+     "options": [],
+     "answer": "类型参数",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>泛型类在类名后用尖括号声明类型参数（习惯用 T、E、K、V 等大写字母）。泛型让「一个类适配多种类型」，<b>编译期检查类型，取出不用强转</b>。</p>",
+     "kp": "📎 知识点：泛型类声明",
+     "number": "第 10 题"
+    },
+    {
      "type": "应用题",
      "difficulty": "mid",
-     "number": "第 1 题",
+     "number": "第 11 题",
      "tags": [
       "程序阅读",
       "方法重写"
@@ -1057,9 +1802,23 @@
      "kp": "📎 知识点：多态 · 重写方法动态绑定"
     },
     {
+     "type": "应用题",
+     "difficulty": "mid",
+     "tags": [
+      "泛型类",
+      "编程题"
+     ],
+     "stem": "<span class=\"q-stem\">编写泛型类 Box&lt;T&gt;：私有字段 value，提供 setValue(T v) 与 getValue()；在主类中创建 Box&lt;String&gt; 存入「Java 真香」并取出输出，再创建 Box&lt;Double&gt; 存入 3.14 并取出输出。</span>",
+     "options": [],
+     "answer": "<div class=\"md\"><pre><code>class Box&lt;T&gt; {\n    private T value;\n    public void setValue(T v) { value = v; }\n    public T getValue() { return value; }\n}\npublic class TestBox {\n    public static void main(String[] args) {\n        Box&lt;String&gt; b1 = new Box&lt;&gt;();\n        b1.setValue(\"Java 真香\");\n        System.out.println(b1.getValue());\n        Box&lt;Double&gt; b2 = new Box&lt;&gt;();\n        b2.setValue(3.14);\n        System.out.println(b2.getValue());\n    }\n}</code></pre></div>\n<p>输出：</p>\n<div class=\"md\"><pre><code>Java 真香\n3.14</code></pre></div>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>①类名后 &lt;T&gt; 声明类型参数，字段、方法参数、返回值都可以用 T；②new Box&lt;String&gt;() 时 T 变成 String，装什么编译器说了算——b1.setValue(3.14) 会直接编译报错；③取出时不用强转，类型已经确定。泛型是「类型安全的万能盒子」。</p>",
+     "kp": "📎 知识点：泛型类 · 编程题",
+     "number": "第 12 题"
+    },
+    {
      "type": "简答题",
      "difficulty": "hard",
-     "number": "第 1 题",
+     "number": "第 13 题",
      "tags": [
       "抽象类"
      ],
@@ -1072,15 +1831,19 @@
    ]
   },
   {
-   "chapter": "第四章",
-   "title": "异常处理与常用类",
-   "hint": "本章知识清单：异常体系（Exception）· try-catch-finally · String 不可变 · StringBuilder · 包装类。以下 3 选择 + 1 填空 + 1 程序阅读题 + 1 简答题覆盖全部知识点。",
+   "chapter": "第八章",
+   "title": "异常处理与输入输出",
+   "hint": "本章知识清单：异常概念与体系 · try-catch-finally · throw/throws · 自定义异常 · 检查型异常 · 输入输出流 · 文件处理。以下 5 选择 + 3 填空 + 2 大题覆盖全部知识点。",
    "knowledgePoints": [
+    "异常概念",
     "异常体系",
     "try-catch-finally",
-    "String不可变",
-    "StringBuilder",
-    "包装类"
+    "常见异常",
+    "throw与throws",
+    "自定义异常",
+    "检查型异常",
+    "输入输出流",
+    "文件处理"
    ],
    "questions": [
     {
@@ -1122,38 +1885,102 @@
     {
      "type": "选择题",
      "difficulty": "mid",
-     "number": "第 3 题",
      "tags": [
-      "String不可变"
+      "常见异常",
+      "异常概念"
      ],
-     "stem": "<span class=\"q-stem\">关于 String，下列说法正确的是（　）。</span>",
+     "stem": "<span class=\"q-stem\">下列异常与触发场景的对应，错误的是（　）。</span>",
      "options": [
-      "A. String 对象创建后内容可以随意修改",
-      "B. String 是不可变的，每次 + 拼接都会产生新对象",
-      "C. String 和 StringBuilder 效率完全一样",
-      "D. String 属于基本数据类型"
+      "A. int a = 5 / 0; → ArithmeticException",
+      "B. int[] b = new int[3]; b[3] = 1; → ArrayIndexOutOfBoundsException",
+      "C. Integer.parseInt(\"abc\"); → NumberFormatException",
+      "D. String s = \"abc\"; s.length(); → NullPointerException"
      ],
-     "answer": "<b>B</b>",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p><b>String 一旦创建内容不可变</b>，反复 “+” 拼接会造一堆新对象，循环拼上万次性能很差；这种场景改用 StringBuilder。String 是类（引用类型），不是基本类型。</p>",
-     "kp": "📎 知识点：String 不可变性"
+     "answer": "<b>D</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>\"abc\" 是真实存在的对象，length() 正常返回 3，<b>不会</b>空指针；NullPointerException 发生在<b>对值为 null 的引用</b>调用方法或访问成员时，如 String s = null; s.length();。A 除数为 0、B 下标越界（合法下标最大到 2）、C 字符串解析不成整数，对应关系都对。</p>",
+     "kp": "📎 知识点：常见运行时异常 · 异常概念",
+     "number": "第 3 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "throw与throws"
+     ],
+     "stem": "<span class=\"q-stem\">关于异常的抛出与声明，下列说法正确的是（　）。</span>",
+     "options": [
+      "A. throw 和 throws 是同一个东西的两种写法",
+      "B. throws 写在方法体内，用来抛出异常对象",
+      "C. 方法体内用 throw new 异常类(…) 抛出异常对象；方法不自行处理时，在方法头用 throws 声明抛出",
+      "D. 异常只能捕获，不能主动抛出"
+     ],
+     "answer": "<b>C</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><b>throw</b> 在方法体内抛出一个异常对象（动词：扔出去）；<b>throws</b> 写在方法头参数表后面，声明本方法可能抛出的异常类型（「我不处理，上交给调用者」）。处理异常两手抓：try-catch 自己处理，或 throws 上报。</p>",
+     "kp": "📎 知识点：throw 与 throws",
+     "number": "第 4 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "输入输出流"
+     ],
+     "stem": "<span class=\"q-stem\">要把一段中文文字按「字符」写入文本文件，最合适的类是（　）。</span>",
+     "options": [
+      "A. FileInputStream",
+      "B. FileOutputStream",
+      "C. FileWriter",
+      "D. DataInputStream"
+     ],
+     "answer": "<b>C</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><b>字节流</b>（FileInputStream/FileOutputStream）以字节为单位，什么文件都能读写；<b>字符流</b>（FileReader/FileWriter）按字符处理文本，自动处理编码，<b>写中文不会出现半个汉字的乱码</b>。写文本文件选 FileWriter。</p>",
+     "kp": "📎 知识点：字节流与字符流",
+     "number": "第 5 题"
     },
     {
      "type": "填空题",
      "difficulty": "mid",
-     "number": "第 1 题",
      "tags": [
-      "包装类"
+      "自定义异常"
      ],
-     "stem": "<span class=\"q-stem\">把字符串 \"123\" 转成 int ，使用 Integer 的静态方法 <span class=\"blank\">parseInt</span>（Integer.parseInt(\"123\")）。</span>",
+     "stem": "<span class=\"q-stem\">自定义异常类通常是 <span class=\"blank\">Exception</span> 类（或 RuntimeException 类）的子类，在构造方法中用 super(信息) 把错误信息传给父类。</span>",
      "options": [],
-     "answer": "parseInt",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>包装类 Integer 把基本类型 int 包成对象，并提供转换工具：<b>Integer.parseInt(\"123\")</b> 得整数 123；反过来 Integer.toString(123) 转字符串。</p>",
-     "kp": "📎 知识点：包装类与基本类型转换"
+     "answer": "Exception",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>自定义异常 = 自己注册的「错误类型名牌」，三步：<b>①继承 Exception 写类；②构造方法 super(msg) 传信息；③业务代码里 throw new 自定义异常(信息)，调用方 try-catch 接住后 e.getMessage() 取信息</b>。</p>",
+     "kp": "📎 知识点：自定义异常",
+     "number": "第 6 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "number": "第 7 题",
+     "tags": [
+      "文件处理",
+      "输入输出流"
+     ],
+     "stem": "<span class=\"q-stem\">按字节读写文件常用 FileInputStream（读）和 <span class=\"blank\">FileOutputStream</span>（写）；按字符读文本文件用 FileReader。</span>",
+     "options": [],
+     "answer": "FileOutputStream",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>字节流以 byte 为单位，适合图片等任意文件；字符流（FileReader/FileWriter）按字符处理文本，对中文更友好。流用完都要 close。</p>",
+     "kp": "📎 知识点：文件输入输出流"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "tags": [
+      "检查型异常"
+     ],
+     "stem": "<span class=\"q-stem\">IOException 这类编译器强制处理的异常称为 <span class=\"blank\">检查型（受检）异常</span>：必须 try-catch 处理，或在方法头用 throws 声明抛出。</span>",
+     "options": [],
+     "answer": "检查型（受检）异常",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>异常两大阵营：<b>运行时异常</b>（RuntimeException 及其子类，如除零、下标越界）编译器不强制处理；<b>检查型异常</b>（如 IOException）编译器盯着，不处理不给过——因为 IO 出错概率高、后果真实。</p>",
+     "kp": "📎 知识点：检查型异常",
+     "number": "第 8 题"
     },
     {
      "type": "应用题",
      "difficulty": "mid",
-     "number": "第 1 题",
+     "number": "第 9 题",
      "tags": [
       "程序阅读",
       "try-catch-finally"
@@ -1165,251 +1992,19 @@
      "kp": "📎 知识点：try-catch-finally 执行流程"
     },
     {
-     "type": "简答题",
-     "difficulty": "hard",
-     "number": "第 1 题",
-     "tags": [
-      "StringBuilder"
-     ],
-     "stem": "<span class=\"q-stem\">循环拼接 1 万次字符串，为什么推荐用 StringBuilder 而不是 String 的 “+”？</span>",
-     "options": [],
-     "answer": "String 不可变，每次 “+” 都新建一个对象；StringBuilder 是可变容器，在同一个对象上追加，避免频繁创建对象，内存与时间开销小得多。",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>String 像“写完不能改的贺卡”，每加一个字就得重买一张新贺卡；StringBuilder 像“可反复涂改的草稿纸”。循环 1 万次用 “+” 会创建上万个临时对象、GC 忙死；用 sb.append() 全程只动一个对象。</p>",
-     "kp": "📎 知识点：String vs StringBuilder 性能"
-    }
-   ]
-  },
-  {
-   "chapter": "第五章",
-   "title": "集合框架",
-   "hint": "本章知识清单：ArrayList（List）· HashSet（Set）· HashMap（Map）· 泛型 · 遍历。以下 4 选择 + 1 填空 + 1 程序阅读题 + 1 编程题覆盖全部知识点。",
-   "knowledgePoints": [
-    "ArrayList",
-    "HashSet",
-    "HashMap",
-    "泛型",
-    "遍历"
-   ],
-   "questions": [
-    {
-     "type": "选择题",
-     "difficulty": "easy",
-     "number": "第 1 题",
-     "tags": [
-      "ArrayList"
-     ],
-     "stem": "<span class=\"q-stem\">关于 ArrayList，下列说法正确的是（　）。</span>",
-     "options": [
-      "A. 长度固定，不能增删",
-      "B. 有序、可重复、长度可变",
-      "C. 不允许存入重复元素",
-      "D. 按键值对存储"
-     ],
-     "answer": "<b>B</b>",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p><b>ArrayList 是“能自动变长的数组”</b>：按加入顺序排列、允许重复、长度随 add/remove 自动伸缩。“不重复”是 HashSet 的特点，“键值对”是 HashMap 的特点。</p>",
-     "kp": "📎 知识点：List / ArrayList 特征"
-    },
-    {
-     "type": "选择题",
-     "difficulty": "mid",
-     "number": "第 2 题",
-     "tags": [
-      "HashSet"
-     ],
-     "stem": "<span class=\"q-stem\">想对一批数据“自动去重”，最合适的集合是（　）。</span>",
-     "options": [
-      "A. ArrayList",
-      "B. HashSet",
-      "C. HashMap",
-      "D. 普通数组"
-     ],
-     "answer": "<b>B</b>",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p><b>HashSet 不存重复元素</b>——同一个对象 add 多次也只留一份，天然适合“去重”。场景：统计“来了多少个不同客户”，把客户号全 add 进 HashSet，size() 就是答案。</p>",
-     "kp": "📎 知识点：Set / HashSet 去重"
-    },
-    {
-     "type": "选择题",
-     "difficulty": "mid",
-     "number": "第 3 题",
-     "tags": [
-      "HashMap"
-     ],
-     "stem": "<span class=\"q-stem\">HashMap 存储数据的方式是（　）。</span>",
-     "options": [
-      "A. 有序队列",
-      "B. 键值对（key-value），键不重复",
-      "C. 不重复元素集合",
-      "D. 固定长度数组"
-     ],
-     "answer": "<b>B</b>",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p><b>HashMap 是“字典/通讯录”</b>：put(键, 值) 存、get(键) 取值，键唯一。场景：map.put(\"苹果\", 5)，map.get(\"苹果\") 直接得 5，不用遍历。</p>",
-     "kp": "📎 知识点：Map / HashMap 键值对"
-    },
-    {
-     "type": "选择题",
-     "difficulty": "mid",
-     "number": "第 4 题",
-     "tags": [
-      "泛型"
-     ],
-     "stem": "<span class=\"q-stem\">ArrayList&lt;String&gt; 中 &lt;String&gt; 的作用是（　）。</span>",
-     "options": [
-      "A. 指定集合里只能存放字符串，编译期类型检查",
-      "B. 提高运行速度",
-      "C. 让集合长度可变",
-      "D. 没有实际作用"
-     ],
-     "answer": "<b>A</b>",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p><b>泛型 &lt;String&gt; 规定这个集合只装字符串</b>，编译器帮你把关，取出时不用强转。通俗说：“这个抽屉只许放苹果，放香蕉就报错”。</p>",
-     "kp": "📎 知识点：泛型 &lt;T&gt; 类型检查"
-    },
-    {
-     "type": "填空题",
-     "difficulty": "mid",
-     "number": "第 1 题",
-     "tags": [
-      "遍历"
-     ],
-     "stem": "<span class=\"q-stem\">遍历 ArrayList&lt;String&gt; list 中每个元素，常用增强 for 循环写法：for (String s : <span class=\"blank\">list</span>) {...}。</span>",
-     "options": [],
-     "answer": "list",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>for-each 语法 `for (元素类型 变量 : 集合)` 逐个取出，不用写下标，最简洁。等价于 for (int i=0;i&lt;list.size();i++) 取 list.get(i)。</p>",
-     "kp": "📎 知识点：for-each 遍历集合"
-    },
-    {
-     "type": "应用题",
-     "difficulty": "mid",
-     "number": "第 1 题",
-     "tags": [
-      "程序阅读",
-      "HashMap"
-     ],
-     "stem": "<span class=\"q-stem\">阅读程序，写出输出：</span>\n                <div class=\"md\"><pre><code>HashMap&lt;String, Integer&gt; map = new HashMap&lt;&gt;();\nmap.put(\"苹果\", 5);\nmap.put(\"香蕉\", 3);\nmap.put(\"苹果\", 8);\nSystem.out.println(map.get(\"苹果\"));</code></pre></div>",
-     "options": [],
-     "answer": "输出 <code>8</code>。",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>Map 的<b>键不重复</b>：第二次 put(\"苹果\", 8) 会把原来的 5 覆盖掉。最后 get(\"苹果\") 得 8。<b>经管类比：同一商品销量重复录入，后录的覆盖先前的。</b></p>",
-     "kp": "📎 知识点：HashMap 键唯一 · put 覆盖"
-    },
-    {
      "type": "应用题",
      "difficulty": "hard",
-     "number": "第 2 题",
      "tags": [
-      "编程",
-      "ArrayList",
-      "遍历"
+      "自定义异常",
+      "throw与throws",
+      "编程题"
      ],
-     "stem": "<span class=\"q-stem\">用 ArrayList 存入 5 个门店销售额 {12, 30, 8, 25, 18}，遍历求总销售额并输出。</span>",
+     "stem": "<span class=\"q-stem\">编写程序：定义自定义异常类 AgeException（继承 Exception）；方法 checkAge(int age) 在年龄小于 0 或大于 150 时抛出 AgeException（信息如「年龄：-8 不在合法范围内」），否则输出「年龄合法」。在 main 中用 try-catch 分别测试 25 和 -8，并写出程序输出。</span>",
      "options": [],
-     "answer": "<div class=\"md\"><pre><code>import java.util.ArrayList;\npublic class Sales {\n    public static void main(String[] args) {\n        ArrayList&lt;Integer&gt; list = new ArrayList&lt;&gt;();\n        list.add(12);\n        list.add(30);\n        list.add(8);\n        list.add(25);\n        list.add(18);\n        int sum = 0;\n        for (int x : list) {\n            sum = sum + x;\n        }\n        System.out.println(sum);\n    }\n}</code></pre></div>",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>三步：<b>①用 add 把 5 个销量装进 ArrayList&lt;Integer&gt;（装数字要用包装类 Integer）；②for-each 遍历累加 sum（总和 93）；③输出。</b>集合长度用 size()，取元素用 get(i) 或 for-each。</p>",
-     "kp": "📎 知识点：ArrayList 遍历求和 · 编程题"
-    }
-   ]
-  },
-  {
-   "chapter": "第六章",
-   "title": "多线程与输入输出",
-   "hint": "本章知识清单：Thread/Runnable 两种实现 · start() 与 run() 区别 · synchronized 同步 · File 与字节流/字符流。本章为选修拔高内容，简答题为主，不设编程大题（考试中多线程编程综合题偏少）。",
-   "knowledgePoints": [
-    "Thread与Runnable",
-    "start与run",
-    "synchronized",
-    "File与流"
-   ],
-   "questions": [
-    {
-     "type": "选择题",
-     "difficulty": "easy",
-     "number": "第 1 题",
-     "tags": [
-      "start与run"
-     ],
-     "stem": "<span class=\"q-stem\">启动一个新线程，正确的做法是（　）。</span>",
-     "options": [
-      "A. 直接调用 run() 方法",
-      "B. 调用 start() 方法，由 JVM 自动执行 run()",
-      "C. 调用 new Thread() 即可",
-      "D. 调用 execute() 方法"
-     ],
-     "answer": "<b>B</b>",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p><b>run() 只是线程要干的活；start() 才是“真的开工”</b>——它向 JVM 申请一条新线程，由新线程自动回调 run()。直接调 run() 只是普通方法调用，不并发。</p>",
-     "kp": "📎 知识点：start() 与 run() 的区别"
-    },
-    {
-     "type": "选择题",
-     "difficulty": "mid",
-     "number": "第 2 题",
-     "tags": [
-      "Thread与Runnable"
-     ],
-     "stem": "<span class=\"q-stem\">Java 中创建线程的两种方式是（　）。</span>",
-     "options": [
-      "A. 继承 Thread 类 或 实现 Runnable 接口",
-      "B. 继承 Runnable 或 实现 Thread",
-      "C. 实现 Exception 或 继承 Map",
-      "D. new Thread() 和 new Runnable() 等价"
-     ],
-     "answer": "<b>A</b>",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>方式一：类 <b>extends Thread</b> 重写 run()；方式二：类 <b>implements Runnable</b> 实现 run()，再包给 new Thread(任务).start()。实现接口更灵活（不占掉唯一的父类名额）。</p>",
-     "kp": "📎 知识点：线程的两种实现方式"
-    },
-    {
-     "type": "选择题",
-     "difficulty": "mid",
-     "number": "第 3 题",
-     "tags": [
-      "synchronized"
-     ],
-     "stem": "<span class=\"q-stem\">多个线程同时修改同一个变量导致结果错乱，通常用什么关键字解决？（　）</span>",
-     "options": [
-      "A. static",
-      "B. synchronized",
-      "C. final",
-      "D. abstract"
-     ],
-     "answer": "<b>B</b>",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p><b>synchronized 给代码“上锁”</b>：同一时刻只让一个线程进入这段代码，排队执行，避免两个线程同时 count++ 丢更新。像公共厕所门，进人反锁，出来才放行。</p>",
-     "kp": "📎 知识点：synchronized 线程同步"
-    },
-    {
-     "type": "填空题",
-     "difficulty": "mid",
-     "number": "第 1 题",
-     "tags": [
-      "File与流"
-     ],
-     "stem": "<span class=\"q-stem\">按字节读写文件常用 FileInputStream（读）和 <span class=\"blank\">FileOutputStream</span>（写）；按字符读文本文件用 FileReader。</span>",
-     "options": [],
-     "answer": "FileOutputStream",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>字节流以 byte 为单位，适合图片等任意文件；字符流（FileReader/FileWriter）按字符处理文本，对中文更友好。流用完都要 close。</p>",
-     "kp": "📎 知识点：文件输入输出流"
-    },
-    {
-     "type": "简答题",
-     "difficulty": "mid",
-     "number": "第 1 题",
-     "tags": [
-      "Thread与Runnable"
-     ],
-     "stem": "<span class=\"q-stem\">写出创建线程的两种方式，并说明为什么“实现 Runnable 接口”通常更推荐。</span>",
-     "options": [],
-     "answer": "①继承 Thread 类重写 run()；②实现 Runnable 接口实现 run()，再 new Thread(任务).start()。推荐 Runnable 是因为 Java 单继承，extends Thread 后就不能再继承别的类，而实现接口不占父类名额。",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>extends Thread 简单，但一旦继承了 Thread 就失去了继承其他类的机会；implements Runnable 把“任务”和“线程”分开，一个任务可以被多个线程共用，更灵活。</p>",
-     "kp": "📎 知识点：两种线程方式对比"
-    },
-    {
-     "type": "简答题",
-     "difficulty": "hard",
-     "number": "第 2 题",
-     "tags": [
-      "synchronized"
-     ],
-     "stem": "<span class=\"q-stem\">两个线程同时执行 count++，为什么会出现结果比预期小？加 synchronized 为什么就能解决？</span>",
-     "options": [],
-     "answer": "count++ 不是原子操作，分“读→改→写”三步，两线程可能同时读到旧值，各自加 1 后写回，丢失一次更新。synchronized 把这段代码锁住，同一时刻只一个线程执行，排队完成读改写，结果正确。",
-     "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>假设 count=0，线程 A、B 同时读到 0，各自 +1 得 1，都写回 1——本应得 2，却变成 1。加锁后 A 先完整做完读改写（得 1）释放锁，B 再读（读到 1）改写成 2，结果正确。这就是线程安全。</p>",
-     "kp": "📎 知识点：线程安全与 synchronized 原理"
+     "answer": "<div class=\"md\"><pre><code>class AgeException extends Exception {\n    public AgeException(String msg) {\n        super(msg);\n    }\n}\npublic class TestAge {\n    static void checkAge(int age) throws AgeException {\n        if (age &lt; 0 || age &gt; 150) {\n            throw new AgeException(\"年龄：\" + age + \" 不在合法范围内\");\n        }\n        System.out.println(\"年龄合法：\" + age);\n    }\n    public static void main(String[] args) {\n        try {\n            checkAge(25);\n            checkAge(-8);\n        } catch (AgeException e) {\n            System.out.println(\"捕获自定义异常：\" + e.getMessage());\n        }\n    }\n}</code></pre></div>\n<p>输出：</p>\n<div class=\"md\"><pre><code>年龄合法：25\n捕获自定义异常：年龄：-8 不在合法范围内</code></pre></div>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>①AgeException 继承 Exception，构造方法 super(msg) 把信息交给父类；②checkAge 用 <b>throws 声明</b>「我可能抛 AgeException」，条件成立时 <b>throw new AgeException(...)</b> 抛出；③main 里 try-catch 接住，<b>e.getMessage()</b> 取出构造时传的信息。异常抛出后 checkAge 立即终止，后面的「年龄合法」不再输出——所以 25 正常打印、-8 被捕获。</p>",
+     "kp": "📎 知识点：自定义异常 · throw 与 throws · 编程题",
+     "number": "第 10 题"
     }
    ]
   }
