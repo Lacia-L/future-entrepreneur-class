@@ -315,7 +315,7 @@
   {
    "chapter": "第一章",
    "title": "Python 入门与基础语法",
-   "hint": "本章知识清单：解释器与运行方式 · 动态类型与基本数据类型 · 运算符（// % **）· 缩进规则 · 分支与循环。以下 3 选择 + 2 填空 + 2 大题覆盖全部知识点。",
+   "hint": "本章知识清单：解释器与运行方式 · 变量与基本数据类型（int/float/str、int() 类型转换、字符串重复）· 运算符（/ // % ** 与优先级）· 缩进规则 · 分支与循环（if-else、for/while/range、累加器与累乘器）。以下 8 选择 + 5 填空 + 4 大题覆盖全部知识点。",
    "knowledgePoints": [
     "解释器与运行方式",
     "变量与基本数据类型",
@@ -381,7 +381,7 @@
     {
      "type": "填空题",
      "difficulty": "easy",
-     "number": "第 1 题",
+     "number": "第 4 题",
      "tags": [
       "缩进规则"
      ],
@@ -394,7 +394,7 @@
     {
      "type": "填空题",
      "difficulty": "mid",
-     "number": "第 2 题",
+     "number": "第 5 题",
      "tags": [
       "分支与循环"
      ],
@@ -407,7 +407,7 @@
     {
      "type": "应用题",
      "difficulty": "mid",
-     "number": "第 1 题",
+     "number": "第 6 题",
      "tags": [
       "程序阅读",
       "分支与循环"
@@ -421,7 +421,7 @@
     {
      "type": "应用题",
      "difficulty": "hard",
-     "number": "第 2 题",
+     "number": "第 7 题",
      "tags": [
       "编程",
       "分支与循环"
@@ -431,13 +431,170 @@
      "answer": "<div class=\"md\"><pre><code>score = int(input(\"请输入成绩：\"))\nif score &gt;= 90:\n    print(\"优\")\nelif score &gt;= 60:\n    print(\"及格\")\nelse:\n    print(\"不及格\")</code></pre></div>",
      "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>三个要点：<b>① input 拿到的是字符串，必须 int() 转成数字才能比较；② 分支用 if-elif-else，条件从大到小写——先判 ≥90，剩下的再判 ≥60，顺序反了会把 95 误判成“及格”；③ 注意 if/elif/else 末尾的冒号和下方缩进。</b>测试：输入 95 → 优；输入 72 → 及格；输入 55 → 不及格。</p>",
      "kp": "📎 知识点：if-elif-else 多分支 · input 类型转换"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "easy",
+     "tags": [
+      "运算符"
+     ],
+     "stem": "<span class=\"q-stem\">表达式 <code>2 ** 3</code> 的值是（　）。</span>",
+     "options": [
+      "A. 5",
+      "B. 6",
+      "C. 8",
+      "D. 9"
+     ],
+     "answer": "<b>C</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><b>** 是乘方（幂运算）</b>：2**3 = 2×2×2 = 8。别和乘法 <code>2 * 3 = 6</code> 混淆；乘方的优先级还比乘除更高，<code>2 ** 3 * 2</code> 会先算 8 再乘 2 得 16。通俗说：<b>** 就是“自己乘自己几次”</b>——年利率翻倍问题里，2**10 一口算出 1024 倍。</p>",
+     "kp": "📎 知识点：乘方运算 **",
+     "number": "第 8 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "easy",
+     "tags": [
+      "变量与基本数据类型"
+     ],
+     "stem": "<span class=\"q-stem\">表达式 <code>10 / 4</code> 的运算结果是（　）。</span>",
+     "options": [
+      "A. 2，整数类型",
+      "B. 2.5，浮点数类型",
+      "C. 3，整数类型",
+      "D. 程序报错"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><b>/ 是普通除法，结果永远是浮点数 float</b>：10/4 = 2.5，哪怕刚好整除，10/2 也是 5.0。想要整数商得用整除 <code>10 // 4 = 2</code>。通俗说：/ 负责“算精确”，// 负责“只要整数部分”。</p>",
+     "kp": "📎 知识点：普通除法 / · int 与 float",
+     "number": "第 9 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "easy",
+     "tags": [
+      "变量与基本数据类型"
+     ],
+     "stem": "<span class=\"q-stem\"><code>int(\"12\") + 8</code> 的结果是 <span class=\"blank\">20</span>。</span>",
+     "options": [],
+     "answer": "20",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>input() 读进来的永远是字符串，直接 <code>\"12\" + 8</code> 会报 TypeError；先用 <b>int() 把字符串转成整数</b>再相加：12 + 8 = 20。通俗说：int() 像“把纸箱上的数字贴纸换成真数字”，才能进计算器参与运算。</p>",
+     "kp": "📎 知识点：int() 类型转换",
+     "number": "第 10 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "分支与循环"
+     ],
+     "stem": "<span class=\"q-stem\">阅读程序，输出结果是（　）。</span>\n<div class=\"md\"><pre><code>n = 1\nwhile n &lt; 10:\n    n = n + 3\nprint(n)</code></pre></div>",
+     "options": [
+      "A. 7",
+      "B. 10",
+      "C. 13",
+      "D. 程序陷入死循环"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>逐轮跟踪：n 从 1 → 4 → 7 → 10；当 n = 10 时条件 <code>10 &lt; 10</code> 不成立，循环结束，输出 10。<b>while 是“先判断、再执行”</b>，条件一开始就为假时循环体一次都不跑。通俗说：while 像“没攒够就继续干”，条件一假立刻收工。</p>",
+     "kp": "📎 知识点：while 循环",
+     "number": "第 11 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "分支与循环"
+     ],
+     "stem": "<span class=\"q-stem\">阅读程序，输出结果是（　）。</span>\n<div class=\"md\"><pre><code>total = 0\nfor i in range(1, 6):\n    if i % 2 == 0:\n        total = total + i\n    else:\n        total = total - i\nprint(total)</code></pre></div>",
+     "options": [
+      "A. 5",
+      "B. 3",
+      "C. -3",
+      "D. 15"
+     ],
+     "answer": "<b>C</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>range(1, 6) 取 1~5：偶数加、奇数减，total = −1+2−3+4−5 = <b>−3</b>。<code>i % 2 == 0</code> 是“判断偶数”的标准套路（余 0 即偶）。通俗说：偶数月发钱、奇数月扣钱，五个月下来净亏 3。</p>",
+     "kp": "📎 知识点：for 循环 · if-else 分支",
+     "number": "第 12 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "tags": [
+      "运算符"
+     ],
+     "stem": "<span class=\"q-stem\">表达式 <code>7 % 3 + 2 ** 2</code> 的结果是 <span class=\"blank\">5</span>。</span>",
+     "options": [],
+     "answer": "5",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>按优先级拆：<code>2 ** 2 = 4</code>（乘方最优先），<code>7 % 3 = 1</code>（取余），最后 1 + 4 = 5。<b>优先级顺序：** 高于 *、/、//、%，它们再高于 +、−。</b>拿不准就加括号，可读性更好。</p>",
+     "kp": "📎 知识点：运算优先级 · % 与 **",
+     "number": "第 13 题"
+    },
+    {
+     "type": "应用题",
+     "difficulty": "mid",
+     "tags": [
+      "程序阅读",
+      "分支与循环"
+     ],
+     "stem": "<span class=\"q-stem\">阅读程序，写出输出结果：</span>\n<div class=\"md\"><pre><code>n = 1\ntotal = 0\nwhile total &lt; 12:\n    total = total + n\n    n = n + 1\nprint(n, total)</code></pre></div>",
+     "options": [],
+     "answer": "输出 <code>6 15</code>。",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>逐轮跟踪：total 依次 1→3→6→10→15，n 依次 2→3→4→5→6；total 变成 15 时 <code>15 &lt; 12</code> 不成立，退出循环。此时 n = 6、total = 15，<code>print(n, total)</code> 输出「6 15」。最容易看错的一步：<b>n 在每轮末尾已经自增</b>，退出时它停在 6 而不是 5。</p>",
+     "kp": "📎 知识点：while 循环 · 累加器 · 循环变量",
+     "number": "第 14 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "hard",
+     "tags": [
+      "变量与基本数据类型"
+     ],
+     "stem": "<span class=\"q-stem\">阅读程序，输出结果是（　）。</span>\n<div class=\"md\"><pre><code>x = \"5\"\ny = 2\nprint(x * y)</code></pre></div>",
+     "options": [
+      "A. 10",
+      "B. 55",
+      "C. 52",
+      "D. 程序报错"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><b>字符串 × 整数是“重复”，不是数学乘法</b>：\"5\" * 2 = \"55\"（把 \"5\" 连写两遍）。想真算 10 得先转换类型：<code>int(\"5\") * 2</code>。通俗说：字符串像印章，×2 是“盖两遍”，不是算术——这是动态类型最常见的坑。</p>",
+     "kp": "📎 知识点：字符串重复 · 类型转换",
+     "number": "第 15 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "hard",
+     "tags": [
+      "分支与循环"
+     ],
+     "stem": "<span class=\"q-stem\">阅读程序，输出结果是 <span class=\"blank\">24</span>。</span>\n<div class=\"md\"><pre><code>s = 1\nfor i in range(1, 5):\n    s = s * i\nprint(s)</code></pre></div>",
+     "options": [],
+     "answer": "24",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>这是<b>累乘器</b>套路：s 的初值必须是 1（若是 0，乘完全为 0）。i 取 1、2、3、4：s = 1×1×2×3×4 = 24，正好是 4 的阶乘。通俗说：<b>累加器从 0 起步，累乘器从 1 起步</b>——初值选错是累乘题的头号失分点。</p>",
+     "kp": "📎 知识点：for 循环 · 累乘器",
+     "number": "第 16 题"
+    },
+    {
+     "type": "应用题",
+     "difficulty": "hard",
+     "tags": [
+      "编程",
+      "分支与循环"
+     ],
+     "stem": "<span class=\"q-stem\">编写程序：用 for 循环求 1~100 中所有偶数之和，并输出结果（提示：range 可以设置步长）。</span>",
+     "options": [],
+     "answer": "<div class=\"md\"><pre><code>total = 0\nfor i in range(2, 101, 2):\n    total = total + i\nprint(\"偶数和：\", total)</code></pre></div>\n<p>运行后输出 <code>偶数和： 2550</code>。</p>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><code>range(2, 101, 2)</code> 产生 2, 4, 6, …, 100（含头不含尾，所以终点写 101）。偶数和 = 2+4+…+100 = 2×(1+2+…+50) = 2550。<b>经管类比：每逢双月对账、隔行抽单，就是这种“跳着取数”的步长思想。</b>用 while 也能写：i 从 2 起、每轮加 2，只要 i ≤ 100 就累加。</p>",
+     "kp": "📎 知识点：for 循环 · 步长 range · 累加",
+     "number": "第 17 题"
     }
    ]
   },
   {
    "chapter": "第二章",
    "title": "字符串与常用数据结构",
-   "hint": "本章知识清单：字符串方法与 f-string · 列表 list · 元组 tuple · 字典 dict · 集合 set。以下 4 选择 + 2 填空 + 2 大题覆盖全部知识点。",
+   "hint": "本章知识清单：字符串方法（upper/lower、len）· 字符串遍历、切片与逆序 · f-string 格式化 · 列表 list（下标、切片）· 元组 tuple（不可变、下标访问）· 字典 dict（按键取值、get、计数器）· 集合 set 去重。以下 9 选择 + 5 填空 + 4 大题覆盖全部知识点。",
    "knowledgePoints": [
     "字符串方法",
     "f-string格式化",
@@ -522,7 +679,7 @@
     {
      "type": "填空题",
      "difficulty": "easy",
-     "number": "第 1 题",
+     "number": "第 5 题",
      "tags": [
       "f-string格式化"
      ],
@@ -535,7 +692,7 @@
     {
      "type": "填空题",
      "difficulty": "mid",
-     "number": "第 2 题",
+     "number": "第 6 题",
      "tags": [
       "集合set"
      ],
@@ -548,7 +705,7 @@
     {
      "type": "应用题",
      "difficulty": "mid",
-     "number": "第 1 题",
+     "number": "第 7 题",
      "tags": [
       "程序阅读",
       "字典dict"
@@ -562,7 +719,7 @@
     {
      "type": "应用题",
      "difficulty": "hard",
-     "number": "第 2 题",
+     "number": "第 8 题",
      "tags": [
       "编程",
       "列表list"
@@ -572,13 +729,170 @@
      "answer": "<div class=\"md\"><pre><code>scores = [88, 92, 75, 95, 60]\nprint(\"最高分：\", max(scores))\nprint(\"最低分：\", min(scores))\navg = sum(scores) / len(scores)\nprint(\"平均分：\", round(avg, 1))</code></pre></div>",
      "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>Python 内置三个帮手：<b>max() 找最大、min() 找最小、sum() 求和、len() 数个数</b>，不用写循环擂台赛。平均分 = 总分 ÷ 人数 = 410/5 = 82.0；round(x, 1) 保留 1 位小数。输出：最高分 95、最低分 60、平均分 82.0。</p>",
      "kp": "📎 知识点：列表统计 max/min/sum/len · round"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "easy",
+     "tags": [
+      "列表list"
+     ],
+     "stem": "<span class=\"q-stem\">已知 <code>nums = [10, 20, 30, 40]</code>，<code>nums[2]</code> 的值是（　）。</span>",
+     "options": [
+      "A. 10",
+      "B. 20",
+      "C. 30",
+      "D. 40"
+     ],
+     "answer": "<b>C</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><b>下标从 0 开始数</b>：nums[0]=10、nums[1]=20、nums[2]=30。通俗说：下标像楼层数——Python 列表的“0 层”才是第一个元素，数错楼层就取错数据。</p>",
+     "kp": "📎 知识点：列表下标（从 0 开始）",
+     "number": "第 9 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "easy",
+     "tags": [
+      "字符串方法"
+     ],
+     "stem": "<span class=\"q-stem\"><code>\"python\".upper()</code> 的结果是（　）。</span>",
+     "options": [
+      "A. \"Python\"",
+      "B. \"PYTHON\"",
+      "C. \"python\"",
+      "D. 程序报错"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><b>upper() 把每个字母转成大写</b>，lower() 反之。注意字符串不可变：upper() 返回的是<b>新字符串</b>，原来的 \"python\" 原封不动。常用在统一商品编码、城市名大小写后再做比较或分组。</p>",
+     "kp": "📎 知识点：字符串大小写 upper/lower",
+     "number": "第 10 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "easy",
+     "tags": [
+      "字符串方法"
+     ],
+     "stem": "<span class=\"q-stem\"><code>len(\"Hello 世界\")</code> 的结果是 <span class=\"blank\">8</span>。</span>",
+     "options": [],
+     "answer": "8",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>len 数的是<b>字符个数</b>：Hello 5 个字母 + 1 个空格 + 世界 2 个汉字 = 8。Python 3 中一个汉字也算 1 个字符（str 按 Unicode 计数）。通俗说：len 就是“数格子”，中英文一视同仁。</p>",
+     "kp": "📎 知识点：len() 与中文字符",
+     "number": "第 11 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "列表list"
+     ],
+     "stem": "<span class=\"q-stem\">已知 <code>nums = [10, 20, 30, 40]</code>，<code>nums[1:3]</code> 的结果是（　）。</span>",
+     "options": [
+      "A. [10, 20]",
+      "B. [20, 30, 40]",
+      "C. [20, 30]",
+      "D. [10, 20, 30]"
+     ],
+     "answer": "<b>C</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>切片 <code>[1:3]</code> <b>含头不含尾</b>：取下标 1 和 2，即 [20, 30]，与 range 的规矩一致。通俗说：切香肠“从 1 号位切到 3 号位之前那一刀”。</p>",
+     "kp": "📎 知识点：列表切片",
+     "number": "第 12 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "字典dict"
+     ],
+     "stem": "<span class=\"q-stem\">阅读程序，输出结果是（　）。</span>\n<div class=\"md\"><pre><code>d = {\"苹果\": 8, \"香蕉\": 5}\nprint(d.get(\"橙子\"))</code></pre></div>",
+     "options": [
+      "A. 0",
+      "B. None",
+      "C. 程序报错 KeyError",
+      "D. \"橙子\""
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><code>d[\"橙子\"]</code> 这种方括号取值，键不存在会直接抛 KeyError；<b>get() 取不到时返回 None（表示“空”），不报错</b>，还能给默认值：<code>d.get(\"橙子\", 0)</code> 得 0。批量统计销售明细时 get 更稳。</p>",
+     "kp": "📎 知识点：get 取值不报错",
+     "number": "第 13 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "tags": [
+      "元组tuple"
+     ],
+     "stem": "<span class=\"q-stem\">已知 <code>t = (7, 8, 9)</code>，<code>t[0] + t[2]</code> 的结果是 <span class=\"blank\">16</span>。</span>",
+     "options": [],
+     "answer": "16",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>元组不能增删改，但<b>可以像列表一样用下标取值</b>：t[0]=7、t[2]=9，相加得 16。通俗说：元组像“封了膜的档案”——看随便看，改不行；适合存坐标、(年份, 销售额) 这类不该被改的数据。</p>",
+     "kp": "📎 知识点：元组下标访问",
+     "number": "第 14 题"
+    },
+    {
+     "type": "应用题",
+     "difficulty": "mid",
+     "tags": [
+      "程序阅读",
+      "字符串方法"
+     ],
+     "stem": "<span class=\"q-stem\">阅读程序，写出输出结果：</span>\n<div class=\"md\"><pre><code>s = \"banana\"\ncount = 0\nfor ch in s:\n    if ch == \"a\":\n        count = count + 1\nprint(count)</code></pre></div>",
+     "options": [],
+     "answer": "输出 <code>3</code>。",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>for 直接遍历字符串会<b>逐个取出字符</b>：b、a、n、a、n、a，其中 \"a\" 出现 3 次，计数器最终为 3。通俗说：像质检员逐个检查流水线上的产品，见到次品就划一笔。<b>经管类比：从一串订单备注里数出“退货”出现的次数。</b></p>",
+     "kp": "📎 知识点：字符串遍历 · 计数器",
+     "number": "第 15 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "hard",
+     "tags": [
+      "字符串方法"
+     ],
+     "stem": "<span class=\"q-stem\"><code>\"abcdef\"[::-1]</code> 的结果是（　）。</span>",
+     "options": [
+      "A. \"abcdef\"",
+      "B. \"fedcba\"",
+      "C. \"ace\"",
+      "D. 程序报错"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>切片的完整写法是 <code>[起点:终点:步长]</code>；<b>步长为 −1 表示倒着走，整串逆序</b>，得 \"fedcba\"。选项 C 的 \"ace\" 是 <code>\"abcdef\"[::2]</code>（步长 2、每隔一个取）的结果。通俗说：[::-1] 就是“倒带播放”。</p>",
+     "kp": "📎 知识点：切片步长 · 逆序",
+     "number": "第 16 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "hard",
+     "tags": [
+      "集合set"
+     ],
+     "stem": "<span class=\"q-stem\"><code>len({1, 2, 2, 3, 3, 3})</code> 的结果是 <span class=\"blank\">3</span>。</span>",
+     "options": [],
+     "answer": "3",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>集合 <b>set 会自动去掉重复元素</b>：{1,2,2,3,3,3} 存进去就只剩 {1, 2, 3}，所以 len 为 3。通俗说：集合像“点名册”，同一个名字只登记一次——旧题里 list(set(名单)) 去重，用的正是这个特性。</p>",
+     "kp": "📎 知识点：set 自动去重",
+     "number": "第 17 题"
+    },
+    {
+     "type": "应用题",
+     "difficulty": "hard",
+     "tags": [
+      "编程",
+      "字典dict"
+     ],
+     "stem": "<span class=\"q-stem\">编写程序：统计字符串 <code>s = \"abacba\"</code> 中每个字符出现的次数，结果存入字典并打印。</span>",
+     "options": [],
+     "answer": "<div class=\"md\"><pre><code>s = \"abacba\"\nfreq = {}\nfor ch in s:\n    freq[ch] = freq.get(ch, 0) + 1\nprint(freq)</code></pre></div>\n<p>运行后输出 <code>{'a': 3, 'b': 2, 'c': 1}</code>。</p>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>这个套路叫<b>“字典计数器”</b>：键是字符，值是次数；<code>freq.get(ch, 0) + 1</code> 表示“以前的次数（没有就按 0）再加 1”。通俗说：像收银员按品类画“正”字，见过一单添一笔。<b>词频统计、SKU 销量统计、客户复购次数，全是这一个模板。</b></p>",
+     "kp": "📎 知识点：字典计数器 · get 默认值",
+     "number": "第 18 题"
     }
    ]
   },
   {
    "chapter": "第三章",
    "title": "函数与模块",
-   "hint": "本章知识清单：函数定义与调用 · 默认参数/关键字参数 · return 与 None · 作用域 · 模块导入。以下 3 选择 + 1 填空 + 2 大题覆盖全部知识点。",
+   "hint": "本章知识清单：函数定义与调用（实参形参、嵌套调用）· 参数类型（默认参数、关键字参数）· return 返回值、print 与 return 的区别、None · 作用域（局部/全局、global）· 模块导入（import 与 from-import）。以下 8 选择 + 4 填空 + 4 大题覆盖全部知识点。",
    "knowledgePoints": [
     "函数定义与调用",
     "参数类型",
@@ -644,7 +958,7 @@
     {
      "type": "填空题",
      "difficulty": "mid",
-     "number": "第 1 题",
+     "number": "第 4 题",
      "tags": [
       "模块导入"
      ],
@@ -657,7 +971,7 @@
     {
      "type": "应用题",
      "difficulty": "mid",
-     "number": "第 1 题",
+     "number": "第 5 题",
      "tags": [
       "程序阅读",
       "函数定义与调用"
@@ -671,7 +985,7 @@
     {
      "type": "应用题",
      "difficulty": "hard",
-     "number": "第 2 题",
+     "number": "第 6 题",
      "tags": [
       "简答",
       "作用域"
@@ -681,13 +995,171 @@
      "answer": "(1) 先输出 <code>10</code>，再输出 <code>1</code>。(2) 函数内部的 x = 10 是<b>局部变量</b>，与函数外面的全局 x = 1 是两份互不干扰的存储。",
      "explain": "<span class=\"ans-label\">详细解析</span>\n                <p><b>函数是“独立包间”</b>：里面那句 x = 10 创建的是包间里的局部 x，只在函数内部存在；调用 f() 打印的是包间里的 10；f() 结束后包间销毁，外面的全局 x = 1 原封不动，所以第二次打印仍是 1。想让函数改全局变量，必须在函数里先写 global x 声明——一般不推荐，容易乱。</p>",
      "kp": "📎 知识点：局部变量与全局变量作用域"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "easy",
+     "tags": [
+      "函数定义与调用"
+     ],
+     "stem": "<span class=\"q-stem\">已知 <code>def add(a, b): return a + b</code>，调用 <code>add(2, 3)</code> 的结果是（　）。</span>",
+     "options": [
+      "A. 5",
+      "B. 23",
+      "C. \"23\"",
+      "D. 程序报错"
+     ],
+     "answer": "<b>A</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>调用时实参按位置对应形参：2 传给 a、3 传给 b，返回 2 + 3 = 5。<b>实参个数、顺序要和形参对上</b>，对不上就报 TypeError。通俗说：函数像榨汁机，丢进去苹果和橙子，按配方（形参顺序）被打成一杯汁。</p>",
+     "kp": "📎 知识点：函数调用与实参",
+     "number": "第 7 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "easy",
+     "tags": [
+      "模块导入"
+     ],
+     "stem": "<span class=\"q-stem\">执行 <code>from math import sqrt</code> 后，计算 √16 应写成（　）。</span>",
+     "options": [
+      "A. math.sqrt(16)",
+      "B. sqrt(16)",
+      "C. import.sqrt(16)",
+      "D. square(16)"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><code>from math import sqrt</code> 把 sqrt <b>单独搬进当前文件</b>，直接写 <code>sqrt(16)</code>；若只写 <code>import math</code>，才要带前缀 <code>math.sqrt(16)</code>。通俗说：import math 是“把整个工具箱搬来”，from-import 是“只抽出那把螺丝刀”。</p>",
+     "kp": "📎 知识点：from … import …",
+     "number": "第 8 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "easy",
+     "tags": [
+      "返回值"
+     ],
+     "stem": "<span class=\"q-stem\">已知 <code>def f(x): return x * 2</code>，则 <code>f(5)</code> 的结果是 <span class=\"blank\">10</span>。</span>",
+     "options": [],
+     "answer": "10",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><b>return 把计算结果交还给调用处</b>，调用表达式 f(5) 整体就代表 10，可以接着赋值、运算。注意：<b>return 是“寄回结果”，print 是“当场念出来”</b>，后者不产生可用的返回值。</p>",
+     "kp": "📎 知识点：return 返回值",
+     "number": "第 9 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "参数类型"
+     ],
+     "stem": "<span class=\"q-stem\">已知 <code>def pay(price, discount=0.9): return price * discount</code>，调用 <code>pay(100, discount=0.8)</code> 的结果是（　）。</span>",
+     "options": [
+      "A. 80.0",
+      "B. 90.0",
+      "C. 100.0",
+      "D. 程序报错"
+     ],
+     "answer": "<b>A</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><b>关键字传参 discount=0.8 覆盖了默认值 0.9</b>：100 × 0.8 = 80.0。对比：pay(100) 不点名传折扣，用默认 0.9，得 90.0。通俗说：默认参数是“常规折扣”，关键字传参是“会员专属折扣”——点名了就按点名的来。</p>",
+     "kp": "📎 知识点：关键字参数覆盖默认值",
+     "number": "第 10 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "作用域"
+     ],
+     "stem": "<span class=\"q-stem\">函数内部要<b>修改</b>全局变量的值，需要在函数内先用哪个关键字声明？（　）</span>",
+     "options": [
+      "A. local",
+      "B. static",
+      "C. global",
+      "D. self"
+     ],
+     "answer": "<b>C</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>函数内直接给名字赋值，Python 会新建一个<b>局部变量</b>，碰不到外面的同名全局变量；想真改全局的，先写 <code>global x</code> 声明。通俗说：函数像客房，屋里怎么改都带不出门；global 相当于“登记借用大堂物品”。</p>",
+     "kp": "📎 知识点：global 声明全局变量",
+     "number": "第 11 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "tags": [
+      "参数类型"
+     ],
+     "stem": "<span class=\"q-stem\">已知 <code>def f(a, b=10): return a + b</code>，调用 <code>f(1)</code> 的结果是 <span class=\"blank\">11</span>。</span>",
+     "options": [],
+     "answer": "11",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>只传了 a = 1，<b>b 没传就用默认值 10</b>，1 + 10 = 11。若调用 f(1, 2)，则 b 被覆盖为 2，得 3。默认参数的价值：让函数“少填几个空也能跑”，常用于折扣率、税率这类多数时候不变的量。</p>",
+     "kp": "📎 知识点：默认参数",
+     "number": "第 12 题"
+    },
+    {
+     "type": "应用题",
+     "difficulty": "mid",
+     "tags": [
+      "程序阅读",
+      "函数定义与调用"
+     ],
+     "stem": "<span class=\"q-stem\">阅读程序，写出输出结果：</span>\n<div class=\"md\"><pre><code>def double(n):\n    return n * 2\na = double(3)\nb = double(a) + double(1)\nprint(a, b)</code></pre></div>",
+     "options": [],
+     "answer": "输出 <code>6 14</code>。",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>a = double(3) = 6；<b>函数的返回值还能继续当实参用</b>：double(a) = double(6) = 12，double(1) = 2，b = 12 + 2 = 14。输出「6 14」。通俗说：流水线第二道工序直接拿第一道工序的成品接着加工。</p>",
+     "kp": "📎 知识点：函数嵌套调用",
+     "number": "第 13 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "hard",
+     "tags": [
+      "返回值"
+     ],
+     "stem": "<span class=\"q-stem\">阅读程序，输出结果是（　）。</span>\n<div class=\"md\"><pre><code>def f(x):\n    print(x)\n    return x + 1\nr = f(5) + f(6)\nprint(r)</code></pre></div>",
+     "options": [
+      "A. 只输出 13",
+      "B. 依次输出 5、6、13",
+      "C. 依次输出 5、6、12",
+      "D. 程序报错"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>算 r 之前要执行两次调用 f(5)、f(6)：每次进函数先 <b>print 把 5、6 打印出来</b>，再分别返回 6 和 7；r = 6 + 7 = 13，最后一行打印 13。共输出 5、6、13。<b>print 只负责“念出来”，不产生返回值；return 才把值交出去参与运算</b>——两者混着用时最容易数错输出顺序。</p>",
+     "kp": "📎 知识点：print 与 return 的区别",
+     "number": "第 14 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "hard",
+     "tags": [
+      "函数定义与调用"
+     ],
+     "stem": "<span class=\"q-stem\">已知 <code>def f(x): return x * 3 + 1</code>，则 <code>f(f(1))</code> 的结果是 <span class=\"blank\">13</span>。</span>",
+     "options": [],
+     "answer": "13",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><b>嵌套调用由内向外算</b>：先算 f(1) = 3×1+1 = 4，再算 f(4) = 3×4+1 = 13。通俗说：快递先送到分拨中心（内层），再从分拨中心发到你手上（外层），两次加工。</p>",
+     "kp": "📎 知识点：函数嵌套调用",
+     "number": "第 15 题"
+    },
+    {
+     "type": "应用题",
+     "difficulty": "hard",
+     "tags": [
+      "编程",
+      "函数定义与调用",
+      "返回值"
+     ],
+     "stem": "<span class=\"q-stem\">编写程序：定义函数 <code>is_pass(score)</code>，成绩 ≥60 返回 True，否则返回 False；然后分别打印 <code>is_pass(85)</code> 和 <code>is_pass(50)</code> 的结果。</span>",
+     "options": [],
+     "answer": "<div class=\"md\"><pre><code>def is_pass(score):\n    if score &gt;= 60:\n        return True\n    else:\n        return False\nprint(is_pass(85))\nprint(is_pass(50))</code></pre></div>\n<p>运行后依次输出 <code>True</code>、<code>False</code>。</p>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>函数里用 if-else 分支，<b>返回布尔值 True / False（注意首字母大写）</b>。进阶写法一行搞定：<code>return score &gt;= 60</code>——比较表达式本身就是一个布尔值。通俗说：这种函数像考官，只回答“过 / 不过”，不带感情色彩；它常和 if 连用做筛选。</p>",
+     "kp": "📎 知识点：定义函数 · 布尔返回值",
+     "number": "第 16 题"
     }
    ]
   },
   {
    "chapter": "第四章",
    "title": "文件操作与异常处理",
-   "hint": "本章知识清单：open 读写模式 · with 语句 · 中文编码 utf-8 · try-except · finally。以下 3 选择 + 1 填空 + 2 大题覆盖全部知识点。",
+   "hint": "本章知识清单：open 读写模式（r/w/a）· read/readlines · with 语句自动关闭 · 中文编码与 encoding=\"utf-8\" · try-except 按类型捕获（ValueError/ZeroDivisionError）· finally 收尾。以下 7 选择 + 3 填空 + 3 大题覆盖全部知识点。",
    "knowledgePoints": [
     "文件读写open",
     "with语句",
@@ -753,7 +1225,7 @@
     {
      "type": "填空题",
      "difficulty": "mid",
-     "number": "第 1 题",
+     "number": "第 4 题",
      "tags": [
       "finally"
      ],
@@ -766,7 +1238,7 @@
     {
      "type": "应用题",
      "difficulty": "mid",
-     "number": "第 1 题",
+     "number": "第 5 题",
      "tags": [
       "程序阅读",
       "文件读写open"
@@ -780,7 +1252,7 @@
     {
      "type": "应用题",
      "difficulty": "hard",
-     "number": "第 2 题",
+     "number": "第 6 题",
      "tags": [
       "编程",
       "try-except异常"
@@ -790,13 +1262,126 @@
      "answer": "<div class=\"md\"><pre><code>try:\n    n = float(input(\"请输入数字：\"))\n    print(\"倒数：\", 1 / n)\nexcept ValueError:\n    print(\"请输入数字！\")\nexcept ZeroDivisionError:\n    print(\"不能除以 0！\")\nfinally:\n    print(\"计算结束\")</code></pre></div>",
      "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>两类典型异常：<b>float(\"abc\") 抛 ValueError</b>（不是数字）；<b>1/0 抛 ZeroDivisionError</b>。try 里放两句危险操作，except 分别接住，finally 保证“计算结束”一定打印。测试：输入 abc → 提示请输入数字；输入 0 → 提示不能除以 0；输入 4 → 输出倒数 0.25。</p>",
      "kp": "📎 知识点：多分支异常捕获 · finally 收尾"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "easy",
+     "tags": [
+      "文件读写open"
+     ],
+     "stem": "<span class=\"q-stem\"><code>open(\"data.txt\", \"w\")</code> 打开一个<b>已存在</b>的文件，会发生（　）。</span>",
+     "options": [
+      "A. 在文件末尾追加新内容",
+      "B. 清空原内容，从头写入",
+      "C. 打开失败并报错",
+      "D. 文件变成只读"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><b>w 模式一打开就把原文件清空</b>，哪怕一个字都还没写——想保留旧内容千万别用 w。通俗说：w 像“新开一张白纸”，r 像“只翻看”，a 像“在日记后面接着写”。</p>",
+     "kp": "📎 知识点：w 模式覆盖写",
+     "number": "第 7 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "easy",
+     "tags": [
+      "文件读写open"
+     ],
+     "stem": "<span class=\"q-stem\">想每天把一行日志加到 log.txt 末尾、且保留历史记录，open 的模式应选（　）。</span>",
+     "options": [
+      "A. \"r\"",
+      "B. \"w\"",
+      "C. \"a\"",
+      "D. \"rb\""
+     ],
+     "answer": "<b>C</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><b>a（append）追加模式：原内容全部保留，新内容接到文件末尾</b>。\"r\" 只读、\"w\" 清空重写，都会丢历史。记账式日志、流水台账、爬虫增量落盘，都用 a。</p>",
+     "kp": "📎 知识点：a 追加模式",
+     "number": "第 8 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "文件读写open"
+     ],
+     "stem": "<span class=\"q-stem\"><code>f.readlines()</code> 的返回值是（　）。</span>",
+     "options": [
+      "A. 按行拆好的列表（每行一个元素）",
+      "B. 一整个大字符串",
+      "C. 文件的行数",
+      "D. 文件的字节数"
+     ],
+     "answer": "<b>A</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><b>read() 一口气读成一个完整大字符串；readlines() 按行切成列表</b>，每行是一个元素（行尾保留 \\n）。逐行处理账目选 readlines，整体展示选 read。通俗说：read 像“整箱搬货”，readlines 像“按件点数入库”。</p>",
+     "kp": "📎 知识点：read/readline/readlines",
+     "number": "第 9 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "try-except异常"
+     ],
+     "stem": "<span class=\"q-stem\">阅读程序，输出结果是（　）。</span>\n<div class=\"md\"><pre><code>try:\n    n = int(\"3.14\")\nexcept ValueError:\n    print(\"不是整数\")\nexcept ZeroDivisionError:\n    print(\"不能除以零\")</code></pre></div>",
+     "options": [
+      "A. 不是整数",
+      "B. 不能除以零",
+      "C. 两个提示都输出",
+      "D. 程序崩溃"
+     ],
+     "answer": "<b>A</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><code>int(\"3.14\")</code> 抛出的是 <b>ValueError</b>；Python 从上往下找<b>第一个类型匹配</b>的 except 分支执行，其余分支全部跳过，且只执行那一个。通俗说：异常像病人挂号，except 是分诊台——按病种进第一个对症的科室，不会重复看病。</p>",
+     "kp": "📎 知识点：except 按类型匹配",
+     "number": "第 10 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "tags": [
+      "try-except异常"
+     ],
+     "stem": "<span class=\"q-stem\">执行 <code>int(\"abc\")</code> 会抛出 <span class=\"blank\">ValueError</span> 异常（填异常类型名）。</span>",
+     "options": [],
+     "answer": "ValueError",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><b>ValueError：值的“长相”不对</b>——int() 只认 \"12\" 这种长得像整数的字符串，\"abc\" 转不了。常见异常对子：除以 0 是 ZeroDivisionError，列表下标越界是 IndexError。书写时注意大小写要和异常名完全一致。</p>",
+     "kp": "📎 知识点：ValueError",
+     "number": "第 11 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "tags": [
+      "编码"
+     ],
+     "stem": "<span class=\"q-stem\">读取中文文件不乱码的完整写法：<code>open(\"data.txt\", \"r\", <span class=\"blank\">encoding</span>=\"utf-8\")</code>（填参数名）。</span>",
+     "options": [],
+     "answer": "encoding",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>Windows 默认编码常是 gbk，与文件实际的 utf-8 对不上就会读出乱码方块。<b>显式写 encoding=\"utf-8\"，读写两边编码统一</b>就相安无事。通俗说：encoding 像“约定同一本密码本”——双方一致才能解出同样的字。</p>",
+     "kp": "📎 知识点：encoding 参数名",
+     "number": "第 12 题"
+    },
+    {
+     "type": "应用题",
+     "difficulty": "hard",
+     "tags": [
+      "编程",
+      "with语句",
+      "文件读写open"
+     ],
+     "stem": "<span class=\"q-stem\">编写程序：把水果列表 <code>[\"苹果\", \"香蕉\", \"橙子\"]</code> 用 with 逐行写入 fruit.txt（utf-8 编码），再重新打开读出全部内容并打印。</span>",
+     "options": [],
+     "answer": "<div class=\"md\"><pre><code>fruits = [\"苹果\", \"香蕉\", \"橙子\"]\nwith open(\"fruit.txt\", \"w\", encoding=\"utf-8\") as f:\n    for x in fruits:\n        f.write(x + \"\\n\")\nwith open(\"fruit.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(f.read())</code></pre></div>\n<p>运行后屏幕依次输出三行：<code>苹果</code>、<code>香蕉</code>、<code>橙子</code>。</p>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>两个易错点：① <b>write() 不会自动换行，要自己拼 \"\\n\"</b>；② write 只接字符串，数字要先 str()。两个 with 各管一段：先 w 写、后 r 读，<b>块一结束文件自动关闭</b>，不怕忘 close。<b>经管类比：先落账、再对账——写完读回来核对，是数据处理的标准闭环。</b></p>",
+     "kp": "📎 知识点：with open 写入与读回",
+     "number": "第 13 题"
     }
    ]
   },
   {
    "chapter": "第五章",
    "title": "数据分析入门",
-   "hint": "本章知识清单：numpy 数组 · pandas DataFrame · read_csv 读表 · groupby 分组汇总 · matplotlib 绘图。以下 3 选择 + 1 填空 + 2 大题覆盖全部知识点。",
+   "hint": "本章知识清单：numpy 数组（元素级运算、max/mean 统计）· pandas DataFrame（head 预览、条件筛选、列统计）· read_csv 读表 · groupby 分组汇总 · matplotlib 绘图（plot/bar、show/savefig）。以下 7 选择 + 3 填空 + 3 大题覆盖全部知识点。",
    "knowledgePoints": [
     "numpy数组",
     "pandas DataFrame",
@@ -861,7 +1446,7 @@
     {
      "type": "填空题",
      "difficulty": "mid",
-     "number": "第 1 题",
+     "number": "第 4 题",
      "tags": [
       "numpy数组"
      ],
@@ -874,7 +1459,7 @@
     {
      "type": "应用题",
      "difficulty": "mid",
-     "number": "第 1 题",
+     "number": "第 5 题",
      "tags": [
       "程序阅读",
       "pandas DataFrame"
@@ -888,7 +1473,7 @@
     {
      "type": "应用题",
      "difficulty": "hard",
-     "number": "第 2 题",
+     "number": "第 6 题",
      "tags": [
       "简答",
       "matplotlib绘图"
@@ -898,13 +1483,126 @@
      "answer": "<div class=\"md\"><pre><code>import matplotlib.pyplot as plt\nmonths = [\"1月\", \"2月\", \"3月\"]\nrevenue = [12, 15, 18]\nplt.plot(months, revenue)\nplt.title(\"月度销售额趋势（万元）\")\nplt.savefig(\"trend.png\")</code></pre></div>",
      "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>三步：plt.plot(x 轴, y 轴) 画线 → plt.title() 加标题 → plt.savefig() 存成 png。<b>“数据是菜，图表是摆盘”</b>——这张折线图适合放进月度经营分析报告、给老板看增长趋势；给老板讲占比则把 plot 换成 plt.bar 柱状图。</p>",
      "kp": "📎 知识点：matplotlib 折线图 · 经管可视化"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "easy",
+     "tags": [
+      "pandas DataFrame"
+     ],
+     "stem": "<span class=\"q-stem\">DataFrame 变量 df，<code>df.head()</code> 的作用是（　）。</span>",
+     "options": [
+      "A. 显示前 5 行",
+      "B. 显示后 5 行",
+      "C. 显示总行数",
+      "D. 显示列名"
+     ],
+     "answer": "<b>A</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><b>head() 预览前 5 行</b>（想看 10 行就写 head(10)），tail() 才是后几行。数据读进来先 head 一眼“长什么样、列名对不对”，相当于打开 Excel 先看表头和前几条记录。</p>",
+     "kp": "📎 知识点：df.head() 预览",
+     "number": "第 7 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "easy",
+     "tags": [
+      "matplotlib绘图"
+     ],
+     "stem": "<span class=\"q-stem\">用 matplotlib 画<b>柱状图</b>对比各门店销售额，应使用的函数是（　）。</span>",
+     "options": [
+      "A. plt.plot",
+      "B. plt.pie",
+      "C. plt.bar",
+      "D. plt.scatter"
+     ],
+     "answer": "<b>C</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><b>plot 折线看趋势，bar 柱状比大小，pie 饼图看占比，scatter 散点看相关</b>。各门店销售额对比是“比大小”，选 plt.bar。通俗说：图表选型就像选锅——炒菜（趋势）用炒锅，炖汤（占比）用砂锅。</p>",
+     "kp": "📎 知识点：plt.bar 柱状图",
+     "number": "第 8 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "numpy数组"
+     ],
+     "stem": "<span class=\"q-stem\">已知 <code>import numpy as np</code>，<code>np.array([1, 2, 3]) * 2</code> 的结果是（　）。</span>",
+     "options": [
+      "A. [2, 4, 6]",
+      "B. [1, 2, 3, 1, 2, 3]",
+      "C. [1, 2, 3, 2]",
+      "D. 程序报错"
+     ],
+     "answer": "<b>A</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><b>numpy 数组的运算是“逐个元素”进行的</b>：每个数都 ×2，得 [2, 4, 6]。对比普通列表：[1,2,3] * 2 是把列表重复两遍。通俗说：数组像“一排连着的小计算器”，指令一下、整排一起算——这叫向量化，比写循环又快又短。</p>",
+     "kp": "📎 知识点：numpy 元素级运算",
+     "number": "第 9 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "pandas DataFrame"
+     ],
+     "stem": "<span class=\"q-stem\"><code>df[df[\"销售额\"] &gt; 1000]</code> 的作用是（　）。</span>",
+     "options": [
+      "A. 取出“销售额”这一列",
+      "B. 只保留销售额大于 1000 的行",
+      "C. 按销售额从大到小排序",
+      "D. 程序报错"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>方括号里放一个<b>条件表达式，逐行判断 True / False，True 的行被留下</b>——相当于 Excel 的“筛选”。想再只看某列，可以在后面接列名：<code>df[df[\"销售额\"] &gt; 1000][\"门店\"]</code>。</p>",
+     "kp": "📎 知识点：条件筛选行",
+     "number": "第 10 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "tags": [
+      "numpy数组"
+     ],
+     "stem": "<span class=\"q-stem\">已知 <code>import numpy as np</code>，<code>np.array([4, 1, 7]).max()</code> 的结果是 <span class=\"blank\">7</span>。</span>",
+     "options": [],
+     "answer": "7",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>numpy 数组自带一排统计方法：<b>max() 最大值、min() 最小值、mean() 平均值、sum() 求和</b>。[4, 1, 7] 里最大的是 7。这些方法 pandas 的列也通用：df[\"销售额\"].max() 同理。</p>",
+     "kp": "📎 知识点：numpy 统计 max",
+     "number": "第 11 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "tags": [
+      "matplotlib绘图"
+     ],
+     "stem": "<span class=\"q-stem\">画完折线后，把图<b>显示</b>出来的语句是 <code>plt.<span class=\"blank\">show</span>()</code>。</span>",
+     "options": [],
+     "answer": "show",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><b>plt.show() 把画好的图弹出来给人看</b>；savefig(\"trend.png\") 则是存成图片文件。日常流程：plot 画线 → title 加标题 → show 展示（或 savefig 存档）。注意 savefig 要在 show 之前调用，否则存出来是白图。</p>",
+     "kp": "📎 知识点：plt.show() 显示图像",
+     "number": "第 12 题"
+    },
+    {
+     "type": "应用题",
+     "difficulty": "hard",
+     "tags": [
+      "程序阅读",
+      "read_csv",
+      "pandas DataFrame"
+     ],
+     "stem": "<span class=\"q-stem\">阅读经管分析脚本，说明它依次做了哪几件事：</span>\n<div class=\"md\"><pre><code>import pandas as pd\ndf = pd.read_csv(\"orders.csv\")\nbig = df[df[\"金额\"] &gt; 500]\nprint(big[\"金额\"].sum())\ng = df.groupby(\"城市\")[\"金额\"].sum()\nprint(g)</code></pre></div>",
+     "options": [],
+     "answer": "① 用 read_csv 把 orders.csv 读成 DataFrame；② 筛出金额大于 500 的行存入 big，并打印这些大额订单的金额总计；③ 按城市分组、分别汇总每个城市的金额合计（groupby 分组汇总），打印结果。",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>三段式骨架：<b>读表 → 条件筛选 → 分组汇总</b>，这是 pandas 做经营分析最常用的套路。groupby(\"城市\")[\"金额\"].sum() 可以读成“按城市分组，对金额列求和”，等价于 Excel 的数据透视表。<b>经管类比：先挑大额订单算总盘，再分城市看贡献——两行代码出一张透视表。</b></p>",
+     "kp": "📎 知识点：读表 · 条件筛选 · groupby 分组汇总",
+     "number": "第 13 题"
     }
    ]
   },
   {
    "chapter": "第六章",
    "title": "面向对象与综合应用",
-   "hint": "本章知识清单：类与对象 · __init__ 与 self · 方法 method · 综合项目（成绩统计脚本）。以下 3 选择 + 1 填空 + 2 大题覆盖全部知识点。",
+   "hint": "本章知识清单：类与对象 · __init__ 与 self（构造、属性赋值）· 方法（定义、调用本质、修改对象状态）· 属性访问 · 综合项目（学生成绩统计：类 + 列表 + 循环）。以下 7 选择 + 3 填空 + 3 大题覆盖全部知识点。",
    "knowledgePoints": [
     "类与对象",
     "__init__与self",
@@ -969,7 +1667,7 @@
     {
      "type": "填空题",
      "difficulty": "mid",
-     "number": "第 1 题",
+     "number": "第 4 题",
      "tags": [
       "__init__与self"
      ],
@@ -982,7 +1680,7 @@
     {
      "type": "应用题",
      "difficulty": "mid",
-     "number": "第 1 题",
+     "number": "第 5 题",
      "tags": [
       "程序阅读",
       "类与对象"
@@ -996,7 +1694,7 @@
     {
      "type": "应用题",
      "difficulty": "hard",
-     "number": "第 2 题",
+     "number": "第 6 题",
      "tags": [
       "编程",
       "综合项目"
@@ -1006,6 +1704,118 @@
      "answer": "<div class=\"md\"><pre><code>class Book:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n    def show(self):\n        return f\"《{self.name}》：{self.price} 元\"\n\nb1 = Book(\"活着\", 39.5)\nb2 = Book(\"Python入门\", 59.0)\nprint(b1.show())\nprint(b2.show())</code></pre></div>",
      "explain": "<span class=\"ans-label\">详细解析</span>\n                <p>三件套：<b>__init__ 装属性（self.name / self.price）→ show 方法用 f-string 拼字符串 → 类名(参数) 造对象</b>。输出：“《活着》：39.5 元”“《Python入门》：59.0 元”。这就是把“数据 + 操作数据的方法”打包的最小模型，成绩统计脚本、记账小程序都是这个骨架。</p>",
      "kp": "📎 知识点：类的综合实现"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "easy",
+     "tags": [
+      "类与对象"
+     ],
+     "stem": "<span class=\"q-stem\">已知对象 <code>s</code> 有属性 <code>name</code>，访问它名字的写法是（　）。</span>",
+     "options": [
+      "A. s->name",
+      "B. s.name",
+      "C. s[name]",
+      "D. name(s)"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><b>Python 用点号访问对象属性：对象.属性名</b>。s->name 是 C/C++ 的写法，s[name] 是字典/列表的取法，都用在 Python 对象上会报错。通俗说：点号像“点名”——喊到谁，谁应答。</p>",
+     "kp": "📎 知识点：对象属性访问",
+     "number": "第 7 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "easy",
+     "tags": [
+      "方法"
+     ],
+     "stem": "<span class=\"q-stem\">在类里定义一个方法 show，正确的写法是（　）。</span>",
+     "options": [
+      "A. def show(self):",
+      "B. def show():",
+      "C. function show(self):",
+      "D. method show(self):"
+     ],
+     "answer": "<b>A</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>方法就是<b>写在类里面的函数</b>，照样用 def 定义，但<b>第一个参数固定写 self</b>（代表将来调用它的那个对象）。通俗说：类是岗位说明书，方法是说明书里的操作步骤，self 表示“由当班的自己来执行”。</p>",
+     "kp": "📎 知识点：方法的定义",
+     "number": "第 8 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "__init__与self"
+     ],
+     "stem": "<span class=\"q-stem\"><code>__init__</code> 里写 <code>self.score = score</code> 的作用是（　）。</span>",
+     "options": [
+      "A. 定义了一个局部变量 score",
+      "B. 把传入的 score 保存为当前对象自己的属性",
+      "C. 声明全局变量 score",
+      "D. 返回 score 的值"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>等号右边的 score 是传进来的参数，左边 <b>self.score 把它挂到当前对象身上</b>——从此每个对象各自带一份 score，互不干扰。通俗说：像给新员工办工牌，内容来自报名表（参数），但挂在“他自己”（self）身上。</p>",
+     "kp": "📎 知识点：self.属性 赋值",
+     "number": "第 9 题"
+    },
+    {
+     "type": "选择题",
+     "difficulty": "mid",
+     "tags": [
+      "方法"
+     ],
+     "stem": "<span class=\"q-stem\">已知 <code>s = Student()</code>，则 <code>s.show()</code> 等价于（　）。</span>",
+     "options": [
+      "A. Student.show()",
+      "B. Student.show(s)",
+      "C. show(s)",
+      "D. s.Student.show()"
+     ],
+     "answer": "<b>B</b>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><code>s.show()</code> 的本质是<b>“拿类里的 show 函数，把 s 填进第一个参数 self”</b>，即 Student.show(s)。这也解释了为什么定义方法时第一个参数必须是 self——它就是留给对象自己的位置。通俗说：s.show() 是“s 自己做操”，书面翻译是“让 Student 这套操法作用在 s 身上”。</p>",
+     "kp": "📎 知识点：方法调用的本质",
+     "number": "第 10 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "tags": [
+      "类与对象"
+     ],
+     "stem": "<span class=\"q-stem\">已知类 <code>Student</code> 的构造方法是 <code>def __init__(self, name, score): self.name = name; self.score = score</code>，执行 <code>s = Student(\"李四\", 90)</code> 后，<code>s.name</code> 的值是 <span class=\"blank\">李四</span>。</span>",
+     "options": [],
+     "answer": "李四",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>实例化时<b>实参按顺序传给 __init__</b>：\"李四\"→name、90→score，再由 self.name = name 挂到对象 s 身上，所以 s.name 是 \"李四\"。通俗说：__init__ 是“出生登记处”，报什么名字就登记什么名字，登记完随时凭 s.name 查询。</p>",
+     "kp": "📎 知识点：实例化与属性取值",
+     "number": "第 11 题"
+    },
+    {
+     "type": "填空题",
+     "difficulty": "mid",
+     "tags": [
+      "方法"
+     ],
+     "stem": "<span class=\"q-stem\">类 <code>Counter</code> 的 <code>__init__</code> 中有 <code>self.n = 0</code>，方法 <code>add(self)</code> 每次执行 <code>self.n = self.n + 1</code>。执行 <code>c = Counter()</code> 后连续调用 3 次 <code>c.add()</code>，此时 <code>c.n</code> 的值是 <span class=\"blank\">3</span>。</span>",
+     "options": [],
+     "answer": "3",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p><b>属性跟着对象走，并且能被方法修改</b>：n 从 0 起步，add 一次加 1，三次后 c.n = 3——这叫<b>对象维护自己的状态</b>。通俗说：像水卡，余额（属性）由每次刷卡动作（方法）更新；两个水卡各记各的账，互不影响。</p>",
+     "kp": "📎 知识点：方法修改对象状态",
+     "number": "第 12 题"
+    },
+    {
+     "type": "应用题",
+     "difficulty": "hard",
+     "tags": [
+      "编程",
+      "综合项目"
+     ],
+     "stem": "<span class=\"q-stem\">综合编程：定义 <code>Student</code> 类（属性 name、score），方法 <code>is_pass()</code> 返回 \"及格\" 或 \"不及格\"（60 分线）。创建 3 个学生对象放入列表，用循环打印每人的姓名和结果，最后统计并打印及格人数。</span>",
+     "options": [],
+     "answer": "<div class=\"md\"><pre><code>class Student:\n    def __init__(self, name, score):\n        self.name = name\n        self.score = score\n    def is_pass(self):\n        if self.score &gt;= 60:\n            return \"及格\"\n        else:\n            return \"不及格\"\nsts = [Student(\"张三\", 85), Student(\"李四\", 52), Student(\"王五\", 90)]\ncount = 0\nfor s in sts:\n    print(s.name, s.is_pass())\n    if s.is_pass() == \"及格\":\n        count = count + 1\nprint(\"及格人数：\", count)</code></pre></div>\n<p>运行后输出四行：<code>张三 及格</code>、<code>李四 不及格</code>、<code>王五 及格</code>、<code>及格人数： 2</code>。</p>",
+     "explain": "<span class=\"ans-label\">详细解析</span>\n<p>三步走：<b>定义类 → 批量实例化进列表 → 循环调用方法并统计</b>。print(s.name, s.is_pass()) 一次输出两个值（默认空格分隔）；count 是老朋友“累加器”。<b>经管类比：对象列表像员工花名册，循环逐个“发卷考试 + 登记通过人数”，正是成绩管理的最小可用模型。</b></p>",
+     "kp": "📎 知识点：类与循环综合 · 多对象管理",
+     "number": "第 13 题"
     }
    ]
   }
