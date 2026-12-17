@@ -7,7 +7,7 @@
   'use strict';
 
   var SLUG = new URLSearchParams(location.search).get('course') || '';
-  var BUILD_TAG = '20261215a';
+  var BUILD_TAG = '20261217a';
   function withV(u) { return u + (u.indexOf('?') >= 0 ? '&' : '?') + 'v=' + BUILD_TAG; }
   var META = (window.STUDY_INDEX || {})[SLUG];
   var PACK = null;
@@ -367,6 +367,7 @@
     mainEl.addEventListener('click', onMainClick);
     mainEl.addEventListener('change', onMainChange);
     mainEl.addEventListener('input', onMainInput);
+    mainEl.addEventListener('keydown', onMainKeydown);
     showTab(ui.tab);
   }
   function tabBtn(tab, label) {
@@ -421,17 +422,9 @@
       return;
     }
     var prevBtn = e.target.closest('[data-kn-prev]');
-    if (prevBtn) {
-      ui.knChapter = Math.max(1, ui.knChapter - 1);
-      renderKnowledge();
-      return;
-    }
+    if (prevBtn) { knStep(-1); return; }
     var nextBtn = e.target.closest('[data-kn-next]');
-    if (nextBtn) {
-      ui.knChapter = Math.min(PACK.chapters.length, ui.knChapter + 1);
-      renderKnowledge();
-      return;
-    }
+    if (nextBtn) { knStep(1); return; }
 
     /* 刷题 */
     var modeBtn = e.target.closest('.pr-mode');
@@ -439,6 +432,7 @@
       ui.prMode = modeBtn.getAttribute('data-mode');
       buildPracticeList();
       renderPracticeBody();
+      renderPracticeNav();
       syncModeBar();
       persistView();
       return;
@@ -461,10 +455,16 @@
     var act = e.target.closest('[data-act]');
     if (act) {
       var a = act.getAttribute('data-act');
-      if (a === 'submit') submitAnswer();
+      if (a === 'goto') gotoQuestion(parseInt(act.getAttribute('data-idx'), 10) || 0);
+      else if (a === 'jump-go') {
+        var jn = document.getElementById('prJumpNum');
+        var jv = parseInt(jn && jn.value, 10);
+        if (!isNaN(jv)) gotoQuestion(jv - 1);
+      }
+      else if (a === 'submit') submitAnswer();
       else if (a === 'next') nextQuestion();
       else if (a === 'prev') prevQuestion();
-      else if (a === 'restart') { ui.prIdx = 0; ui.prSel = null; ui.prSelMulti = []; ui.prSubmitted = false; ui.prSession = { right: 0, wrong: 0 }; renderPracticeBody(); persistView(); }
+      else if (a === 'restart') { ui.prIdx = 0; ui.prSel = null; ui.prSelMulti = []; ui.prSubmitted = false; ui.prSession = { right: 0, wrong: 0 }; renderPracticeBody(); renderPracticeNav(); persistView(); }
       else if (a === 'reset') resetProgress();
       else if (a === 'ai-ask') { runAiExplain(e.target.closest('.ai-assist')); }
       else if (a === 'ai-save-key') {
@@ -482,7 +482,7 @@
       else if (a === 'grade') {
         var g = act.getAttribute('data-grade');
         var q = currentQuestion();
-        if (q) { store.short[q.id] = g; saveStore(); renderPracticeBody(); }
+        if (q) { store.short[q.id] = g; saveStore(); renderPracticeBody(); renderPracticeNav(); }
       }
       return;
     }
@@ -502,6 +502,7 @@
       ui.prChapter = parseInt(e.target.value, 10) || 1;
       buildPracticeList();
       renderPracticeBody();
+      renderPracticeNav();
       persistView();
     }
     if (e.target.id === 'vaultType') filterVault();
@@ -517,6 +518,14 @@
       if (q) { store.ownShort[q.id] = e.target.value; saveStore(); }
     }
     if (e.target.id === 'vaultSearch') filterVault(e.target.value.trim());
+  }
+
+  function onMainKeydown(e) {
+    if (e.target && e.target.id === 'prJumpNum' && (e.key === 'Enter' || e.keyCode === 13)) {
+      e.preventDefault();
+      var n = parseInt(e.target.value, 10);
+      if (!isNaN(n)) gotoQuestion(n - 1);
+    }
   }
 
   /* ---------- 复习指导 ---------- */
@@ -593,6 +602,16 @@
   function chapterData(n) {
     return (PACK.chapters || []).filter(function (c) { return c.index === n; })[0];
   }
+  function knStep(dir) {
+    var arr = PACK.chapters || [];
+    var pos = -1;
+    for (var i = 0; i < arr.length; i++) { if (arr[i].index === ui.knChapter) { pos = i; break; } }
+    if (pos < 0) pos = 0;
+    var np = Math.max(0, Math.min(arr.length - 1, pos + dir));
+    ui.knChapter = arr[np] ? arr[np].index : 1;
+    ui.knQuery = '';
+    renderKnowledge();
+  }
   function renderKnowledge() {
     var panel = $('.rv-panel[data-panel="knowledge"]');
     if (!panel) return;
@@ -641,9 +660,9 @@
       (terms ? '<div class="rv-section-title"><h2>🔑 本章术语</h2></div><div class="term-grid">' + terms + '</div>' : '') +
       (formulas ? '<div class="kn-formulas"><h4>🧮 本章公式</h4>' + formulas + '</div>' : '') +
       '<div class="kn-footer">' +
-        '<button type="button" class="btn ghost small" data-kn-prev ' + (ui.knChapter <= 1 ? 'disabled' : '') + '>← 上一章</button>' +
-        '<span class="rv-muted">第 ' + c.index + ' / ' + PACK.chapters.length + ' 章</span>' +
-        '<button type="button" class="btn ghost small" data-kn-next ' + (ui.knChapter >= PACK.chapters.length ? 'disabled' : '') + '>下一章 →</button>' +
+        '<button type="button" class="btn ghost small" data-kn-prev ' + (c === PACK.chapters[0] ? 'disabled' : '') + '>← 上一章</button>' +
+        '<span class="rv-muted">第 ' + c.index + ' 章 · 目录第 ' + ((PACK.chapters.indexOf(c)) + 1) + ' / ' + PACK.chapters.length + ' 篇</span>' +
+        '<button type="button" class="btn ghost small" data-kn-next ' + (c === PACK.chapters[PACK.chapters.length - 1] ? 'disabled' : '') + '>下一章 →</button>' +
       '</div>';
     $all('.kn-ch-btn', mainEl).forEach(function (b) {
       b.classList.toggle('active', parseInt(b.getAttribute('data-chapter'), 10) === c.index);
@@ -755,8 +774,61 @@
           '<div class="pr-progress">已做 <b>' + stats.done + '</b>/' + stats.total + ' · 正确率 <b>' + pct(stats.right, stats.done) + '%</b> · 错题 <b>' + stats.wrong + '</b></div>' +
           '<button type="button" class="btn ghost small" data-act="reset">清空记录</button>' +
         '</div></div>' +
+      '<div id="prNav"></div>' +
       '<div id="practiceBody"></div>';
     renderPracticeBody();
+    renderPracticeNav();
+  }
+  function navState(q) {
+    if (!q) return '';
+    if (ui.prType === 'short') return store.short[q.id] || '';
+    var a = store.answered[q.id];
+    if (!a) return '';
+    return a.ok ? 'ok' : 'bad';
+  }
+  function renderPracticeNav() {
+    var box = document.getElementById('prNav');
+    if (!box) return;
+    var total = ui.prList.length;
+    if (!total) { box.innerHTML = ''; return; }
+    var cur = Math.min(ui.prIdx, total - 1);
+    var done = 0;
+    var btns = ui.prList.map(function (q, i) {
+      var st = navState(q);
+      if (st) done++;
+      var cls = 'qn-btn' + (st ? ' qn-' + st : '') + (i === ui.prIdx ? ' qn-cur' : '');
+      return '<button type="button" class="' + cls + '" data-act="goto" data-idx="' + i + '" title="跳到第 ' + (i + 1) + ' 题">' + (i + 1) + '</button>';
+    }).join('');
+    var legend = ui.prType === 'short'
+      ? '<i class="qn-dot qn-ok"></i>已掌握 <i class="qn-dot qn-bad"></i>还要再看 <i class="qn-dot"></i>没看过'
+      : '<i class="qn-dot qn-ok"></i>做对 <i class="qn-dot qn-bad"></i>做错 <i class="qn-dot"></i>没做';
+    box.innerHTML =
+      '<div class="pr-nav">' +
+        '<div class="pr-nav-head">' +
+          '<span class="pr-nav-title">🧭 题号导航</span>' +
+          '<span class="pr-nav-tip">直接点题号就能跳到任意一题 · ' + legend + '</span>' +
+          '<span class="pr-nav-jump">跳到第 <input id="prJumpNum" type="number" min="1" max="' + total + '" value="' + (cur + 1) + '" inputmode="numeric" aria-label="跳转到第几题"> 题 ' +
+            '<button type="button" class="btn ghost small" data-act="jump-go">跳转</button></span>' +
+          '<span class="pr-nav-stat">本组 ' + total + ' 题 · 已做 ' + done + ' · 当前第 ' + (cur + 1) + ' 题</span>' +
+        '</div>' +
+        '<div class="pr-nav-grid">' + btns + '</div>' +
+      '</div>';
+  }
+  function gotoQuestion(i) {
+    var total = ui.prList.length;
+    if (!total) return;
+    i = Math.max(0, Math.min(total - 1, i));
+    ui.prIdx = i;
+    ui.prSel = null;
+    ui.prSelMulti = [];
+    ui.prSubmitted = false;
+    renderPracticeBody();
+    renderPracticeNav();
+    persistView();
+    try {
+      var body = document.getElementById('practiceBody');
+      if (body && body.scrollIntoView) body.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (e) {}
   }
   function syncModeBar() {
     if (!mainEl) return;
@@ -806,6 +878,7 @@
         '<span class="q-chip">' + (q.chapter != null ? '第' + q.chapter + '章 · ' + esc(chapterTitle(q.chapter)) : '学习通原题') + '</span>' +
         (q.difficulty ? '<span class="q-chip diff-' + esc(q.difficulty) + '">' + esc(q.difficulty) + '</span>' : '') +
         (q.tags || []).slice(0, 2).map(function (t) { return '<span class="q-chip">' + esc(t) + '</span>'; }).join('') +
+        (function () { var prev = store.answered[q.id]; return (prev && !ui.prSubmitted) ? '<span class="q-chip ' + (prev.ok ? 'q-prev-ok' : 'q-prev-bad') + '">' + (prev.ok ? '上次 ✅ 做对' : '上次 ❌ 做错') + '</span>' : ''; })() +
         '<span class="q-index">第 ' + (idx + 1) + ' / ' + total + ' 题</span>' +
       '</div>' +
       '<div class="q-stem">' + htmlRich(q.stem) + '</div>' +
@@ -896,6 +969,7 @@
     saveStore();
     persistView();
     renderPracticeBody();
+    renderPracticeNav();
     try {
       var resEl = document.querySelector('.q-result.show');
       if (resEl) resEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -910,6 +984,7 @@
     ui.prSelMulti = [];
     ui.prSubmitted = false;
     renderPracticeBody();
+    renderPracticeNav();
     persistView();
   }
   function prevQuestion() {
@@ -919,6 +994,7 @@
     ui.prSelMulti = [];
     ui.prSubmitted = false;
     renderPracticeBody();
+    renderPracticeNav();
     persistView();
   }
   function resetProgress() {

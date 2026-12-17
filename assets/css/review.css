@@ -288,6 +288,37 @@
 .pr-progress { margin-left: auto; display: flex; gap: 14px; font-size: 12.5px; color: var(--text-soft); flex-wrap: wrap; }
 .pr-progress b { color: var(--primary-strong); }
 
+/* ---------- 题号导航（刷题跳题） ---------- */
+.pr-nav {
+  background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow); padding: 12px 16px 14px; margin-bottom: 14px;
+}
+.pr-nav-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 12.5px; color: var(--text-soft); }
+.pr-nav-title { font-size: 13px; font-weight: 700; color: var(--text); }
+.pr-nav-tip { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.pr-nav-jump { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; }
+.pr-nav-jump input {
+  width: 58px; border: 1px solid var(--card-border); background: var(--bg-soft); color: var(--text);
+  font: inherit; font-size: 13px; padding: 5px 8px; border-radius: 8px; text-align: center;
+}
+.pr-nav-stat { color: var(--text-soft); white-space: nowrap; }
+.pr-nav-grid { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; max-height: 132px; overflow-y: auto; }
+.qn-btn {
+  min-width: 30px; height: 28px; padding: 0 5px; border-radius: 8px; border: 1px solid var(--card-border);
+  background: var(--bg-soft); color: var(--text-soft); font: inherit; font-size: 12px; font-weight: 600;
+  cursor: pointer; line-height: 1;
+}
+.qn-btn:hover { border-color: var(--primary); color: var(--text); }
+.qn-btn.qn-ok { background: var(--green-soft); color: var(--green); border-color: rgba(111,185,124,.5); }
+.qn-btn.qn-bad { background: var(--red-soft); color: var(--red); border-color: rgba(228,111,95,.5); }
+.qn-btn.qn-cur { outline: 2px solid var(--primary-strong); outline-offset: 1px; color: var(--text); font-weight: 800; }
+.qn-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--bg-soft); border: 1px solid var(--card-border); vertical-align: -1px; }
+.qn-dot.qn-ok { background: var(--green); border-color: var(--green); }
+.qn-dot.qn-bad { background: var(--red); border-color: var(--red); }
+.q-chip.q-prev-ok { background: var(--green-soft); color: var(--green); }
+.q-chip.q-prev-bad { background: var(--red-soft); color: var(--red); }
+@media (max-width: 640px) { .pr-nav-jump { margin-left: 0; } }
+
 .q-card {
   background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius-lg);
   box-shadow: var(--shadow); padding: 24px 26px;
